@@ -209,6 +209,15 @@ for (const { p, lg } of todo) {
     if (p.sr === 'spkcmp' && !(p.img && p.img.live && p.img.live[lg])) { console.log('[post] 過去の急変動との比較: 計算できないので出しません', p.id); continue; }
   }
   if (no) { const d = lg === 'en' ? new Date(Date.now()) : new Date(Date.now() + 9 * 36e5), tag = `🔹 ${lg === 'en' ? ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()] + ' ' + d.getUTCDate() : (d.getUTCMonth() + 1) + '/' + d.getUTCDate()} · #${no}`; if (L.xlen(text + '\n\n' + tag) <= 280) text += '\n\n' + tag; }
+  // v379: 自動投稿の末尾に言語別の BTC タグを付ける(7日間テスト)。長い場合は末尾側の補足行から詰める。
+  if (L.isAuto(p)) {
+    const tags = lg === 'en' ? '#Bitcoin #BTC' : '#ビットコイン #BTC';
+    if (!text.includes(tags)) {
+      const lines = text.split('\n');
+      while (lines.length > 1 && L.xlen(lines.join('\n') + '\n' + tags) > 280) lines.splice(lines.length - 1, 1);
+      text = lines.join('\n').trimEnd() + '\n' + tags;
+    }
+  }
   if (!DRY && L.xlen(text) > 280) { console.log(`[post] 文字数オーバー(${L.xlen(text)}/280・日本語は1字2)なので出しません: ${p.id}:${lg}`); FAIL.push({ at: Date.now(), id: p.id, lang: lg, sr: p.sr, status: 'len', detail: '文字数 ' + L.xlen(text) + '/280' }); continue; }   // v263: X は長すぎると 403 で返すので、出す前に止めて分かるようにする
   const png = await render(p, lg), name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;
   if (DRY) {

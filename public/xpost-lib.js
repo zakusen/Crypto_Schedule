@@ -381,7 +381,7 @@ export const SPLIT_FROM = '2026-10-11';                       // この日(日�
 export const EN_DAILY_AT = 13.5 * H /* v337: 英語の予定表は 13:30 UTC = 日本時間22:30 */, EN_WEEK_AT = 14 * H, EN_LIQDAY_AT = 13 * H;   // 英語: 毎朝の予定 11:30 UTC / 週間記録 土曜 14:00 UTC / 清算のまとめ 13:00 UTC
 // v282: 英語版を出さない種類(英語でビュー・反応が無かったもの)。英語に残す = daily・fomc系・spike・liq・liqday・hack系・histm/histw・midterm など
 export const EN_OFF = new Set(['week', 'sum', 'pat', 'vol', 'shockbn', 'shockcmp', 'spike']);   // v365: 急変動の自動は日本語だけ   // v336: 相関の英語は戻す(予定表・指標と並んでプロフィールのクリック・反応率が高い)
-export const langsOf = (p) => (p && Array.isArray(p.langs) && p.langs.length ? p.langs : ['en', 'ja']).filter((lg) => !(lg === 'en' && p && EN_OFF.has(p.sr)));
+export const langsOf = (p) => (p && Array.isArray(p.langs) && p.langs.length ? p.langs : ['en', 'ja']).filter((lg) => !(lg === 'en' && p && (EN_OFF.has(p.sr) || (p.sr === 'corrts' && isAuto(p)))));   // v380: 英語の BTC×S&P500 自動投稿だけ停止。手動投稿は対象外
 export const dueOf = (p, lg) => (p && p.dues && p.dues[lg]) || (p && p.due) || 0;
 export const AUTO_WINDOW = 3 * H;   // 投稿時刻からこの時間を過ぎたものは自動で出さない(古い投稿を急に出さない)
 export const SPIKE_WINDOW = 6 * H;  // v147: 急変動は見つけてから6時間まで
