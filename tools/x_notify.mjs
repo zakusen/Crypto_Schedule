@@ -41,6 +41,12 @@ async function site(p, opt = {}) {
   if (!r.ok) { let b = ''; try { b = (await r.text()).slice(0, 160); } catch (_) {} throw new Error(p.split('?')[0] + ' HTTP ' + r.status + (b ? ' ' + b : '')); }   // v269: サイトの返事も出す
   return r;
 }
+const correctionId = 'approved-btc-episode-correction-20261203';
+const correctionText = '訂正：先ほどの「今回を含め195局面」は、48時間以内の再通過を同一急落としてまとめていませんでした。Binance BTCUSDTの1時間足で24時間下落率が初めて−10%を下回る時点を抽出し、次の通過が48時間以内なら同一局面としてまとめると、2017年8月以降は今回を含め76局面（今回前75）でした。';
+if (xlen(correctionText) > 280) throw new Error(`訂正返信が280字を超えています: ${xlen(correctionText)}`);
+await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ add: [{ id: correctionId, sr: 'manual-thread', at: NOW, due: NOW, en: '', ja: correctionText, h: hashStr(correctionText), man: true, langs: ['ja'] }] }) });
+console.log('[x] 元投稿への訂正返信1件を追加:', correctionId, xlen(correctionText));
+process.exit(0);
 async function klines(sym, interval, startTime, limit) {
   for (const base of BASES) {
     try { const r = await fetch(klinesUrl(base, sym, interval, startTime, limit), { signal: AbortSignal.timeout(15000) }); if (r.ok) return await r.json(); } catch (_) {}

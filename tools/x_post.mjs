@@ -35,8 +35,9 @@ async function site(p, opt = {}) {
 // ---- 投稿するもの ----
 const store = await (await site('/api/admin/posts')).json();
 const posts = store.posts || [];
+const correctionIds = new Set(['approved-btc-episode-correction-20261203']);
 const todo = [];
-for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 言語ごとの投稿時刻(dues)と出す言語(langs)
+for (const p of posts.filter((p) => correctionIds.has(p.id) && p.due && !p.upd))   // one-time branch: only the correction reply
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));   // v187: 返信(parent あり)は親の後
@@ -147,6 +148,7 @@ for (const { p, lg } of todo) {
   if (n >= MAX_POSTS && !p.parent) { console.log('[post] 1回の上限に達したので残りは次回'); break; }   // v188: 返信は上限でも親と一緒に出す(親だけ出て返信が捨てられるのを防ぐ)
   // v187: 返信は、この回に親を出した時だけ(親の投稿IDが要る)。親が前の回に出ていたら返信は出さずに済みにする
   let reply = null;
+  if (correctionIds.has(p.id)) reply = '2128439346298491354';
   if (p.parent) {
     reply = tw.get(p.parent + ':' + lg) || null;
     if (!reply && !DRY) {
@@ -242,7 +244,7 @@ for (const { p, lg } of todo) {
     }
   }
   if (!DRY && L.xlen(text) > 280) { console.log(`[post] 文字数オーバー(${L.xlen(text)}/280・日本語は1字2)なので出しません: ${p.id}:${lg}`); FAIL.push({ at: Date.now(), id: p.id, lang: lg, sr: p.sr, status: 'len', detail: '文字数 ' + L.xlen(text) + '/280' }); continue; }   // v263: X は長すぎると 403 で返すので、出す前に止めて分かるようにする
-  const png = await render(p, lg), name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;
+  const png = correctionIds.has(p.id) ? null : await render(p, lg), name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;
   if (DRY) {
     fs.writeFileSync(path.join(OUT, name + '.txt'), text + `\n\n(${L.xlen(text)}/280)\n`);
     if (png) fs.writeFileSync(path.join(OUT, name + '.png'), png);
