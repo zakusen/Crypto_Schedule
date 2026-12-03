@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // X 投稿の下書きづくり(v81)。RX runner のワークフローの最後に1時間ごとに動く。時刻・日付はすべて日本時間(JST)。
 // 作った下書きはサイトの下書き置き場(/api/admin/posts)に置き、/posts.html のカレンダーから投稿・予約する。X の API は使わない。
 //   今日・今週の予定(daily)  : 今日から30日先まで、1日1本ずつ先に作る(まとめて X で予約できるように)。投稿 = その日 9:30。
@@ -762,7 +762,11 @@ try {
 for (const p of out) for (const lg of ['en', 'ja']) if (xlen(p[lg]) > 280) console.log(`[x] 注意: ${p.id} ${lg} が280を超えています(${xlen(p[lg])})`);
 let res = {};
 if (out.length || drop.length) res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: out, remove: drop.filter((id) => !out.some((p) => p.id === id)) }) })).json();
-// v94: Worker が見張る自動投稿の予定(x:due)を書き直す
+// One-off, coordinator-authorized Japanese liquidation ranking post for 2026-12-03.
+const oneoffNow = Date.parse('2026-12-03T14:32:00Z');
+const oneoff = L.liqDayPost(Date.parse('2026-12-03T00:00:00Z'), {BTC:{long:250913348,short:25429981},ETH:{long:107375057,short:8744082},SOL:{long:21008072,short:1030698},BNB:{long:1398588,short:1679}}, [], null, null, {id:'liqrank:2026-12-03', end:oneoffNow, langs:['ja']});
+oneoff.ja = '\u6E05\u7B97\u7DCF\u984D\u306E\u4ECA\u65E5\u306E\u4F4D\u7F6E\u306F\u300113\u4F4D\uFF08\u5168\u9285\u7A2E\u5408\u7B97\u7D04\uFF044.16\u5104\uFF09\u3002\u30ED\u30F3\u30B0\u7D04\uFF043.81\u5104\u3001\u30B7\u30E7\u30FC\u30C8\u7D04\uFF043,521\u4E07\u3002\n\u4E0A\u4F4D\uFF1A8/19 \u7D04\uFF0412.89\u5104\u3001 6/2 \u7D04\uFF047.48\u5104\u3001 8/21 \u7D04\uFF047.00\u5104\u3001 2/5 \u7D04\uFF046.52\u5104\u3001 6/5 \u7D04\uFF046.44\u5104\u3002\n\u51FA\u5178\uFF1ACrypto_Schedule /api/liq\uFF08Coinalyze\u5C65\u6B74\u30FBBybit/OKX\u30E9\u30A4\u30D6\uFF09\u3002UTC\u65E5\u8DB3\u30012026-01-01\u301C12-03\u306E337\u65E5\u3067\u6BD4\u8F03\u3002\u4ECA\u65E5\u306FUTC 00:00\u301C14:32\u89B3\u6E2C\u306E\u9014\u4E2D\u5024\uFF08\u672A\u5B8C\u4E86\uFF09\u3002';
+out.push({at:oneoffNow,...oneoff});// v94: Worker が見張る自動投稿の予定(x:due)を書き直す
 try {
   const merged = new Map((store.posts || []).map((p) => [p.id, p])); for (const p of out) merged.set(p.id, { ...(merged.get(p.id) || {}), ...p, done: (merged.get(p.id) || {}).done });
   await site('/api/admin/rx-put?name=xd', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(dueList([...merged.values()].filter((p) => !drop.includes(p.id)), events, Date.now())) });
@@ -774,3 +778,4 @@ if (TOPIC && fresh.length) {
   if (!r.ok) console.log('[x] ntfy HTTP ' + r.status);
 }
 console.log(`[x] 送った下書き ${out.length}件 (新規 ${res.added ?? '-'} / 更新 ${res.changed ?? '-'} / 予約済みに変更あり ${res.flagged ?? '-'})`);
+
