@@ -166,6 +166,35 @@ function dailyPost(day, vol = null, ext = null) {   // v195: vol = /api/vol(今�
   return { id: 'daily:' + isoDay(day), sr: 'daily', due, ...(split ? { dues: { ja: due, en: enDue } } : {}), en, ja, h: hashStr(en + ja + (split ? 'split' : '') + (vol ? 'v' + vol.end : '') + (ext && ext.pat ? 'p' + ext.pat.q.t1 : '')),
     img: { day, next: WN.ja.next, ...lists(WN.ja), ...(utc ? { utc: 1, enl: { next: WN.en.next, ...lists(WN.en) } } : {}), ...(vol ? { vol: { ratio: vol.ratio, now1: vol.now1, typ: vol.typ, px: vol.px, end: vol.end, range24: vol.range24, g24: vol.garch ? vol.garch['24h'] : null } } : {}), ...(ext && ext.pat ? { pat: L.patImg(ext.pat) } : {}), ...(vol || ext ? { ex: 1 } : {}) } };   // enl = 英語の画像用(UTC の区切り)
 }
+﻿let DAILY_KLINES = null;
+async function dailyKlines() {
+  if (DAILY_KLINES) return DAILY_KLINES;
+  const rows = []; let start = Date.UTC(2017, 7, 17), host = null;
+  while (start < NOW) {
+    let page = null;
+    for (const h of host ? [host] : BASES) {
+      try { const r = await fetch(`${h}/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${start}&limit=1000`, { signal: AbortSignal.timeout(20000) }); if (r.ok) { page = await r.json(); host = h; break; } } catch (_) {}
+    }
+    if (!Array.isArray(page)) throw new Error('Binanceの日足を取得できません');
+    if (!page.length) break;
+    for (const x of page) rows.push([+x[0], +x[1], +x[2], +x[3], +x[4]]);
+    start = +page[page.length - 1][0] + DAY;
+  }
+  DAILY_KLINES = rows; return rows;
+}
+async function dailyDropReply(p) {
+  if (!p || p.sr !== 'daily' || NOW < p.due - 3 * H || NOW >= p.due + L.AUTO_WINDOW) return;
+  const childId = 'btc7days:' + p.id.slice('daily:'.length), old = byId.get(childId) || out.find((x) => x.id === childId);
+  if (old) return;
+  try {
+    const data = L.btc7DaysData(await dailyKlines(), NOW);
+    if (!data) return;
+    const reply = L.btc7DaysPost(data, p.due, false);
+    reply.id = childId; reply.parent = p.id; reply.due = p.due; reply.langs = ['ja'];
+    put(reply); console.log('[x] 日次下落一覧の返信:', childId, 'parent', p.id);
+  } catch (e) { console.log('[x] 日次下落一覧を作れませんでした:', e.message); }
+}
+
 const BIGTS = new Set(L.bigGroups(events).map((x) => x.g[0].ts));   // v215
 const drop = [...redo, ...[...byId.values()].filter((p) => (L.fomcOld(p) || ((p.sr === 'pre' || p.sr === 'arch') && BIGTS.has(+String(p.id).split(':')[1]))) && !(p.done && (p.done.en || p.done.ja))).map((p) => p.id)];   // v211: FOMC の古い形(予告・値動き)の下書きは消す                                                            // 作らない日の古い下書きは消す(済みの印が無いものだけ)
 // v195: 今日の分は、投稿の3時間前から(まだどちらの言語も出していなければ)ボラティリティを1回だけ入れて作り直す
@@ -176,6 +205,7 @@ for (let i = 0; i <= AHEAD; i++) {
   const wantVol = i === 0 && NOW >= day + DAILY_AT - 3 * H && !(o0 && o0.img && (o0.img.vol || o0.img.ex)) && !(o0 && o0.done && (o0.done.en || o0.done.ja));
   const ext = null;   // v204: 🔁(似ている24時間)と✅の行は BTC実況に置き換え(x_post が投稿時に1行と画像を足す)
   const p = dailyPost(day, wantVol ? VOLNOW : null, ext && (ext.pat || ext.ans) ? ext : null);
+  if (i === 0) await dailyDropReply(p);
   if (wantVol && VOLNOW) {
     put(p);
     if (ext && ext.pat) { try { await appendLog(site, ext.pat); } catch (_) {} }   // 朝の計測を記録に残す(翌朝に答え合わせ)
