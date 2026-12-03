@@ -20,9 +20,9 @@ import { recsFrom, liqFrom, appendLog, fillLog } from './pattern-ctx.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const L = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(here, '..', 'public', 'xpost-lib.js'))).toString('base64'));
-const { uDay, uhm, AUTO_DAILY_FROM } = L;   // v103: 英語は UTC(毎朝の予定は自動投稿になる日から。手で予約済みの分は作り直さない)
+const { uDay, uhm, AUTO_DAILY_FROM, JST } = L;   // v103: 英語は UTC(毎朝の予定は自動投稿になる日から。手で予約済みの分は作り直さない)
 const { H, DAY, DAILY_AT, ARCH_WAIT, WEEK_AT, J, xlen, enDay, enDate, hm, jaDay, pct, pctTxt, usd, dayStart, weekStart, isoDay, hashStr,
-  pickEvents, groups, MAJOR, archId, groupLine, tags, siteLine, moves, COINS, barsStart, klinesUrl, archPost, kindOf, weekPost, dueList } = L;
+  pickEvents, groups, MAJOR, archId, groupLine, tags, siteLine, moves, COINS, barsStart, klinesUrl, archPost,   kindOf, weekPost, dueList, onthisdayPost } = L;
 const { liqDayMult, liqHourMap, liqAlign, winMean, medOf, liqImpId, liqImpWinEnd, liqImpDue, liqImpPost, LIQ_IMP_WIN } = L;   // v171
 
 const SITE = (process.env.SITE_URL || 'https://crypto-schedule.signalarchive.workers.dev').replace(/\/+$/, '');
@@ -685,6 +685,37 @@ try {
     if (w.ok && w.total > 0) put(L.liqDayPost(uday - 9 * H, w.coins, w.hours, w.from, null, { end: eend, id: eid, langs: ['en'], ...(px2 && px2.length ? { px: px2 } : {}) }));
   }
 } catch (e) { console.log('[x] 清算でエラー(ほかの下書きは続けます):', e.message); }
+
+// ---- v381: 同じ日の過去のBTC (onthisday)。毎日 12:30 JST に、同じ日付の過去2〜3年のBTC終値といまを比べて投稿する ----
+try {
+  let rows = null;
+  for (const h of ['https://data-api.binance.vision', 'https://api.binance.com']) {
+    try { const r = await fetch(`${h}/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${NOW - 1100 * DAY}&endTime=${NOW}&limit=1000`, { signal: AbortSignal.timeout(20000) }); if (r.ok) { rows = await r.json(); break; } } catch (_) {}
+  }
+  const jmap = new Map();
+  if (Array.isArray(rows)) for (const x of rows) { const d = new Date(+x[0] + JST); jmap.set(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`, +x[4]); }
+  const todayJ = new Date(NOW + JST);
+  const ymd = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  const yrs = [];
+  let nowPx = null;
+  try { const r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT', { signal: AbortSignal.timeout(15000) }); if (r.ok) { const j = await r.json(); nowPx = +j.price; } } catch (_) {}
+  if (!nowPx && rows && rows.length) nowPx = +rows[rows.length - 1][4];
+  for (const y of [1, 2, 3]) {
+    const t = new Date(todayJ.getUTCFullYear() - y, todayJ.getUTCMonth(), todayJ.getUTCDate());
+    const px = jmap.get(ymd(t));
+    if (px != null) yrs.push({ y, px });
+  }
+  const p = L.onthisdayPost(yrs, nowPx);
+  if (p) {
+    const todayStart = dayStart(NOW);
+    let due = todayStart + 12.5 * H;   // 日本時間 12:30
+    if (due < NOW) due += DAY;         // 過ぎたら翌日
+    p.due = due;
+    p.id = 'onthisday:' + isoDay(todayStart);
+    const o = byId.get(p.id);
+    if (!o || !(o.done && (o.done.en || o.done.ja))) { put({ ...p, at: NOW }); console.log('[x] onthisday の下書き:', p.id, 'ja', L.xlen(p.ja), 'en', L.xlen(p.en), 'due', new Date(due).toISOString()); }
+  }
+} catch (e) { console.log('[x] onthisday でエラー:', e.message); }
 
 // ---- 6) 清算の反応(v171。/next.html の案A: 発表を含む1時間を 0 として ±6時間) ----
 //   主要指標(MAJOR)の発表を含む1時間から3時間が終わり、さらに「Coinalyze の4社合算に置き換わった」(/api/liq の do.bf.cut が3時間の終わり以降)後に1本。
