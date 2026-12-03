@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { loadBtc5m } from './pattern.mjs';
 import { weekMatch, liveMatch, liveLine, fomcMatch, fomcHist, spikeMatch, moveMatch, hackMatch, HACKS } from './weekmatch.mjs';   // v204: BTC実況。v206: 全ての投稿で期間を変えて使う
 import { binance24h, spikePostBlock, urgentSpikeText } from '../public/spike-policy.mjs';
+import { buildBtcRsiPost } from './btc-rsi-once.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const L = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(here, '..', 'public', 'xpost-lib.js'))).toString('base64'));
 const SITE = (process.env.SITE_URL || 'https://crypto-schedule.signalarchive.workers.dev').replace(/\/+$/, '');
@@ -35,8 +36,9 @@ async function site(p, opt = {}) {
 // ---- 投稿するもの ----
 const store = await (await site('/api/admin/posts')).json();
 const posts = store.posts || [];
+const rsiIds = new Set(['approved-btc-rsi-once-20261203']);
 const todo = [];
-for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 言語ごとの投稿時刻(dues)と出す言語(langs)
+for (const p of posts.filter((p) => rsiIds.has(p.id) && p.due && !p.upd))   // one-time branch: only the approved RSI post
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));   // v187: 返信(parent あり)は親の後
@@ -242,7 +244,12 @@ for (const { p, lg } of todo) {
     }
   }
   if (!DRY && L.xlen(text) > 280) { console.log(`[post] 文字数オーバー(${L.xlen(text)}/280・日本語は1字2)なので出しません: ${p.id}:${lg}`); FAIL.push({ at: Date.now(), id: p.id, lang: lg, sr: p.sr, status: 'len', detail: '文字数 ' + L.xlen(text) + '/280' }); continue; }   // v263: X は長すぎると 403 で返すので、出す前に止めて分かるようにする
-  const png = await render(p, lg), name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;
+  let png = null;
+  if (rsiIds.has(p.id)) {
+    text = await buildBtcRsiPost();
+    p.ja = text;
+  } else png = await render(p, lg);
+  const name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;
   if (DRY) {
     fs.writeFileSync(path.join(OUT, name + '.txt'), text + `\n\n(${L.xlen(text)}/280)\n`);
     if (png) fs.writeFileSync(path.join(OUT, name + '.png'), png);
@@ -259,7 +266,7 @@ for (const { p, lg } of todo) {
     if (res && res.data && res.data.id) tw.set(p.id + ':' + lg, res.data.id);
     if (res && res.data && res.data.id) { p.tw = { ...(p.tw || {}), [lg]: String(res.data.id) }; if (no) p.no = { ...(p.no || {}), [lg]: no }; }
     console.log(`[post] 投稿しました ${p.id}:${lg} → ${res && res.data && res.data.id}${media ? ' (画像つき)' : ''}`);
-    await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' ? { text } : {}) } }) });   // v382: 更新した急変動/onthisdayの本文を保存
+    await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' || rsiIds.has(p.id) ? { text } : {}) } }) });   // v382 + one-time RSI body
     p.done = p.done || {}; p.done[lg] = Date.now();
     n++;
     await new Promise((r) => setTimeout(r, 3000));
