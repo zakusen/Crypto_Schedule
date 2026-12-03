@@ -762,9 +762,9 @@ try {
 for (const p of out) for (const lg of ['en', 'ja']) if (xlen(p[lg]) > 280) console.log(`[x] 注意: ${p.id} ${lg} が280を超えています(${xlen(p[lg])})`);
 let res = {};
 if (process.env.GITHUB_REF_NAME === 'oneoff/liq-rank-20261203') {
-  const oneoffNow = Date.parse('2026-12-03T15:01:07Z');
-  const oneoff = L.liqDayPost(Date.parse('2026-12-03T00:00:00Z'), {BTC:{long:253093121,short:28330891},ETH:{long:107871618,short:9165350},SOL:{long:21118573,short:1082500},BNB:{long:1402670,short:12011}}, [], null, null, {id:'liqrank:2026-12-03', end:oneoffNow, langs:['ja']});
-  oneoff.ja = '\u6E05\u7B97: \u4ECA\u65E512\u4F4D\u30014.22\u5104\u30C9\u30EB\uFF08\u30ED\u30F3\u30B03.83\u5104\uFF0F\u30B7\u30E7\u30FC\u30C83,859\u4E07\uFF09\u3002\n\u4E0A\u4F4D: 8/19 12.89\u5104\u30016/2 7.48\u5104\u30018/21 7.00\u5104\u30012/5 6.52\u5104\u30016/5 6.44\u5104\u30C9\u30EB\u3002\n\u51FA\u5178: Crypto_Schedule /api/liq\u3001Coinalyze\u5C65\u6B74+Bybit/OKX\u30E9\u30A4\u30D6\u3002UTC\u65E5\u8DB3\u30012026/1/1\u301C12/3\u306E337\u65E5\u3067\u9806\u4F4D\u6BD4\u8F03\u3002\n\u4ECA\u65E5: UTC 00:00\u301C15:01\u6642\u70B9\u3001\u672A\u5B8C\u4E86\u3002';
+  const oneoffNow = Date.parse('2026-12-03T15:23:07Z');
+  const oneoff = L.liqDayPost(Date.parse('2026-12-03T00:00:00Z'), {BTC:{long:253734581,short:30379828},ETH:{long:107875701,short:10255866},SOL:{long:21127013,short:1198435},BNB:{long:1402670,short:13549}}, [], null, null, {id:'liqrank:2026-12-03', end:oneoffNow, langs:['ja']});
+  oneoff.ja = '\u6E05\u7B97: \u4ECA\u65E512\u4F4D\u30014.26\u5104\u30C9\u30EB\uFF08\u30ED\u30F3\u30B03.84\u5104\uFF0F\u30B7\u30E7\u30FC\u30C84,185\u4E07\uFF09\u3002\n\u4E0A\u4F4D: 8/19 12.89\u5104\u30016/2 7.48\u5104\u30018/21 7.00\u5104\u30012/5 6.52\u5104\u30016/5 6.44\u5104\u30C9\u30EB\u3002\n\u51FA\u5178: Crypto_Schedule /api/liq\u3001Coinalyze\u5C65\u6B74+Bybit/OKX\u30E9\u30A4\u30D6\u3002UTC\u65E5\u8DB3\u30012026/1/1\u301C12/3\u306E337\u65E5\u3067\u9806\u4F4D\u6BD4\u8F03\u3002\n\u4ECA\u65E5: UTC 00:00\u301C15:23\u6642\u70B9\u3001\u672A\u5B8C\u4E86\u3002';
   oneoff.img = null; oneoff.h = L.hashStr(oneoff.en + oneoff.ja);
   out.splice(0, out.length, {at:oneoffNow,...oneoff}); drop.splice(0, drop.length);
 }if (out.length || drop.length) res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: out, remove: drop.filter((id) => !out.some((p) => p.id === id)) }) })).json();
