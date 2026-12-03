@@ -40,7 +40,7 @@ for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));
-if (process.env.GITHUB_REF_NAME === 'oneoff/liq-rank-20261203') { for (let i = todo.length - 1; i >= 0; i--) if (todo[i].p.id !== 'liqrank:2026-12-03' || todo[i].lg !== 'ja') todo.splice(i, 1); }
+if (process.env.GITHUB_REF_NAME === 'oneoff/liq-rank-20261203') { const p = posts.find((x) => x.id === 'liqrank:2026-12-03'); todo.splice(0, todo.length, ...(p ? [{p, lg:'ja', d:p.due}] : [])); }
    // v187: 返信(parent あり)は親の後
 if (DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
   for (const sr of ['daily', 'arch', 'week']) { const p = posts.filter((x) => x.sr === sr && x.due).sort((a, b) => Math.abs(a.due - NOW) - Math.abs(b.due - NOW))[0]; if (p) for (const lg of ['en', 'ja']) todo.push({ p, lg }); }
