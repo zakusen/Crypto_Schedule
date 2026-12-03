@@ -713,7 +713,7 @@ try {
     p.due = due;
     p.id = 'onthisday:' + isoDay(todayStart);
     const o = byId.get(p.id);
-    if (!o || !(o.done && (o.done.en || o.done.ja))) { put({ ...p, at: NOW }); console.log('[x] onthisday の下書き:', p.id, 'ja', L.xlen(p.ja), 'en', L.xlen(p.en), 'due', new Date(due).toISOString()); }
+    if (!o) { put({ ...p, at: NOW }); console.log('[x] onthisday の下書き:', p.id, 'ja', L.xlen(p.ja), 'en', L.xlen(p.en), 'due', new Date(due).toISOString()); } else console.log('[x] onthisday: 今日の下書きは既にあるため作成しません', p.id);
   }
 } catch (e) { console.log('[x] onthisday でエラー:', e.message); }
 
