@@ -1,4 +1,5 @@
 import { estimateGarch } from './public/garch-model.mjs';
+import { SPIKE_COOLDOWN_MS, SPIKE_DAILY_LIMIT, spikeEventBlock } from './public/spike-policy.mjs';
 // CRYPTO SIGNAL ARCHIVE の小さなサーバー部分(Cloudflare Worker)。
 //   /api/candles?sym=BTC&tf=1h  … Pacificaのローソク足(公開API・鍵なし)
 //   /api/events                 … 日米欧のマクロ指標カレンダー(TradingViewの公開カレンダー。予備: Forex Factory) + 任意の追加イベント(public/events_manual.json)
@@ -10,7 +11,7 @@ import { estimateGarch } from './public/garch-model.mjs';
 // KVが空・古い・未接続のときだけ、その場で取得する(ライブ取得)。必要な設定: wrangler.jsonc の KV と cron(鍵は不要)
 
 // どの版が公開されているかを /api/events で確認できるようにする目印(コードを直したら更新する)
-const VERSION = '2026-12-03-v381';
+const VERSION = '2026-12-03-v382';
 const PACIFICA = 'https://api.pacifica.fi/api/v1';
 const SYMS = ['BTC', 'ETH', 'SOL', 'BNB'];
 
@@ -1430,7 +1431,7 @@ async function ghDispatch(env, payload) {
 //   ±3% 以上なら x:spk に記録して「X post」を起こす(下書きは tools/x_notify.mjs が Pacifica の足で作り直し、ETH・SOL・BNB・S&P500 も載せる)。
 //   一度出したら6時間は出さない。ふだん(急変動なし)は KV の読み書きをしない。
 //   v121: 直近60分に加えて直近6時間でも見る(どちらも ±3%。60分を優先)。win = 1 / 6(時間)
-const SPIKE_PCT = 3, SPIKE_COIN = 'BTC', SPIKE_COOL = 6 * 36e5, SPIKE_COOL1 = 36e5, SPIKE_WINS = [1], SPIKE_TH = { 1: 3 }, SPIKE_DAY = 2.3;   // v200: 60分の判定は1時間あける(その日の高値・安値からは6時間)
+const SPIKE_PCT = 3, SPIKE_COIN = 'BTC', SPIKE_COOL = 2 * 36e5, SPIKE_COOL1 = 2 * 36e5, SPIKE_WINS = [1], SPIKE_TH = { 1: 3 }, SPIKE_DAY = 2.3;   // v200: 60分の判定は1時間あける(その日の高値・安値からは6時間)
 // v199: 急変動の判定を2本にまとめた。① 直近60分で ±3%(5分足) ② 日本時間のその日の高値から −2.3% / 安値から +2.3%(それぞれ1日1回)。
 //   ② の高値・安値 = その日 0:00(日本時間)からの1時間足の高値・安値 + まだ1時間足になっていない5分足。
 const JST9 = 9 * 3600;
@@ -1461,7 +1462,7 @@ async function spikeStatus(env) {
   const w1 = cur.wins && cur.wins['1h'], dy = cur.day || {};
   const hit = w1 && Math.abs(w1.chg) >= SPIKE_PCT ? '1h' : dy.from_hi != null && dy.from_hi <= -SPIKE_DAY ? 'day_high' : dy.from_lo != null && dy.from_lo >= SPIKE_DAY ? 'day_low' : null;
   let disp = null; try { disp = env.CAL ? await env.CAL.get('x:disp:last', { type: 'json' }) : null; } catch (_) {}
-  return json({ now: new Date(now).toISOString(), rules: { '1h_pct': SPIKE_PCT, 'day_pct': SPIKE_DAY }, last_dispatch: disp ? { at: new Date(disp.at).toISOString(), status: disp.status, ok: disp.status === 204, body: disp.body || undefined, why: disp.why } : null, gh_repo: env.GH_REPO || null, gh_token_set: !!env.GH_DISPATCH_TOKEN, ...cur, would_trigger: hit,
+  return json({ now: new Date(now).toISOString(), rules: { '1h_pct': SPIKE_PCT, 'day_pct': SPIKE_DAY, cooldown_hours: SPIKE_COOLDOWN_MS / 36e5, daily_max: SPIKE_DAILY_LIMIT }, last_dispatch: disp ? { at: new Date(disp.at).toISOString(), status: disp.status, ok: disp.status === 204, body: disp.body || undefined, why: disp.why } : null, gh_repo: env.GH_REPO || null, gh_token_set: !!env.GH_DISPATCH_TOKEN, ...cur, would_trigger: hit,
     last_spike: last ? { at: new Date(last.t).toISOString(), win: last.win || 1, kind: last.kind || '1h', chg: last.hit && last.hit[SPIKE_COIN] } : null,
     cooling_until: last ? (() => { const c = (last.kind || '1h') === '1h' ? SPIKE_COOL1 : SPIKE_COOL; return now - last.t < c ? new Date(last.t + c).toISOString() : null; })() : null });
 }
@@ -1480,6 +1481,8 @@ async function spikeCheck(env) {
   if (!ev) return null;
   const doc = (await env.CAL.get('x:spk', { type: 'json' })) || {};
   const recent = (doc.ev || []).filter((x) => now - x.t < 48 * 36e5);
+  const limited = spikeEventBlock(recent, now, d.day);
+  if (limited) return { ...limited, chg: ev.chg };
   if (ev.kind === '1h') {
     if (recent.some((x) => (x.kind || '1h') === '1h' && now - x.t < SPIKE_COOL1)) return { cooling: ev.chg };   // v200: 60分どうしは1時間あける(次の60分は前と重ならない)
   } else {

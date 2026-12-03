@@ -17,6 +17,7 @@ import { estimateGarch } from '../public/garch-model.mjs';   // v192
 import { loadBtc5m, findSimilar, addContext } from './pattern.mjs';   // v196
 import { weekBoth, HACKS } from './weekmatch.mjs';   // v204: BTC実況
 import { recsFrom, liqFrom, appendLog, fillLog } from './pattern-ctx.mjs';
+import { binance24h, onthisdayKey, onthisdayYearKey, withFallback } from '../public/spike-policy.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const L = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(here, '..', 'public', 'xpost-lib.js'))).toString('base64'));
@@ -338,7 +339,22 @@ try {
   for (const ev of pend) {
     // v148: 線を描く BTC と S&P500 だけ長く取る。ETH・SOL・BNB は始まりと終わりの前後だけ(取得の回数を減らす)。BTC 以外は取れなくても続ける
     const W = ev.win || 1, end = Math.min(NOW, ev.t + 15 * 60000), from = ev.t - (W > 6 ? 49 : W > 1 ? 13 : 7) * H, B = {};
-    B.BTC = await pac('BTC', '5m', from, end);
+    const validateBtcBars = (rows) => {
+      const base = ev.from ? Math.floor(ev.from / (5 * 60000)) * (5 * 60000) : Math.floor((ev.t - W * H) / (5 * 60000)) * (5 * 60000);
+      if (!Array.isArray(rows) || !rows.some((x) => Math.abs(x[0] - base) <= 5 * 60000) || !rows.some((x) => x[0] >= ev.t - 15 * 60000 && x[0] <= end + 5 * 60000)) throw new Error('BTC 5分足の対象時間が揃いません');
+      return rows;
+    };
+    const btcBars = await withFallback(
+      async () => validateBtcBars(await pac('BTC', '5m', from, end)),
+      async () => {
+        const limit = Math.min(1000, Math.ceil((end - from) / (5 * 60000)) + 2);
+        const rows = await klines('BTCUSDT', '5m', from, limit);
+        return validateBtcBars(Array.isArray(rows) ? rows.filter((x) => +x[0] <= end).map((x) => [+x[0], +x[1], +x[2], +x[3], +x[4]]) : []);
+      }
+    );
+    if (!btcBars.rows.length) { console.log('[x] 急変動: Pacifica と Binance のBTC 5分足が取れないので投稿しません', ev.id, btcBars.error || 'no rows'); continue; }
+    B.BTC = btcBars.rows;
+    if (btcBars.source === 'fallback') console.log('[x] 急変動: Pacifica失敗 → Binance BTC 5分足で続行', ev.id);
     try { B.SP500 = await pac('SP500', '5m', from, end); } catch (e) { console.log('[x] 急変動:', e.message, '(S&P500 なしで続けます)'); B.SP500 = []; }
     for (const [c] of COINS) if (c !== 'BTC') {
       try { const s0 = ev.t - W * H; B[c] = [...await pac(c, '5m', s0 - 40 * 60000, s0 + 20 * 60000), ...await pac(c, '5m', ev.t - 40 * 60000, end)]; }
@@ -693,27 +709,23 @@ try {
     try { const r = await fetch(`${h}/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${NOW - 1100 * DAY}&endTime=${NOW}&limit=1000`, { signal: AbortSignal.timeout(20000) }); if (r.ok) { rows = await r.json(); break; } } catch (_) {}
   }
   const jmap = new Map();
-  if (Array.isArray(rows)) for (const x of rows) { const d = new Date(+x[0] + JST); jmap.set(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`, +x[4]); }
-  const todayJ = new Date(NOW + JST);
-  const ymd = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  if (Array.isArray(rows)) for (const x of rows) { const key = onthisdayKey(+x[6]); if (key) jmap.set(key, +x[4]); }
+  const todayStart = dayStart(NOW);
+  let due = todayStart + 12.5 * H;   // 日本時間 12:30
+  if (due < NOW) due += DAY;         // 過ぎたら翌日
   const yrs = [];
-  let nowPx = null;
-  try { const r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT', { signal: AbortSignal.timeout(15000) }); if (r.ok) { const j = await r.json(); nowPx = +j.price; } } catch (_) {}
-  if (!nowPx && rows && rows.length) nowPx = +rows[rows.length - 1][4];
   for (const y of [1, 2, 3]) {
-    const t = new Date(todayJ.getUTCFullYear() - y, todayJ.getUTCMonth(), todayJ.getUTCDate());
-    const px = jmap.get(ymd(t));
-    if (px != null) yrs.push({ y, px });
+    const key = onthisdayYearKey(due, y), px = key && jmap.get(key);
+    if (px != null && Number.isFinite(px)) yrs.push({ y, px });
   }
-  const p = L.onthisdayPost(yrs, nowPx);
+  const quote = await binance24h();
+  const p = L.onthisdayPost(yrs, quote.price, due);
   if (p) {
-    const todayStart = dayStart(NOW);
-    let due = todayStart + 12.5 * H;   // 日本時間 12:30
-    if (due < NOW) due += DAY;         // 過ぎたら翌日
     p.due = due;
-    p.id = 'onthisday:' + isoDay(todayStart);
+    p.id = 'onthisday:' + isoDay(due);
+    p.img = { price: quote.price, fetchedAt: quote.at, src: 'Binance', yrs };
     const o = byId.get(p.id);
-    if (!o) { put({ ...p, at: NOW }); console.log('[x] onthisday の下書き:', p.id, 'ja', L.xlen(p.ja), 'en', L.xlen(p.en), 'due', new Date(due).toISOString()); } else console.log('[x] onthisday: 今日の下書きは既にあるため作成しません', p.id);
+    if (!o || !(o.done && (o.done.en || o.done.ja))) { put({ ...p, at: NOW }); console.log('[x] onthisday の下書き:', p.id, 'ja', L.xlen(p.ja), 'en', L.xlen(p.en), 'due', new Date(due).toISOString()); } else console.log('[x] onthisday: 今日の投稿は既に済みです', p.id);
   }
 } catch (e) { console.log('[x] onthisday でエラー:', e.message); }
 

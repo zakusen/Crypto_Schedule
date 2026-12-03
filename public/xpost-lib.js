@@ -395,7 +395,7 @@ export const fomcOld = (p) => (p.sr === 'pre' || p.sr === 'arch') && /^(pre|arch
 // v328: 自動で出すのは 予定表・BTC×S&P500相関・FOMC/CPI/雇用統計/PCE の予告(1時間前+TOP3)と結果・Binance 2019 vs 2026(90日で自然に終わる) だけ。
 //   止めた: 24時間の清算・巨額清算・指標前後の清算・急変動(と返信・過去比較)・ショック後のBTC・ブームと危機(週・月)・大量清算の後のBTC・週のまとめ。下書きは作られるが投稿されない
 export const AUTO_ON = new Set(['corrts', 'fomc', 'fomcc', 'spike', 'onthisday']);   // v365: 急変動を自動に戻す(日本時間0〜2時に見つけたものだけ・日本語だけ。0〜2時の急変動は平均313)  // v381: 同じ日の過去のBTC
-export const SPIKE_AUTO_H = [0, 2];   // 日本時間の0:00〜1:59   // v357: Binance 2019 vs 2026(shockbn)も止めた(節目の日以外にも出たため。下書きも作らない)   // v337: 指標の結果(fomcres)も止めた
+export const SPIKE_AUTO_H = [0, 24];   // v382: 急変動の自動投稿は終日。日次上限と間隔は Worker/投稿側で制限
 const spikeHourOk = (p) => { if (p.sr !== 'spike') return true; const h = new Date((p.due || 0) + 9 * H).getUTCHours(); return h >= SPIKE_AUTO_H[0] && h < SPIKE_AUTO_H[1]; };   // v365
 export const isAuto = (p) => !p.man && !fomcOld(p) && spikeHourOk(p) && !((p.sr === 'fomc' || p.sr === 'fomcc') && p.img && FOMC_OFF.has(p.img.n)) && (AUTO_ON.has(p.sr) || (p.sr === 'daily' && isoDay(p.due || 0) >= AUTO_DAILY_FROM));
 // Worker が見張る「自動投稿の予定」(小さく保つ): 未投稿の自動投稿 + これからの主要指標の発表65分後
@@ -1363,31 +1363,29 @@ export function voice(P, lg, tags = '$BTC') {
 }
 // ---- v381: 同じ日の過去のBTC（onthisday）。2〜3年前の同じ月日の終値をいまと比べる。事実だけ。データが無い年は飛ばす ----
 // yrs = [{y,px}](過去の同じ日の終値)、nowPx = 現在値。件数は yrs に合わせる(最大3)。返り値 null 時はデータ不足で出さない。
-export function onthisdayPost(yrs, nowPx) {
+export function onthisdayPost(yrs, nowPx, target = Date.now()) {
   const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
-  const pctStr = (a, b) => { const p = pct(a, b); const d = p > 0 ? '＋' : p < 0 ? '−' : '±'; return `${d}${Math.abs(p).toFixed(2)}％`; };
+  const today = new Date(target + JST), month = today.getUTCMonth() + 1, day = today.getUTCDate();
   const build = (lang) => {
     const en = lang === 'en';
-    const ytxt = en ? 'years ago today' : '年前の今日';
-    const arrow = en ? ' → ' : ' → ';
-    const nowWord = en ? 'now' : 'いま';
+    const arrow = ' → ', nowWord = en ? 'now' : 'いま';
     const same = en ? '(same date:' : '（同じ日付で';
     const close = en ? '%)' : '％）';
-    const plus = en ? '+' : '＋'; const minus = en ? '-' : '−'; const pm = en ? '±' : '±';
+    const plus = en ? '+' : '＋', minus = en ? '−' : '−', pm = '±';
     const lines = [];
     for (const y of (yrs || [])) {
       if (!y || y.px == null || !(nowPx > 0)) continue;
-      const p = pct(y.px, nowPx);
-      const d = p > 0 ? plus : p < 0 ? minus : pm;
-      lines.push(`・${y.y}${ytxt}: BTC ${usd(y.px)}${arrow}${nowWord} ${usd(nowPx)}${same} ${d}${Math.abs(p).toFixed(2)}${close}`);
+      const p = pct(y.px, nowPx), d = p > 0 ? plus : p < 0 ? minus : pm;
+      const age = en ? `${y.y} year${y.y === 1 ? '' : 's'} ago today` : `${y.y}年前の今日`;
+      lines.push(`・${age}: BTC ${usd(y.px)}${arrow}${nowWord} ${usd(nowPx)} ${same} ${d}${Math.abs(p).toFixed(2)}${close}`);
     }
     if (!lines.length) return null;
-    const h = en ? `BTC vs the same date in the past.` : `BTC、いまと同じ日付の過去といま。`;
+    const h = en ? `BTC on Dec ${day} vs the same date in past years.` : `BTC、${month}/${day}と同じ日付の過去比較。`;
     return voice({ h, b: lines.slice(0, 3) }, lang, en ? '$BTC #Bitcoin #BTC' : '$BTC #ビットコイン #BTC');
   };
   const ja = build('ja'), en = build('en');
   if (!ja || !en) return null;
-  return { id: 'onthisday:' + isoDay(Date.now()), sr: 'onthisday', due: Date.now(), ja, en, h: hashStr(ja + en) };
+  return { id: 'onthisday:' + isoDay(target), sr: 'onthisday', due: target, ja, en, h: hashStr(ja + en) };
 }
 // v341: ニュース×相関(コピペ)。見出し(ニュース)は手で入れ、相関は CSA の記録(KV の ct = 自動投稿の相関と同じもの)から
 export function newsCorrDraft(c, o, now) {

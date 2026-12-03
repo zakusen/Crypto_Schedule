@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import { loadBtc5m } from './pattern.mjs';
 import { weekMatch, liveMatch, liveLine, fomcMatch, fomcHist, spikeMatch, moveMatch, hackMatch, HACKS } from './weekmatch.mjs';   // v204: BTC実況。v206: 全ての投稿で期間を変えて使う
+import { binance24h, spikePostBlock, urgentSpikeText } from '../public/spike-policy.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const L = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(here, '..', 'public', 'xpost-lib.js'))).toString('base64'));
 const SITE = (process.env.SITE_URL || 'https://crypto-schedule.signalarchive.workers.dev').replace(/\/+$/, '');
@@ -139,6 +140,10 @@ async function liveFor(p, lg, now) {
 const LIVE = {};   // v204: サイトのカード用に保存する
 const tw = new Map();   // v187: この回に出した投稿のID(返信用)
 for (const { p, lg } of todo) {
+  if (p.sr === 'spike' && !DRY) {
+    const blocked = spikePostBlock(posts, Date.now());
+    if (blocked) { console.log('[post] 急変動の上限・間隔で見送り:', JSON.stringify(blocked), p.id); continue; }
+  }
   if (n >= MAX_POSTS && !p.parent) { console.log('[post] 1回の上限に達したので残りは次回'); break; }   // v188: 返信は上限でも親と一緒に出す(親だけ出て返信が捨てられるのを防ぐ)
   // v187: 返信は、この回に親を出した時だけ(親の投稿IDが要る)。親が前の回に出ていたら返信は出さずに済みにする
   let reply = null;
@@ -208,6 +213,24 @@ for (const { p, lg } of todo) {
     } catch (e) { console.log('[post] BTC実況を作れませんでした(いつもの画像で出します):', e.message); }
     if (p.sr === 'spkcmp' && !(p.img && p.img.live && p.img.live[lg])) { console.log('[post] 過去の急変動との比較: 計算できないので出しません', p.id); continue; }
   }
+  if (p.sr === 'spike' && lg === 'ja' && !DRY) {
+    try {
+      const quote = await binance24h();
+      text = urgentSpikeText(quote, L.voice);
+      p.img = { ...(p.img || {}), quote: { price: quote.price, change: quote.change, at: quote.at, src: 'Binance spot BTCUSDT' } };
+      console.log(`[post] 急変動: 送信前にBinance現物を更新 price=$${quote.price} change=${quote.change}% at=${new Date(quote.at).toISOString()}`);
+    } catch (e) { console.log('[post] 急変動: 送信直前のBinance価格を取れないため投稿しません', e.message); continue; }
+  }
+  if (p.sr === 'onthisday' && !DRY) {
+    try {
+      const quote = await binance24h();
+      const fresh = L.onthisdayPost(p.img && p.img.yrs, quote.price, p.due);
+      if (!fresh) { console.log('[post] onthisday: 過去データが無いので投稿しません', p.id); continue; }
+      p.ja = fresh.ja; p.en = fresh.en; p.h = fresh.h; p.img = { ...(p.img || {}), price: quote.price, fetchedAt: quote.at, src: 'Binance' };
+      text = fresh[lg];
+      console.log(`[post] onthisday: Binance価格を送信前に更新 price=$${quote.price} at=${new Date(quote.at).toISOString()} date=${p.id}`);
+    } catch (e) { console.log('[post] onthisday: 送信直前のBinance価格を取れないため投稿しません', e.message); continue; }
+  }
   if (no) { const d = lg === 'en' ? new Date(Date.now()) : new Date(Date.now() + 9 * 36e5), tag = `🔹 ${lg === 'en' ? ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()] + ' ' + d.getUTCDate() : (d.getUTCMonth() + 1) + '/' + d.getUTCDate()} · #${no}`; if (L.xlen(text + '\n\n' + tag) <= 280) text += '\n\n' + tag; }
   // v379: 自動投稿の末尾に言語別の BTC タグを付ける(7日間テスト)。長い場合は末尾側の補足行から詰める。
   if (L.isAuto(p)) {
@@ -236,7 +259,7 @@ for (const { p, lg } of todo) {
     if (res && res.data && res.data.id) tw.set(p.id + ':' + lg, res.data.id);
     if (res && res.data && res.data.id) { p.tw = { ...(p.tw || {}), [lg]: String(res.data.id) }; if (no) p.no = { ...(p.no || {}), [lg]: no }; }
     console.log(`[post] 投稿しました ${p.id}:${lg} → ${res && res.data && res.data.id}${media ? ' (画像つき)' : ''}`);
-    await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' ? { text } : {}) } }) });   // v210: FOMC は実際に出した本文を残す
+    await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' ? { text } : {}) } }) });   // v382: 更新した急変動/onthisdayの本文を保存
     p.done = p.done || {}; p.done[lg] = Date.now();
     n++;
     await new Promise((r) => setTimeout(r, 3000));
