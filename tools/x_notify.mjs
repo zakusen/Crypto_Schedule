@@ -758,6 +758,31 @@ try {
   }
 } catch (e) { console.log('[x] 清算の反応でエラー(ほかの下書きは続けます):', e.message); }
 
+// ---- 2026-12-04 の1回限り: BTC日足の確定値の2本(画像つき・単独・手で投稿)。作業ブランチだけ。UTC 12/4 00:00 より前は数字を取らない ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204') {
+  try {
+    const rows = []; let start = Date.UTC(2017, 7, 17), host = null;
+    while (start < NOW) {
+      let page = null;
+      for (const h of host ? [host] : BASES) {
+        try { const r = await fetch(`${h}/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${start}&limit=1000`, { signal: AbortSignal.timeout(20000) }); if (r.ok) { page = await r.json(); host = h; break; } } catch (_) {}
+      }
+      if (!Array.isArray(page)) throw new Error('Binanceの日足を取得できません');
+      if (!page.length) break;
+      for (const x of page) rows.push([+x[0], +x[1], +x[2], +x[3], +x[4]]);
+      start = +page[page.length - 1][0] + DAY;
+    }
+    const st = L.oneoffDailyStats(rows, NOW);
+    if (!st) console.log('[x] oneoff: 確定値を作れません(UTC 12/4 00:00 より前、またはデータ不足)');
+    else for (const p of L.oneoffDropPosts(st, NOW)) {
+      delete p.parent;   // 単独の投稿(返信にしない)
+      const o = byId.get(p.id);
+      if (o && o.done && (o.done.ja || o.done.en)) { console.log('[x] oneoff: 投稿済みなので作り直しません', p.id); continue; }
+      put(p); console.log('[x] oneoff の下書き:', p.id, 'ja', L.xlen(p.ja), 'rank/count', st.rank.rank, st.drop.total);
+    }
+  } catch (e) { console.log('[x] oneoff でエラー:', e.message); }
+}
+
 // ---- 保存・通知 ----
 for (const p of out) for (const lg of ['en', 'ja']) if (xlen(p[lg]) > 280) console.log(`[x] 注意: ${p.id} ${lg} が280を超えています(${xlen(p[lg])})`);
 let res = {};

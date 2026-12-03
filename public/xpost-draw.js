@@ -1845,9 +1845,59 @@ function drawNiagara(g, d, lg) {
   lt(g, (en ? 'Past record. Not a forecast.' : '過去の記録で、今回も同じとは限りません'), 44, 1470, { s: 16, w: 700, c: '#ff9a9a' });
   g.font = `700 13px ${LN}`; g.letterSpacing = '3px'; const tw = g.measureText('CRYPTO SIGNAL ARCHIVE').width; g.fillStyle = '#cfe0f2'; g.fillText('CRYPTO SIGNAL ARCHIVE', W - 44 - tw, 1468); g.letterSpacing = '0px'; lt(g, 'CSA', W - 56 - tw, 1474, { s: 30, w: 900, f: LN, a: 'right' });
 }
+function drawBtcDropRank(g, d, lg) {
+  const en = lg === 'en';
+  frame(g, en ? 'BTC DAILY DECLINE RANKING' : 'BTC 日足の下落幅ランキング', '');
+  txt(g, en ? 'UTC DAILY CANDLE · CONFIRMED' : 'UTC日足 · 確定値', 54, 126, { size: 18, w: 700, fam: MONO, col: C.cyan, ls: 1 });
+  txt(g, d.day, 54, 184, { size: 42, w: 700, fam: MONO, col: C.tx });
+  txt(g, en ? 'RANK AMONG ALL CONFIRMED DAYS' : '確定した全日の中での順位', 54, 237, { size: 18, w: 700, col: C.mut });
+  txt(g, `${en ? 'Rank' : '順位'}  #${d.rank}`, 54, 322, { size: 58, w: 800, fam: MONO, col: C.gold });
+  txt(g, `${d.change > 0 ? '+' : ''}${d.change.toFixed(2)}%`, 54, 394, { size: 48, w: 800, fam: MONO, col: C.dn });
+  txt(g, `${en ? 'Previous close' : '前日終値'}  $${Number(d.previousClose).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 54, 454, { size: 21, w: 700, fam: MONO, col: C.tx });
+  txt(g, `${en ? 'Close' : '終値'}  $${Number(d.checkPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 54, 490, { size: 21, w: 700, fam: MONO, col: C.tx });
+  g.fillStyle = C.line; g.fillRect(628, 115, 1, 430);
+  txt(g, en ? 'LARGEST CONFIRMED DAILY DROP' : '確定日足の歴代最大下落', 670, 151, { size: 17, w: 600, fam: MONO, col: C.cyan });
+  txt(g, d.worst.date, 670, 211, { size: 31, w: 600, fam: MONO, col: C.tx });
+  txt(g, `${d.worst.change.toFixed(2)}%`, 670, 287, { size: 58, w: 600, fam: MONO, col: C.dn });
+  txt(g, en ? `Confirmed period: ${d.period}` : `確定日足の比較期間: ${d.period}`, 670, 354, { size: 17, w: 600, col: C.mut });
+  txt(g, en ? `${d.count.toLocaleString()} confirmed daily candles` : `${d.count.toLocaleString()}件の確定日足`, 670, 383, { size: 17, w: 600, col: C.mut });
+  (d.records || []).slice(0, 6).forEach((r, i) => {
+    const y = 430 + i * 28, col = r.target ? C.gold : C.mut;
+    if (r.target) { g.fillStyle = 'rgba(255,201,77,0.10)'; g.fillRect(654, y - 22, 500, 27); }
+    txt(g, r.target ? (en ? 'TODAY' : '対象日') : `#${r.rank}`, 670, y, { size: 16, w: 600, fam: MONO, col });
+    txt(g, r.date, 770, y, { size: 16, w: 600, fam: MONO, col: r.target ? C.tx : C.mut });
+    txt(g, `${r.change > 0 ? '+' : ''}${r.change.toFixed(2)}%`, 1132, y, { size: 16, w: 600, fam: MONO, col: r.target ? C.gold : C.dn, align: 'right' });
+  });
+  txt(g, en ? 'Source: Binance BTCUSDT daily · Historical record, not a forecast' : '出典: Binance BTCUSDT 日足 · 過去の記録で、予測ではありません', W - 40, Hh - 15, { size: 16, w: 600, col: C.tx, align: 'right', max: 1090 });
+}
+function drawBtcDropDays(g, d, lg) {
+  const en = lg === 'en', rows = d.rows || [];
+  frame(g, en ? 'BTC DAYS DOWN 7% OR MORE' : 'BTC 7%以上下げた日', '');
+  txt(g, en ? 'RECENT 10 CONFIRMED UTC DAILY CLOSES' : '直近10件 · UTC日足の確定値', 44, 105, { size: 17, w: 700, fam: MONO, col: C.cyan, ls: 1 });
+  txt(g, en ? `${d.total} days down 7% or more (all)` : `7%以上下げた日は全${d.total}回`, W - 44, 105, { size: 17, w: 700, col: C.gold, align: 'right' });
+  const xs = [54, 380, 640, 880, 1120], head = en ? ['UTC DATE', 'CLOSE', 'DAY', '+7D', '+30D'] : ['UTC日付', '終値', '当日', '7日後', '30日後'];
+  head.forEach((x, i) => txt(g, x, xs[i], 151, { size: 16, w: 600, fam: MONO, col: C.gold, align: i ? 'right' : 'left' }));
+  g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(44, 166); g.lineTo(W - 44, 166); g.stroke();
+  rows.forEach((r, i) => {
+    const y = 204 + i * 39;
+    if (i % 2 === 0) { g.fillStyle = 'rgba(255,255,255,0.025)'; g.fillRect(44, y - 27, W - 88, 34); }
+    txt(g, r.date, xs[0], y, { size: 18, w: 600, fam: MONO, col: C.tx });
+    txt(g, '$' + Number(r.close).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), xs[1], y, { size: 18, w: 600, fam: MONO, col: C.tx, align: 'right' });
+    [r.day, r.d7, r.d30].forEach((v, j) => {
+      if (typeof v !== 'number') { txt(g, en ? 'NOT YET' : '未到来', xs[j + 2], y, { size: 18, w: 600, fam: MONO, col: C.mut, align: 'right' }); return; }
+      txt(g, `${v > 0 ? '+' : ''}${v.toFixed(2)}%`, xs[j + 2], y, { size: 18, w: 600, fam: MONO, col: v > 0 ? C.up : C.dn, align: 'right' });
+    });
+  });
+  txt(g, en ? `7 days later: up ${d.summary.up7} · down ${d.summary.down7}` : `7日後: 上昇 ${d.summary.up7}・下落 ${d.summary.down7}`, 54, 610, { size: 18, w: 600, col: C.tx });
+  txt(g, en ? `30 days later: up ${d.summary.up30} · down ${d.summary.down30}` : `30日後: 上昇 ${d.summary.up30}・下落 ${d.summary.down30}`, 520, 610, { size: 18, w: 600, col: C.tx });
+  txt(g, en ? 'Source: Binance BTCUSDT daily · Historical record, not a forecast' : '出典: Binance BTCUSDT 日足 · 過去の記録で、予測ではありません', W - 40, Hh - 15, { size: 16, w: 600, col: C.tx, align: 'right', max: 1090 });
+}
+
 export async function drawPost(p, lg) {
   await loadFonts(JSON.stringify(p.img) + 'イベント前後今日週来変動発表日本時間予定なしほか件翌年月日このあと前回指標重要度順同じ時間の変化米国市場外相関足強中程度弱逆連動無係時間前後直近' + '暗号資産ブーム危機歴史全体時価総額対数目盛り塗り輪盗まれ失われ面積波各テーマ資金量最大推定含主な時点数字並べ原因示直近月預かり資産貸し出しステーブル発行額取引高日ごと範囲一覧百万記録大きな終値今回年' + '強制決済買い売り証拠金足りなくなったポジション取引所強制的に決済されること銘柄別価格取得できませんでした下げたところで上げたまとめて清算された多かった最大時間ごと上下合算全市場' + '米中間選挙投票日年間最安確定伸びます例影響判断前後時間足終値破産申請' + '相関推移左軸右軸価格変化率同方向逆方向現在直近傾向関係はっきりした計算騰落率ぶん使って出来事原因影響向き分かりませんデータ不足流出急変動' + 'ショック後発生前日終値並べる比較同じ目今回前回水準戻るまで最安連鎖破綻崩壊上昇相場途中被害規模約倍ちがう基金全額補償発表出金停止週間足推計当時万億' + '定期更新区切り次動いたら' + '凍結未凍結保有積み上げ交換回数時間ごとアドレス持つ方向売る件現況独自追跡記録確認合計預けた別含まないウォレット出金大きさ量四角今回取得できず数字すべて入金売却証拠ではありません出典前回から発生替え日本' + '❄🔒🧊最初受取先残っている行き先時系列日本時間刻送り先コントラクトへ' + '過去最大の流出今回発生から12時間資金動き確定疑い未確認新しい送金先数今ここ凍結億ドルのまま約万上記録交換分散移動別小分け以内' + '巨額清算額直近銘柄別ロングショート記録は途中からの最大1件全市場ではありません公開清算ストリームの合算' + '今のBTCがなぞっている過去実況一致率点線＝その後予測月火水木金土日〜予定これまでの投稿同じ日主要な指標はありませんほか件資金はどこへ送金新しい送金先交換コントラクトへ件数最初追跡終わり方残存段数上限未追跡確定オンチェーン記録証拠大型ハッキング流出疑い未確認発生声明まで、あと戻るのか同じような前の価格に戻った以内中央値形が近かった回復日予測記録直近急落急騰その後下げた上げた回中以上水色今回点線時間半分今回に最も似た重ねる各回の発表前形状比較は返信へ①②③確率ではありません上昇下落結果並べ残り選定使計算基準価格騰落率' + '平常日比直前中央値取り直し数時間のみを含む次の清算経済指標発表を含む反応棒今回過去各回太線細線倍率平均因果示すものではありませんの合算1時間足あたり' + '元値超さらに細線新しい札結果まだ戻っていない目底割れ割らず後前安値戻した日足最直近数える今形年回探物差型位下上方時間急落議事要旨崩金融融議論無関係逆向因果示記録出典足分以内半分戻'  + '恐怖指数極度中立以上なった初めて水準ほか推定' + '戻るまで目分からない' + '最高値半値割れいまそれぞれ底前下げ相場以下最安' + '連続米国価格下回る始まった終了終わった後異なる除外ずれ' + '大量清算の後山積み上がったまだ戻る' + 'ランキング推移' + '時期のうち位今回下回近かった' + '平常時倍番目順位多かった' + '多さ位真ん中最も少ない棒ごと' + '年以降すべての日変化ロング清算建玉匹敵する回前後終値割合倍条件入る少ないため差小さい順合計無期限記録上' + '事件疑惑中後' + 'AI暗号資産主要企業トップ突然退いた日今ここ選び方性質それぞれ違います破産解任司法取引辞任伝えられた氏' + '今回の下げと形が最も近い過去当時この先はまだ分からない米大きな流出破綻同じ時期に起きたことで原因とは限りません出来事記録すべて日前目後' + '参考直前細い点線左うち' + '同じだけここから最も近い形差最小予想ではありませんそろえた前線' + '下げた後回その後日間どうだったか今回より上下幅底をつけるまで中央値最大半分入る帯すべて範囲届いた初めて変化あける足終値安値点古い順そこから' + '今日同じ形をした過去日直近いま一致率窓始まり差小さい順選離右側終わり変化相関確率' + '反発歴史下げた後各回中央値直近最大始値終値以下続き数える範囲超えた線端切っています上戻った' + '大型上場日どう動いたか前後今夜終値いまここから先週間後過去記録今回同じとは限りません時期原因示米国市場取引開始時間分足金との相関線何なのか日足直近いま上から来た回年持ちこたえた割り込んだ付安値後線からに入った終値下底サイン点灯定義先固定判定週足連続安高値極度恐怖資金調達率建玉急減指数平均不可以降全部中央値新回うち最安価格出典強欲史上最大つ同じ値段だったそのとき週ほぼ前回道重ねると横縦目先記録だけ安値凡例日で度目のパニック売りまで戻った清算億ドル超約今夜時間足報道週足が以上続けて下げた時期年以降で回今を含む薄い赤連続終わって後暫定月曜始まり重ねると前の終値横は週天井そこから底いま下げ幅を戻した分足刻日本直近同じ形倍割合ポイント超えた割った中央値当てはまる回はなかった変化本以内今回のうち後過去恐怖指数が割ったあと線色その日と強欲極度中立いま上下半導体いちばん連動しているのはハイニックスサムスン価格参考テスライーロンマイクロンサンディスクマスク関連でと値動き基準前逆に動く無関係同じ向きこの幅前計算' + p[lg]);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const g = cv.getContext('2d');
+  if (p.sr === 'droprank' && p.img && p.img.btcrank) { drawBtcDropRank(g, p.img.btcrank, lg); return cv; }   // 2026-12-04 の1回限り(確定値)
+  if (p.sr === 'drop7' && p.img && p.img.btc7days) { drawBtcDropDays(g, p.img.btc7days, lg); return cv; }
   if (p.sr === 'ipo' && p.img && p.img.ipo) { cv.width = W; cv.height = 1500; drawIpo(g, p.img.ipo, lg); return cv; }   // v343: 大型上場の日
   if (p.sr === 'aicorr' && p.img && p.img.aic) { cv.width = W; cv.height = 1350; drawAiCorr(g, p.img.aic, lg); return cv; }   // v366: BTC × AI・半導体
   if (p.sr === 'fearx' && p.img && p.img.fearx) { cv.width = W; cv.height = 1350; drawFearx(g, p.img.fearx, lg); return cv; }   // v363: 恐怖指数が10を割ったあと

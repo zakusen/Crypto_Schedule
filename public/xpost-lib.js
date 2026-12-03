@@ -988,6 +988,53 @@ export function dropStudy(k, th, D = 30, A = 60) {
     s: { ddMed: +q(done.map((e) => e.dd), .5).toFixed(1), ddMin: Math.min(...done.map((e) => e.dd)), ldMed: Math.round(q(done.map((e) => e.ld), .5)), up30: done.filter((e) => e.p[30] > 0).length, m30: +band.md[30].toFixed(1), m60: +band.md[A].toFixed(1) },
     live: live ? { p: live.p.filter((v) => v != null), t: live.t } : null };
 }
+// ---- 2026-12-04 の1回限り(手で投稿): BTC日足の確定値の2本(画像つき・単独の投稿)。対象は UTC 2026-12-03 の日足 ----
+// 確定は UTC 12/4 00:00(日本時間 9:00)。それより前は数字を出さない。未確定の当日の足は使わない。自動投稿にはしない(man)
+export const ONEOFF_DAY = Date.UTC(2026, 11, 3), ONEOFF_READY = Date.UTC(2026, 11, 4);
+const oneoffRound = (v, digits = 2) => Math.round(v * 10 ** digits) / 10 ** digits;
+const oneoffPct = (a, b) => oneoffRound((a / b - 1) * 100);
+const oneoffDate = (t) => new Date(t).toISOString().slice(0, 10);
+// rows: Binance 1d の [開始時刻, 始値, 高値, 安値, 終値](終値は [4])
+export function oneoffDailyStats(rows, now = Date.now()) {
+  if (now < ONEOFF_READY || !Array.isArray(rows)) return null;
+  const today = Math.floor(now / DAY) * DAY;
+  const bars = rows.map((r) => [+r[0], +r[4]]).filter((r) => r[0] < today && r[1] > 0).sort((a, b) => a[0] - b[0]);
+  const ti = bars.findIndex((b) => b[0] === ONEOFF_DAY);
+  if (ti < 1) return null;
+  const ch = [];   // 騰落率(%) = 当日終値 / 前日終値 − 1。対象日(UTC 12/3)までの確定日
+  for (let i = 1; i <= ti; i++) ch.push({ date: oneoffDate(bars[i][0]), i, close: bars[i][1], change: (bars[i][1] / bars[i - 1][1] - 1) * 100 });
+  const target = ch[ch.length - 1];
+  const rankOf = (v) => 1 + ch.filter((x) => x.change < v).length;   // 1位が最大下落
+  const top = [...ch].sort((a, b) => a.change - b.change).slice(0, 5);
+  const rank = rankOf(target.change);
+  const rankData = { day: target.date, previousClose: bars[ti - 1][1], checkPrice: target.close, change: oneoffRound(target.change, 4), rank,
+    count: ch.length, period: `${ch[0].date}–${target.date}`, worst: { date: top[0].date, change: oneoffRound(top[0].change) },
+    records: [...top.filter((x) => x.date !== target.date).map((x) => ({ date: x.date, change: oneoffRound(x.change), rank: rankOf(x.change) })),
+      { date: target.date, change: oneoffRound(target.change), rank, target: true }] };
+  // 7%以上下落(騰落率 ≤ −7%)の日すべて。直近10件は新しい順。7日後・30日後は終値同士。未到来は '未到来'
+  const drops = ch.filter((x) => x.change <= -7);
+  const rows10 = drops.slice(-10).reverse().map((x) => {
+    const a = bars[x.i + 7], b = bars[x.i + 30];
+    return { date: x.date, close: x.close, day: oneoffRound(x.change), d7: a ? oneoffPct(a[1], x.close) : '未到来', d30: b ? oneoffPct(b[1], x.close) : '未到来' };
+  });
+  const num = (k) => rows10.map((r) => r[k]).filter((v) => typeof v === 'number');
+  const s7 = num('d7'), s30 = num('d30');
+  const dropData = { total: drops.length, rows: rows10, summary: { up7: s7.filter((v) => v > 0).length, down7: s7.filter((v) => v < 0).length, up30: s30.filter((v) => v > 0).length, down30: s30.filter((v) => v < 0).length, n7: s7.length, n30: s30.length } };
+  return { rank: rankData, drop: dropData, bars: bars.length, lastBar: oneoffDate(bars[bars.length - 1][0]) };
+}
+export function oneoffDropPosts(st, now = Date.now()) {
+  const r = st.rank, d = st.drop, s = d.summary, pc = (v) => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+  const top3 = r.records.filter((x) => !x.target).slice(0, 3).map((x) => `${x.date} ${pc(x.change)}`).join('、');
+  const ja1 = `BTC日足の下落幅ランキング（UTC ${r.day}・確定値）\n${r.day}の騰落は${pc(r.change)}で、確定した${r.count.toLocaleString()}日のうち${r.rank}位です（1位が最大下落）。\n上位: ${top3}\n過去の記録です。予測ではありません。`;
+  const en1 = `BTC daily decline ranking (UTC ${r.day}, confirmed): ${pc(r.change)}, rank #${r.rank} of ${r.count.toLocaleString()} confirmed days (1 = largest drop).\nHistorical record. Not a forecast.`;
+  const ja2 = `BTCの日足で7%以上下げた日: 2017-08-18以降 全${d.total}回（UTC確定値）。直近10件は画像のとおりです。\n7日後: 上昇${s.up7}・下落${s.down7} / 30日後: 上昇${s.up30}・下落${s.down30}（未到来を除く）。\n過去の記録です。予測ではありません。`;
+  const en2 = `BTC daily closes down 7% or more: ${d.total} days since 2017-08-18 (UTC, confirmed). Latest 10 in the image.\n7d later: ${s.up7} up, ${s.down7} down / 30d later: ${s.up30} up, ${s.down30} down (excluding not yet).\nHistorical record. Not a forecast.`;
+  const mk = (p) => ({ ...p, man: 1, due: now, langs: ['ja'], h: hashStr(p.en + p.ja + JSON.stringify(p.img)) });
+  return [
+    mk({ id: `oneoff-drop-rank:${r.day}`, sr: 'droprank', ja: ja1, en: en1, img: { btcrank: r } }),
+    mk({ id: `oneoff-drop7:${r.day}`, sr: 'drop7', ja: ja2, en: en2, img: { btc7days: d } }),
+  ];
+}
 export function dropDraft(ds, now) {
   const s = ds.s, sg = (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
   const dj = (t) => { const d = new Date(t); return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`; }, nr = ds.near;

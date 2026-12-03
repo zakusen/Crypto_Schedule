@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>CSA oneoff drop images</title>
+<style>html,body{margin:0;background:#07080f}canvas{display:block}</style>
+<script type="module">
+// 見本の画像を描く(oneoff-out/posts.json の2本)。?kind=rank か ?kind=days。画像は 1200x675
+import { drawPost } from '../public/xpost-draw.js';
+const kind = new URL(location).searchParams.get('kind') === 'days' ? 'drop7' : 'droprank';
+const posts = await (await fetch('../oneoff-out/posts.json')).json();
+const p = posts.find((x) => x.sr === kind);
+const cv = await drawPost(p, 'ja');
+document.body.replaceChildren(cv);
+document.title = kind === 'droprank' ? 'sample-drop-rank' : 'sample-days-down-7pct';
+window.rendered = true;
+</script>
