@@ -761,10 +761,10 @@ try {
 // ---- 保存・通知 ----
 for (const p of out) for (const lg of ['en', 'ja']) if (xlen(p[lg]) > 280) console.log(`[x] 注意: ${p.id} ${lg} が280を超えています(${xlen(p[lg])})`);
 let res = {};
-if (process.env.GITHUB_REF_NAME === 'oneoff/liq-rank-20261203') {
-  const oneoffNow = Date.parse('2026-12-03T15:23:07Z');
-  const oneoff = L.liqDayPost(Date.parse('2026-12-03T00:00:00Z'), {BTC:{long:253734581,short:30379828},ETH:{long:107875701,short:10255866},SOL:{long:21127013,short:1198435},BNB:{long:1402670,short:13549}}, [], null, null, {id:'liqrank:2026-12-03', end:oneoffNow, langs:['ja']});
-  oneoff.ja = '\u6E05\u7B97: \u4ECA\u65E512\u4F4D\u30014.26\u5104\u30C9\u30EB\uFF08\u30ED\u30F3\u30B03.84\u5104\uFF0F\u30B7\u30E7\u30FC\u30C84,185\u4E07\uFF09\u3002\n\u4E0A\u4F4D: 8/19 12.89\u5104\u30016/2 7.48\u5104\u30018/21 7.00\u5104\u30012/5 6.52\u5104\u30016/5 6.44\u5104\u30C9\u30EB\u3002\n\u51FA\u5178: Crypto_Schedule /api/liq\u3001Coinalyze\u5C65\u6B74+Bybit/OKX\u30E9\u30A4\u30D6\u3002UTC\u65E5\u8DB3\u30012026/1/1\u301C12/3\u306E337\u65E5\u3067\u9806\u4F4D\u6BD4\u8F03\u3002\n\u4ECA\u65E5: UTC 00:00\u301C15:23\u6642\u70B9\u3001\u672A\u5B8C\u4E86\u3002';
+if (process.env.GITHUB_REF_NAME === 'oneoff/liq-rank2-20261204') {
+  const oneoffNow = Date.parse('2026-12-03T18:30:00Z');
+  const oneoff = L.liqDayPost(Date.parse('2026-12-03T00:00:00Z'), {BTC:{long:481826436,short:73938954},ETH:{long:206351892,short:33845651},SOL:{long:35526453,short:3749637},BNB:{long:5567825,short:96168}}, [], null, null, {id:'liqrank2:2026-12-03', end:oneoffNow, langs:['ja']});
+  oneoff.ja = "清算額、今日は2026年で2位。\n8.41億ドル（ロング7.29億／ショート1.12億）。\n1位 8/19 12.89億、3位 6/2 7.48億、4位 8/21 7.00億ドル。\nBTC・ETH・SOL・BNBの合計、UTC日足（Coinalyzeほか）。12/3 18:30 UTC時点・未確定。\n#ビットコイン #BTC"; oneoff.sr = 'liqrank'; delete oneoff.parent;
   oneoff.img = null; oneoff.h = L.hashStr(oneoff.en + oneoff.ja);
   out.splice(0, out.length, {at:oneoffNow,...oneoff}); drop.splice(0, drop.length);
 }if (out.length || drop.length) res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: out, remove: drop.filter((id) => !out.some((p) => p.id === id)) }) })).json();
