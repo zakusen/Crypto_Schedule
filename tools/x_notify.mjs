@@ -41,10 +41,10 @@ async function site(p, opt = {}) {
   if (!r.ok) { let b = ''; try { b = (await r.text()).slice(0, 160); } catch (_) {} throw new Error(p.split('?')[0] + ' HTTP ' + r.status + (b ? ' ' + b : '')); }   // v269: サイトの返事も出す
   return r;
 }
-const rsiId = 'approved-btc-rsi-once-20261203';
-const rsiPlaceholder = 'Binance BTCUSDT UTC日足RSI(14)の過去比較。送信直前に再計算します。';
-await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ add: [{ id: rsiId, sr: 'manual-thread', at: NOW, due: NOW, en: '', ja: rsiPlaceholder, h: hashStr(rsiPlaceholder), man: true, langs: ['ja'] }] }) });
-console.log('[x] 承認済みのRSI投稿1件のみを追加:', rsiId);
+const fngId = 'approved-btc-fng-once-20261203';
+const fngPlaceholder = 'Alternative.me Fear & Greed IndexとBinance BTCUSDTの過去比較。送信直前に再計算します。';
+await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ add: [{ id: fngId, sr: 'manual-thread', at: NOW, due: NOW, en: '', ja: fngPlaceholder, h: hashStr(fngPlaceholder), man: true, langs: ['ja'] }] }) });
+console.log('[x] 承認済みのFear & Greed投稿1件のみを追加:', fngId);
 process.exit(0);
 async function klines(sym, interval, startTime, limit) {
   for (const base of BASES) {
