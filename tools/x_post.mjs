@@ -9,6 +9,7 @@
 // --check: 投稿するものがあるかだけ調べて GITHUB_OUTPUT に need=true/false を書く(ブラウザの用意を省くため)
 import fs from 'node:fs';
 import http from 'node:http';
+const ONEOFF = process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -78,7 +79,6 @@ async function xapi(url, body) {
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
 // 2026-12-04 1回限り（作業ブランチだけ）：この枝の public/ を手元で配り、新しい画像を描く（本番の render.html は旧版のため）
-const ONEOFF = process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204';
 let ONEOFF_RENDER = null;
 async function oneoffRenderUrl() {
   if (ONEOFF_RENDER) return ONEOFF_RENDER;
