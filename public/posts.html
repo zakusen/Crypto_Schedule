@@ -156,6 +156,8 @@ label.ck.on{color:var(--up);border-color:var(--up);background:#13261f}
       <div class="ti"><button class="chip" id="fngBtn">😱 恐怖指数が極度の恐怖に入った時</button><span class="td">極度の恐怖(24以下)に入った過去の回と、その後60日のBTC(2018年〜)</span></div>
       <div class="ti"><button class="chip" id="lqcBtn" title="この30日の下落幅と、30日間のロング清算額が、どちらも今回に近い過去の回(2022年8月以降)を探し、その後30日を並べた本文と画像を作る(コピペで投稿)">💥 大量清算の後のBTC</button><span class="td">30日の清算が同規模だった過去と、戻るまでの日数</span></div>
       <div class="ti"><button class="chip" id="dpBtn" title="BTC がこの30日で大きく下げた時に。同じだけ下げた過去の回(2017年〜)のうち、形が最も近い回のその後60日と、過去の回の半分が入る幅を重ねた本文と画像を作る(コピペで投稿)">📉 下落のその後をコピペで作る</button><span class="td">30日で10%以上下げた時、最も近い過去のその後60日</span></div>
+      <div class="ti"><button class="chip" id="drBtn" title="UTC日足の大幅下落ランキングと当日の暫定順位を作成">📉 BTC日足 下落幅ランキング</button><span class="td">Binance UTC日足・対象日は未確定なら暫定表示</span></div>
+      <div class="ti"><button class="chip" id="d7Btn" title="BTCの日次変化が7%以上下落した確定日足の直近10件と、その後7日・30日の変化を作成">📉 7%以上下げた日・直近10件</button><span class="td">日次変化と確定後7日・30日の変化</span></div>
       <div class="ti"><button class="chip" id="cpBtn" title="今回の下げと、形が最も近い過去の回を上下に並べ、それぞれの時期の FOMC・米CPI・大きな流出/破綻を印で付けた本文と画像を作る(コピペで投稿)">🧭 最も近い過去と、その時期の出来事</button><span class="td">最も近い過去と、それぞれの時期の出来事</span></div>
       <div class="ti"><button class="chip" id="smBtn" title="直近24時間のBTCの形(1時間足)に近い過去の24時間を2017年から探し、その後72時間を並べた本文と画像を作る(コピペで投稿)">🔎 今日と同じ形を探す</button><span class="td">直近24時間に形が近い過去の日と、その後72時間</span></div>
       <div class="ti"><button class="chip" id="cbBtn">🇺🇸 Coinbase プレミアムの連続マイナス</button><span class="td">連続マイナスの日数を、2020年以降の長い回と比べる</span></div>
@@ -611,6 +613,20 @@ const runBtn = (id, make) => { document.getElementById(id).onclick = async (e) =
   setTimeout(() => { b.textContent = t0; b.disabled = false; }, 10000); }; };
 // v284: 下落のその後(反発の歴史 rbBtn と置き換え)
 runBtn('dpBtn', async (b) => { const { ds, now } = await allD1(b); return L.dropDraft(ds, now); });
+// v390: BTC日足の下落幅ランキング。順位・変化率はBinance入力から作り、描画関数では計算しない。
+runBtn('drBtn', async (b) => {
+  const { k, now } = await allD1(b), today = k.findIndex((x) => x[0] === Math.floor(now / 864e5) * 864e5);
+  if (today < 0) throw new Error('本日の日足が見つかりません');
+  const data = L.btcDropRankData(k, k[today][4], now);
+  if (!data) throw new Error('日足の順位データがそろいません');
+  return L.btcDropRankPost(data, now);
+});
+// v390: 7%以上の確定日足。7日後・30日後がそろう日だけを集計。
+runBtn('d7Btn', async (b) => {
+  const { k, now } = await allD1(b), data = L.btc7DaysData(k, now);
+  if (!data) throw new Error('直近に確定した7%以上の下落がないか、比較データが不足しています');
+  return L.btc7DaysPost(data, now);
+});
 // v289: 清算と下落幅が匹敵する過去。清算の日足は /api/liq(step=86400)、建玉は /api/oi(どちらも Coinalyze を worker が保存)、価格は Binance 日足
 runBtn('lqcBtn', async (b) => { b.textContent = '清算と建玉を読み込み中…';
   const lj = await (await fetch('/api/liq?sym=BTC&step=86400')).json();   // v292: 清算は額で比べるので建玉は読まない

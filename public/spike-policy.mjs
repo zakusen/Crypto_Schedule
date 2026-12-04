@@ -14,11 +14,11 @@ export function spikeEventBlock(events, now, day) {
   return null;
 }
 
-export function spikePostBlock(posts, now) {
+export function spikePostBlock(posts, now, { skipCooldown = false } = {}) {
   const day = jstDateKey(now);
-  const done = (posts || []).filter((post) => post && post.sr === 'spike' && post.done && post.done.ja).map((post) => +post.done.ja).filter(Number.isFinite);
+  const done = (posts || []).filter((post) => post && (post.sr === 'spike' || (post.parent && (post.sr === 'btcrank' || post.sr === 'btc7days'))) && post.done && post.done.ja).map((post) => +post.done.ja).filter(Number.isFinite);
   const last = Math.max(0, ...done);
-  if (last && now - last < SPIKE_COOLDOWN_MS) return { reason: 'cooldown', until: last + SPIKE_COOLDOWN_MS };
+  if (!skipCooldown && last && now - last < SPIKE_COOLDOWN_MS) return { reason: 'cooldown', until: last + SPIKE_COOLDOWN_MS };
   const count = done.filter((time) => jstDateKey(time) === day).length;
   if (count >= SPIKE_DAILY_LIMIT) return { reason: 'daily_limit', count, day };
   return null;

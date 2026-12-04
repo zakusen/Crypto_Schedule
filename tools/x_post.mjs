@@ -26,6 +26,21 @@ const MAX_POSTS = 10;                     // 1回の実行で出す上限(不具
 const NOW = Date.now();
 
 if (!KEY) { console.log('[post] RX_ADMIN_KEY が未設定'); process.exit(0); }
+async function btcDailyKlines() {
+  let start = Date.UTC(2017, 7, 17), host = null; const rows = [];
+  while (start < Date.now()) {
+    let page = null;
+    for (const base of host ? [host] : ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api1.binance.com']) {
+      try { const r = await fetch(`${base}/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=${start}&limit=1000`, { signal: AbortSignal.timeout(20000) }); if (r.ok) { page = await r.json(); host = base; break; } } catch (_) {}
+    }
+    if (!Array.isArray(page)) throw new Error('Binance BTCUSDTの日足を取得できません');
+    if (!page.length) break;
+    for (const x of page) rows.push([+x[0], +x[1], +x[2], +x[3], +x[4]]);
+    start = +page[page.length - 1][0] + 864e5;
+  }
+  return rows;
+}
+
 async function site(p, opt = {}) {
   const r = await fetch(SITE + p, { ...opt, headers: { 'User-Agent': 'signal-archive-x-post/1.0', 'x-admin-key': KEY, ...(opt.headers || {}) }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(p.split('?')[0] + ' HTTP ' + r.status);
@@ -139,10 +154,15 @@ async function liveFor(p, lg, now) {
 }
 const LIVE = {};   // v204: サイトのカード用に保存する
 const tw = new Map();   // v187: この回に出した投稿のID(返信用)
-for (const { p, lg } of todo) {
+for (let todoIndex = 0; todoIndex < todo.length; todoIndex++) {
+  const { p, lg } = todo[todoIndex];
   if (p.sr === 'spike' && !DRY) {
     const blocked = spikePostBlock(posts, Date.now());
     if (blocked) { console.log('[post] 急変動の上限・間隔で見送り:', JSON.stringify(blocked), p.id); continue; }
+  }
+  if (p.sr === 'btc7days' && p.parent && !DRY) {
+    const blocked = spikePostBlock(posts, Date.now());
+    if (blocked) { console.log('[post] 日次下落一覧の返信は急変動の間隔・上限で保留:', JSON.stringify(blocked), p.id); continue; }
   }
   if (n >= MAX_POSTS && !p.parent) { console.log('[post] 1回の上限に達したので残りは次回'); break; }   // v188: 返信は上限でも親と一緒に出す(親だけ出て返信が捨てられるのを防ぐ)
   // v187: 返信は、この回に親を出した時だけ(親の投稿IDが要る)。親が前の回に出ていたら返信は出さずに済みにする
@@ -150,9 +170,13 @@ for (const { p, lg } of todo) {
   if (p.parent) {
     reply = tw.get(p.parent + ':' + lg) || null;
     if (!reply && !DRY) {
-      const par = posts.find((x) => x.id === p.parent);
-      if (par && par.done && par.done[lg]) { await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true } }) }); console.log('[post] 親が前の回に出ているので返信は出しません', p.id + ':' + lg); }
-      continue;
+      const par = posts.find((x) => x.id === p.parent), retryable = p.sr === 'btcrank' || p.sr === 'btc7days';
+      if (par && par.done && par.done[lg] && retryable) reply = (par.tw && par.tw[lg]) || null;
+      else {
+        if (par && par.done && par.done[lg]) { await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true } }) }); console.log('[post] 親が前の回に出ているので返信は出しません', p.id + ':' + lg); }
+        continue;
+      }
+      if (!reply) continue;
     }
   }
   // v247: ショック比較は、英語を同じ投稿の日本語への返信にする(1と2、3と4がそれぞれ親子)。日本語がまだなら次の回
@@ -213,9 +237,10 @@ for (const { p, lg } of todo) {
     } catch (e) { console.log('[post] BTC実況を作れませんでした(いつもの画像で出します):', e.message); }
     if (p.sr === 'spkcmp' && !(p.img && p.img.live && p.img.live[lg])) { console.log('[post] 過去の急変動との比較: 計算できないので出しません', p.id); continue; }
   }
+  let spikeQuote = null;
   if (p.sr === 'spike' && lg === 'ja' && !DRY) {
     try {
-      const quote = await binance24h();
+      const quote = await binance24h(); spikeQuote = quote;
       text = urgentSpikeText(quote, L.voice);
       p.img = { ...(p.img || {}), quote: { price: quote.price, change: quote.change, at: quote.at, src: 'Binance spot BTCUSDT' } };
       console.log(`[post] 急変動: 送信前にBinance現物を更新 price=$${quote.price} change=${quote.change}% at=${new Date(quote.at).toISOString()}`);
@@ -262,6 +287,24 @@ for (const { p, lg } of todo) {
     await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' ? { text } : {}) } }) });   // v382: 更新した急変動/onthisdayの本文を保存
     p.done = p.done || {}; p.done[lg] = Date.now();
     n++;
+    if (p.sr === 'spike' && lg === 'ja' && spikeQuote) {
+      try {
+        const data = L.btcDropRankData(await btcDailyKlines(), spikeQuote.price, spikeQuote.at);
+        if (data && data.change <= -7) {
+          const id = p.id + ':btcrank';
+          if (!posts.some((x) => x.id === id)) {
+            const blocked = spikePostBlock(posts, Date.now(), { skipCooldown: true });
+            if (blocked) console.log('[post] 日足下落ランキング返信は急変動の1日上限で見送り:', JSON.stringify(blocked), id);
+            else {
+              const child = L.btcDropRankPost(data, p.due, false); child.id = id; child.parent = p.id; child.langs = ['ja']; child.h = L.hashStr(child.ja + child.en + JSON.stringify(child.img));
+              await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ add: [child] }) });
+              posts.push(child); todo.splice(todoIndex + 1, 0, { p: child, lg: 'ja', d: p.due });
+              console.log('[post] 日足下落ランキング返信を追加:', id, 'rank #' + data.rank);
+            }
+          }
+        }
+      } catch (e) { console.log('[post] 日足下落ランキング返信を作れませんでした:', e.message); }
+    }
     await new Promise((r) => setTimeout(r, 3000));
   } catch (e) {
     console.log('[post] 投稿に失敗:', p.id + ':' + lg, e.message);

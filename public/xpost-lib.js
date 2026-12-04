@@ -394,7 +394,7 @@ export const fomcOld = (p) => (p.sr === 'pre' || p.sr === 'arch') && /^(pre|arch
 // v298: 夜のまとめ(sum)・値動きの大きさ(vol)・BTC実況(pat)・ハッキング追跡(hack・bnstatus・bnreply)の自動投稿をやめた(ビューがほぼ無いため。下書きは作り続ける)
 // v328: 自動で出すのは 予定表・BTC×S&P500相関・FOMC/CPI/雇用統計/PCE の予告(1時間前+TOP3)と結果・Binance 2019 vs 2026(90日で自然に終わる) だけ。
 //   止めた: 24時間の清算・巨額清算・指標前後の清算・急変動(と返信・過去比較)・ショック後のBTC・ブームと危機(週・月)・大量清算の後のBTC・週のまとめ。下書きは作られるが投稿されない
-export const AUTO_ON = new Set(['corrts', 'fomc', 'fomcc', 'spike', 'onthisday']);   // v365: 急変動を自動に戻す(日本時間0〜2時に見つけたものだけ・日本語だけ。0〜2時の急変動は平均313)  // v381: 同じ日の過去のBTC
+export const AUTO_ON = new Set(['corrts', 'fomc', 'fomcc', 'spike', 'onthisday', 'btcrank', 'btc7days']);   // v365: 急変動を自動に戻す(日本時間0〜2時に見つけたものだけ・日本語だけ。0〜2時の急変動は平均313)  // v381: 同じ日の過去のBTC
 export const SPIKE_AUTO_H = [0, 24];   // v382: 急変動の自動投稿は終日。日次上限と間隔は Worker/投稿側で制限
 const spikeHourOk = (p) => { if (p.sr !== 'spike') return true; const h = new Date((p.due || 0) + 9 * H).getUTCHours(); return h >= SPIKE_AUTO_H[0] && h < SPIKE_AUTO_H[1]; };   // v365
 export const isAuto = (p) => !p.man && !fomcOld(p) && spikeHourOk(p) && !((p.sr === 'fomc' || p.sr === 'fomcc') && p.img && FOMC_OFF.has(p.img.n)) && (AUTO_ON.has(p.sr) || (p.sr === 'daily' && isoDay(p.due || 0) >= AUTO_DAILY_FROM));
@@ -988,6 +988,61 @@ export function dropStudy(k, th, D = 30, A = 60) {
     s: { ddMed: +q(done.map((e) => e.dd), .5).toFixed(1), ddMin: Math.min(...done.map((e) => e.dd)), ldMed: Math.round(q(done.map((e) => e.ld), .5)), up30: done.filter((e) => e.p[30] > 0).length, m30: +band.md[30].toFixed(1), m60: +band.md[A].toFixed(1) },
     live: live ? { p: live.p.filter((v) => v != null), t: live.t } : null };
 }
+const pct2 = (a, b, digits = 2) => Math.round((a / b - 1) * 100 * 10 ** digits) / 10 ** digits;
+const utcDate = (t) => new Date(t).toISOString().slice(0, 10);
+export function btcDropRankData(k, checkPrice, now = Date.now()) {
+  if (!Array.isArray(k) || k.length < 3 || !(checkPrice > 0)) return null;
+  const day = Math.floor(now / DAY) * DAY;
+  let today = k.findIndex((x) => +x[0] >= day);
+  if (today < 0) today = k.length;
+  const previous = k[today - 1];
+  if (!previous || !(+previous[4] > 0)) return null;
+  const change = (checkPrice / +previous[4] - 1) * 100;
+  const past = [];
+  for (let i = 1; i < today; i++) {
+    const v = (+k[i][4] / +k[i - 1][4] - 1) * 100;
+    past.push({ date: utcDate(+k[i][0]), change: v });
+  }
+  if (!past.length) return null;
+  past.sort((a, b) => a.change - b.change);
+  return { day: utcDate(day), previousClose: +previous[4], checkPrice, change: Math.round(change * 10000) / 10000,
+    rank: 1 + past.filter((x) => x.change < change).length, period: `${past[0].date}–${utcDate(+previous[0])}`, count: past.length,
+    worst: { date: past[0].date, change: Math.round(past[0].change * 100) / 100 },
+    records: past.slice(0, 5).map((x) => ({ ...x, change: Math.round(x.change * 100) / 100, rank: 1 + past.filter((y) => y.change < x.change).length })).concat([{ date: utcDate(day), change: Math.round(change * 100) / 100, rank: 1 + past.filter((x) => x.change < change).length, target: true }]) };
+}
+export function btc7DaysData(k, now = Date.now()) {
+  if (!Array.isArray(k) || k.length < 33) return null;
+  const day = Math.floor(now / DAY) * DAY;
+  let end = k.findIndex((x) => +x[0] >= day);
+  if (end < 0) end = k.length;
+  if (end < 33) return null;
+  const trigger = (+k[end - 1][4] / +k[end - 2][4] - 1) * 100;
+  if (trigger > -7) return null;
+  const rows = [];
+  for (let i = end - 1; i >= 1 && rows.length < 10; i--) {
+    if (i + 30 >= end) continue;
+    const dayChange = (+k[i][4] / +k[i - 1][4] - 1) * 100;
+    if (dayChange > -7) continue;
+    rows.push({ date: utcDate(+k[i][0]), close: +k[i][4], day: Math.round(dayChange * 100) / 100,
+      d7: pct2(+k[i + 7][4], +k[i][4]), d30: pct2(+k[i + 30][4], +k[i][4]) });
+  }
+  if (rows.length < 10) return null;
+  return { rows, summary: { up7: rows.filter((x) => x.d7 > 0).length, down7: rows.filter((x) => x.d7 < 0).length,
+    up30: rows.filter((x) => x.d30 > 0).length, down30: rows.filter((x) => x.d30 < 0).length } };
+}
+export function btcDropRankPost(data, now = Date.now(), manual = true) {
+  const im = { ...data };
+  const ja = `BTCの日足下落幅、確認価格で確定なら${im.rank}位。\n${im.day}の現在値では暫定順位です。\n過去の記録で、予測ではありません。`;
+  const en = `BTC daily decline: rank #${im.rank} if the check price becomes the close.\n${im.day} is still provisional.\nHistorical record, not a forecast.`;
+  return { id: `btcrank:${im.day}`, sr: 'btcrank', ...(manual ? { man: 1 } : {}), due: now, ja, en, img: { btcrank: im } };
+}
+export function btc7DaysPost(data, now = Date.now(), manual = true) {
+  const im = { ...data, rows: data.rows.map((x) => ({ ...x })) };
+  const ja = `BTCの日足で7%以上下げた直近${im.rows.length}日。\n7日後: 上昇${im.summary.up7}・下落${im.summary.down7} / 30日後: 上昇${im.summary.up30}・下落${im.summary.down30}。\n過去の記録で、予測ではありません。`;
+  const en = `Recent ${im.rows.length} BTC daily declines of 7% or more.\n7d later: ${im.summary.up7} up, ${im.summary.down7} down / 30d: ${im.summary.up30} up, ${im.summary.down30} down.\nHistorical record, not a forecast.`;
+  return { id: `btc7days:${now}`, sr: 'btc7days', ...(manual ? { man: 1 } : {}), due: now, ja, en, img: { btc7days: im } };
+}
+
 export function dropDraft(ds, now) {
   const s = ds.s, sg = (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
   const dj = (t) => { const d = new Date(t); return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}`; }, nr = ds.near;

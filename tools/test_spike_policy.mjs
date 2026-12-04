@@ -27,6 +27,15 @@ test('post guard counts posted Japanese spikes and spaces posts by two hours', (
   assert.equal(spikePostBlock([done(now - 8 * 3600000), done(now - 6 * 3600000), done(now - 4 * 3600000)], now).reason, 'daily_limit');
 });
 
+test('decline image replies count toward cooldown and the daily cap', () => {
+  const now = Date.UTC(2026, 11, 3, 8), stamp = now - 60_000;
+  const reply = (sr, t) => ({ sr, parent: 'daily:2026-12-03', done: { ja: t } });
+  assert.equal(spikePostBlock([reply('btcrank', stamp)], now).reason, 'cooldown');
+  const atCap = [reply('btc7days', now - 8 * 3600000), reply('btcrank', now - 6 * 3600000), { sr: 'spike', done: { ja: now - 4 * 3600000 } }];
+  assert.equal(spikePostBlock(atCap, now, { skipCooldown: true }).reason, 'daily_limit');
+  assert.equal(spikePostBlock([reply('btcrank', stamp)], now, { skipCooldown: true }), null);
+});
+
 test('Binance fallback runs after Pacifica fails and fails closed if both sources fail', async () => {
   let fallbackCalled = false;
   const ok = await withFallback(async () => { throw new Error('Pacifica 503'); }, async () => { fallbackCalled = true; return [[1, 2, 3, 1, 2]]; });
