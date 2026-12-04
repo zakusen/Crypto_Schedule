@@ -783,6 +783,22 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204') {
   } catch (e) { console.log('[x] oneoff でエラー:', e.message); }
 }
 
+// ---- 2026-12-04 1回限り（作業ブランチのみ）：BTCの値動きが普段より大きいことを伝える単独の投稿（画像つき） ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204') {
+  try {
+    const v = await (await fetch(SITE + '/api/vol', { signal: AbortSignal.timeout(20000) })).json();
+    const pv = L.volPost(v);
+    if (!pv) console.log('[x] oneoff vol: 作れません');
+    else {
+      pv.id = 'oneoff-vol:' + new Date(v.end).toISOString().slice(0, 13);
+      pv.man = 1; pv.due = NOW; pv.langs = ['ja']; delete pv.parent;
+      const o = byId.get(pv.id);
+      if (o && o.done && (o.done.ja || o.done.en)) console.log('[x] oneoff vol: 投稿済みなので作り直しません', pv.id);
+      else { put(pv); console.log('[x] oneoff の下書き:', pv.id, 'ratio', v.ratio, 'now1', v.now1, 'typ1', v.typ && v.typ[1]); }
+    }
+  } catch (e) { console.log('[x] oneoff vol でエラー:', e.message); }
+}
+
 // ---- 保存・通知 ----
 for (const p of out) for (const lg of ['en', 'ja']) if (xlen(p[lg]) > 280) console.log(`[x] 注意: ${p.id} ${lg} が280を超えています(${xlen(p[lg])})`);
 let res = {};

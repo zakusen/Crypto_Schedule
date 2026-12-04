@@ -42,7 +42,7 @@ for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
 if (ONEOFF) {   // 2026-12-04 1回限り：自動の投稿は出さず、画像つきの2本だけ
   todo.length = 0;
-  const one = posts.filter((x) => String(x.id).startsWith('oneoff-drop') && x.man && !(x.done && (x.done.ja || x.done.en))).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const one = posts.filter((x) => String(x.id).startsWith('oneoff-') && x.man && !(x.done && (x.done.ja || x.done.en))).sort((a, b) => String(a.id).localeCompare(String(b.id)));
   for (const p of (DRY ? one : one.slice(0, 1))) todo.push({ p, lg: 'ja', d: NOW });
   console.log('[post] 作業ブランチ: 画像つき2本のみ' + (DRY ? '（試し: 2本）' : '（1回に1本）'), todo.map((t) => t.p.id).join(', ') || 'なし');
 }
