@@ -60,6 +60,45 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+// ---- 2026-12-04 1回限り（作業ブランチのみ）：恐怖指数6・案B画像つき単独投稿 ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/fear6-20261204') {
+  const id = 'oneoff-fear6:2026-12-04';
+  const o = byId.get(id);
+  if (o && o.done && o.done.ja) {
+    console.log('[x] oneoff-fear6: 投稿済みなので作り直しません', id);
+    process.exit(0);
+  }
+  const ja = [
+    '仮想通貨の恐怖指数が「6」まで落ちた。',
+    '',
+    '2018年以降の全3,225日で、6以下は今日を含めて7日だけ（過去最低は5）。',
+    '一方で米国株の恐怖指数VIXは18.46と通常圏。',
+    '',
+    'BTCは2日で-14.3%の$50,516。恐怖が極端に偏っている。',
+    '',
+    '$BTC #ビットコイン #BTC',
+  ].join('\n');
+  if (xlen(ja) > 280) throw new Error(`oneoff-fear6 xlen=${xlen(ja)} > 280`);
+  const p = {
+    at: NOW,
+    id,
+    sr: 'fear6',
+    man: 1,
+    due: NOW,
+    langs: ['ja'],
+    ja,
+    en: '',
+    h: hashStr(ja),
+    img: { kind: 'oneoff-fear6', file: 'oneoff-out/csa-fear-index-6-20261204.png' },
+  };
+  const res = await (await site('/api/admin/posts', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ upsert: [p], remove: [] }),
+  })).json();
+  console.log(`[x] oneoff-fear6 の下書きを保存: ${id} (ja ${xlen(ja)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)
