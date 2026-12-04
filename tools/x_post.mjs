@@ -46,6 +46,8 @@ if (ONEOFF) {   // 2026-12-04 1回限り：自動の投稿は出さず、画像�
   // 同じ種類が複数ある時は、いちばん新しい1本だけ（古い時刻の数字を出さない）
   const newestVol = one.filter((x) => String(x.id).startsWith('oneoff-vol:')).pop();
   one = one.filter((x) => !String(x.id).startsWith('oneoff-vol:') || x === newestVol);
+  const ORDER = ['oneoff-drop7:', 'oneoff-drop-rank:', 'oneoff-vol:'];   // 出す順：7%一覧 → 順位 → 値動き
+  one.sort((a, b) => ORDER.findIndex((k) => String(a.id).startsWith(k)) - ORDER.findIndex((k) => String(b.id).startsWith(k)));
   for (const p of (DRY ? one : one.slice(0, 1))) todo.push({ p, lg: 'ja', d: NOW });
   console.log('[post] 作業ブランチ: 画像つき2本のみ' + (DRY ? '（試し: 2本）' : '（1回に1本）'), todo.map((t) => t.p.id).join(', ') || 'なし');
 }
