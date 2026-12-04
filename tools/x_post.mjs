@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import { loadBtc5m } from './pattern.mjs';
 import { weekMatch, liveMatch, liveLine, fomcMatch, fomcHist, spikeMatch, moveMatch, hackMatch, HACKS } from './weekmatch.mjs';   // v204: BTC実況。v206: 全ての投稿で期間を変えて使う
-import { binance24h, spikePostBlock, urgentSpikeText } from '../public/spike-policy.mjs';
+import { binance24h, liqPostBlock, spikePostBlock, urgentSpikeText, volPostBlock } from '../public/spike-policy.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const L = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(here, '..', 'public', 'xpost-lib.js'))).toString('base64'));
 const SITE = (process.env.SITE_URL || 'https://crypto-schedule.signalarchive.workers.dev').replace(/\/+$/, '');
@@ -45,8 +45,14 @@ if (DRY && !todo.length) {                 // 試しの時、投稿時刻のも�
 }
 console.log(`[post] 投稿するもの ${todo.length}件${todo.length ? ' (' + todo.map((t) => t.p.id + ':' + t.lg).join(', ') + ')' : ''}${DRY ? ' / DRY' : ''}`);
 if (CHECK) {
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `need=${todo.length ? 'true' : 'false'}\n`);
-  if (!DRY && !todo.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
+  const runnable = DRY ? todo : todo.filter(({ p }) => {
+    if (p.sr === 'spike' && spikePostBlock(posts, NOW)) return false;
+    if (p.sr === 'liq' && liqPostBlock(posts, NOW)) return false;
+    if (p.sr === 'vol' && volPostBlock(posts, NOW)) return false;
+    return true;
+  });
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `need=${runnable.length ? 'true' : 'false'}\n`);
+  if (!DRY && !runnable.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
   process.exit(0);
 }
 if (!todo.length) { await writeDue(); process.exit(0); }
@@ -144,6 +150,14 @@ for (const { p, lg } of todo) {
     const blocked = spikePostBlock(posts, Date.now());
     if (blocked) { console.log('[post] 急変動の上限・間隔で見送り:', JSON.stringify(blocked), p.id); continue; }
   }
+  if (p.sr === 'liq' && !DRY) {
+    const blocked = liqPostBlock(posts, Date.now());
+    if (blocked) { console.log('[post] 巨額清算の上限・間隔で見送り:', JSON.stringify(blocked), p.id); continue; }
+  }
+  if (p.sr === 'vol' && !DRY) {
+    const blocked = volPostBlock(posts, Date.now());
+    if (blocked) { console.log('[post] ボラティリティの上限・間隔で見送り:', JSON.stringify(blocked), p.id); continue; }
+  }
   if (n >= MAX_POSTS && !p.parent) { console.log('[post] 1回の上限に達したので残りは次回'); break; }   // v188: 返信は上限でも親と一緒に出す(親だけ出て返信が捨てられるのを防ぐ)
   // v187: 返信は、この回に親を出した時だけ(親の投稿IDが要る)。親が前の回に出ていたら返信は出さずに済みにする
   let reply = null;
@@ -232,14 +246,9 @@ for (const { p, lg } of todo) {
     } catch (e) { console.log('[post] onthisday: 送信直前のBinance価格を取れないため投稿しません', e.message); continue; }
   }
   if (no) { const d = lg === 'en' ? new Date(Date.now()) : new Date(Date.now() + 9 * 36e5), tag = `🔹 ${lg === 'en' ? ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()] + ' ' + d.getUTCDate() : (d.getUTCMonth() + 1) + '/' + d.getUTCDate()} · #${no}`; if (L.xlen(text + '\n\n' + tag) <= 280) text += '\n\n' + tag; }
-  // v379: 自動投稿の末尾に言語別の BTC タグを付ける(7日間テスト)。長い場合は末尾側の補足行から詰める。
-  if (L.isAuto(p)) {
-    const tags = lg === 'en' ? '#Bitcoin #BTC' : '#ビットコイン #BTC';
-    if (!text.includes(tags)) {
-      const lines = text.split('\n');
-      while (lines.length > 1 && L.xlen(lines.join('\n') + '\n' + tags) > 280) lines.splice(lines.length - 1, 1);
-      text = lines.join('\n').trimEnd() + '\n' + tags;
-    }
+  // v379→v386: 自動投稿および全ての単独親投稿(!p.parent && !reply、man:1含む)に言語別の BTC タグを安全に付与(重複なし・280字上限厳守)。
+  if (L.isAuto(p) || (!p.parent && !reply)) {
+    text = L.ensureBtcTags(text, lg);
   }
   if (!DRY && L.xlen(text) > 280) { console.log(`[post] 文字数オーバー(${L.xlen(text)}/280・日本語は1字2)なので出しません: ${p.id}:${lg}`); FAIL.push({ at: Date.now(), id: p.id, lang: lg, sr: p.sr, status: 'len', detail: '文字数 ' + L.xlen(text) + '/280' }); continue; }   // v263: X は長すぎると 403 で返すので、出す前に止めて分かるようにする
   const png = await render(p, lg), name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;

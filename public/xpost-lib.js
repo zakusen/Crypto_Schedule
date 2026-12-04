@@ -12,6 +12,36 @@ export const DAILY_AT = 9.5 * H /* v365: 予定表(日本語)は9:30に戻す(6�
 // 絵文字は1つで2と数える(異体字セレクタは数えない・国旗は2文字で1つ)
 export const xlen = (t) => { let n = 0; t = String(t).replace(/https?:\/\/\S+/g, 'x'.repeat(23)).replace(/[\uFE0F\u200D]/g, '').replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '\u{1F1E6}'); for (const ch of t) { const o = ch.codePointAt(0); n += (o <= 0x10FF || (o >= 0x2000 && o <= 0x200D) || (o >= 0x2010 && o <= 0x201F) || (o >= 0x2032 && o <= 0x2037)) ? 1 : 2; } return n; };
 
+// v386: 単独親投稿に言語別の BTC タグを安全に付与する（重複防止・280加重文字上限厳守・不要文字列除去）
+export function ensureBtcTags(text, lg = 'ja') {
+  const base = String(text || '')
+    .replace(/\bbitcoin:native\b/gi, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trimEnd();
+  if (!base) return base;
+  const en = lg === 'en';
+  const mainTag = en ? '#Bitcoin' : '#ビットコイン';
+  const hasMain = en
+    ? /(^|[\s\u3000])#Bitcoin(?=$|[\s\u3000.,!?:;)])/i.test(base)
+    : /(^|[\s\u3000])#ビットコイン(?=$|[\s\u3000。、.,!?:;)])/.test(base);
+  const hasBtc = /(^|[\s\u3000])#BTC(?=$|[\s\u3000。、.,!?:;)])/i.test(base);
+  const missing = [];
+  if (!hasMain) missing.push(mainTag);
+  if (!hasBtc) missing.push('#BTC');
+  if (!missing.length) return base;
+  const toAdd = missing.join(' ');
+  if (xlen(base + '\n' + toAdd) <= 280) return base + '\n' + toAdd;
+  const lines = base.split('\n');
+  while (lines.length > 1 && xlen(lines.join('\n').trimEnd() + '\n' + toAdd) > 280) {
+    lines.pop();
+  }
+  const trimmed = lines.join('\n').trimEnd();
+  if (xlen(trimmed + '\n' + toAdd) <= 280) return trimmed + '\n' + toAdd;
+  if (!hasBtc && xlen(base + '\n#BTC') <= 280) return base + '\n#BTC';
+  return base;
+}
+
 // ---- 日時・数字の書き方(日本時間) ----
 const WJ = ['日', '月', '火', '水', '木', '金', '土'], WE = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ME = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const p2 = (n) => String(n).padStart(2, '0');
@@ -381,7 +411,7 @@ export const SPLIT_FROM = '2026-10-11';                       // この日(日�
 export const EN_DAILY_AT = 13.5 * H /* v337: 英語の予定表は 13:30 UTC = 日本時間22:30 */, EN_WEEK_AT = 14 * H, EN_LIQDAY_AT = 13 * H;   // 英語: 毎朝の予定 11:30 UTC / 週間記録 土曜 14:00 UTC / 清算のまとめ 13:00 UTC
 // v282: 英語版を出さない種類(英語でビュー・反応が無かったもの)。英語に残す = daily・fomc系・spike・liq・liqday・hack系・histm/histw・midterm など
 export const EN_OFF = new Set(['week', 'sum', 'pat', 'vol', 'shockbn', 'shockcmp', 'spike']);   // v365: 急変動の自動は日本語だけ   // v336: 相関の英語は戻す(予定表・指標と並んでプロフィールのクリック・反応率が高い)
-export const langsOf = (p) => (p && Array.isArray(p.langs) && p.langs.length ? p.langs : ['en', 'ja']).filter((lg) => !(lg === 'en' && p && (EN_OFF.has(p.sr) || (p.sr === 'corrts' && isAuto(p)))));   // v380: 英語の BTC×S&P500 自動投稿だけ停止。手動投稿は対象外
+export const langsOf = (p) => (p && Array.isArray(p.langs) && p.langs.length ? p.langs : ['en', 'ja']).filter((lg) => !(lg === 'en' && p && (EN_OFF.has(p.sr) || ((p.sr === 'corrts' || p.sr === 'liq') && isAuto(p)))));   // v380: 英語の BTC×S&P500 自動投稿だけ停止 / v386: 巨額清算(liq)の自動投稿も日本語のみ(手動下書き表示は維持)
 export const dueOf = (p, lg) => (p && p.dues && p.dues[lg]) || (p && p.due) || 0;
 export const AUTO_WINDOW = 3 * H;   // 投稿時刻からこの時間を過ぎたものは自動で出さない(古い投稿を急に出さない)
 export const SPIKE_WINDOW = 6 * H;  // v147: 急変動は見つけてから6時間まで
@@ -394,7 +424,7 @@ export const fomcOld = (p) => (p.sr === 'pre' || p.sr === 'arch') && /^(pre|arch
 // v298: 夜のまとめ(sum)・値動きの大きさ(vol)・BTC実況(pat)・ハッキング追跡(hack・bnstatus・bnreply)の自動投稿をやめた(ビューがほぼ無いため。下書きは作り続ける)
 // v328: 自動で出すのは 予定表・BTC×S&P500相関・FOMC/CPI/雇用統計/PCE の予告(1時間前+TOP3)と結果・Binance 2019 vs 2026(90日で自然に終わる) だけ。
 //   止めた: 24時間の清算・巨額清算・指標前後の清算・急変動(と返信・過去比較)・ショック後のBTC・ブームと危機(週・月)・大量清算の後のBTC・週のまとめ。下書きは作られるが投稿されない
-export const AUTO_ON = new Set(['corrts', 'fomc', 'fomcc', 'spike', 'onthisday']);   // v365: 急変動を自動に戻す(日本時間0〜2時に見つけたものだけ・日本語だけ。0〜2時の急変動は平均313)  // v381: 同じ日の過去のBTC
+export const AUTO_ON = new Set(['corrts', 'fomc', 'fomcc', 'spike', 'onthisday', 'vol', 'liq']);   // v365: 急変動 / v381: 同じ日の過去のBTC / v386: ボラティリティ2.0倍以上(vol)・巨額清算(liq)を単独・日本語のみ・1日1本上限で自動化
 export const SPIKE_AUTO_H = [0, 24];   // v382: 急変動の自動投稿は終日。日次上限と間隔は Worker/投稿側で制限
 const spikeHourOk = (p) => { if (p.sr !== 'spike') return true; const h = new Date((p.due || 0) + 9 * H).getUTCHours(); return h >= SPIKE_AUTO_H[0] && h < SPIKE_AUTO_H[1]; };   // v365
 export const isAuto = (p) => !p.man && !fomcOld(p) && spikeHourOk(p) && !((p.sr === 'fomc' || p.sr === 'fomcc') && p.img && FOMC_OFF.has(p.img.n)) && (AUTO_ON.has(p.sr) || (p.sr === 'daily' && isoDay(p.due || 0) >= AUTO_DAILY_FROM));
@@ -495,9 +525,9 @@ export function volStats(B, now) {
     range24: { hi, lo, pct: lo > 0 ? Math.round((hi / lo - 1) * 1e4) / 100 : null }, px: b.filter((x) => x[0] >= end - 2 * DAY).map((x) => [x[0], x[4]]) };
 }
 export function volPost(v, link) {
-  const r = v.ratio, f = (x) => '±' + x.toFixed(2) + '%', id = 'vol:' + new Date(v.end).toISOString().slice(0, 13);
-  const en = [`📊 BTC volatility is ${r}x normal right now.`, ...(v.vm != null ? [`(${v.vm}x this morning)`] : []), '', `Last 24h, avg 1h move: ${f(v.now1)}`, `30-day normal: ${f(v.typ[1])}`, '', `24h range: ${v.range24.pct}% (${usd(v.range24.lo)}–${usd(v.range24.hi)})`].join('\n');
-  const ja = [`📊 BTCの値動きが普段の${r}倍に`, ...(v.vm != null ? [`（朝は普段の${v.vm}倍）`] : []), '', `直近24時間の1時間ごとの変動: ${f(v.now1)}`, `過去30日の平均: ${f(v.typ[1])}`, '', `24時間の値幅: ${v.range24.pct}%（${usd(v.range24.lo)}〜${usd(v.range24.hi)}）`].join('\n');
+  const r = v.ratio, rTxt = Number(r).toFixed(1), f = (x) => '±' + x.toFixed(2) + '%', id = 'vol:' + new Date(v.end).toISOString().slice(0, 13);
+  const en = [`📊 BTC volatility is ${rTxt}x normal right now.`, ...(v.vm != null ? [`(${v.vm}x this morning)`] : []), '', `Last 24h, avg 1h move: ${f(v.now1)}`, `30-day normal: ${f(v.typ[1])}`, '', `24h range: ${v.range24.pct}% (${usd(v.range24.lo)}–${usd(v.range24.hi)})`].join('\n');
+  const ja = [`BTCの値動き、普段の${rTxt}倍。`, ...(v.vm != null ? [`（朝は普段の${Number(v.vm).toFixed(1)}倍）`] : []), '', `直近24時間の1時間ごとの変動: ${f(v.now1)}`, `過去30日の平均: ${f(v.typ[1])}`, '', `24時間の値幅: ${v.range24.pct}%（${usd(v.range24.lo)}〜${usd(v.range24.hi)}）`].join('\n');
   return { id, sr: 'vol', due: v.at, en, ja, h: hashStr(en + ja), img: { v: 1, ratio: r, now1: v.now1, typ: v.typ, px: v.px, end: v.end, range24: v.range24 } };
 }
 

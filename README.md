@@ -1025,3 +1025,11 @@
 ## v385 (2026-12-04)
 
 - RX runner（tools/rx_runner.mjs）が一時フォルダへ worker.js を写す際、public/spike-policy.mjs も public/ へコピーするよう修正（3930ce4 以降の ERR_MODULE_NOT_FOUND を解消）。
+
+## v386 (2026-12-05)
+
+- **毎時フォロワー記録（AIなし・X API費用増ゼロ）**: 既存の30分ごと定時実行（`*/30 * * * *`）の毎時0分に公開エンドポイント（`api.fxtwitter.com`、予備 `api.vxtwitter.com`）から `@csa_archive` のフォロワー数・フォロー数・投稿数を取得し、KV `x:followers:hourly` に直近60日（1,440時間）分を保存（0分失敗時のみ30分に自動リトライ）。`GET /api/followers-hourly`・`POST /api/admin/followers-hourly/collect`・`POST /api/admin/followers-hourly`・`/api/health` 出力、投稿×BTC1時間足突き合わせスクリプト `tools/follower_attribution.mjs`、ローカル予備スクリプト `tools/followers_hourly_local.mjs` を追加。
+- **単独親投稿のタグ抜け防止**: `tools/x_post.mjs` および `public/posts.html` の手動コピペボタン・モーダル出力に共通の `ensureBtcTags` を適用し、単独親投稿（`!p.parent && !reply`、`man: 1` 含む）すべてに日本語 `#ビットコイン #BTC`／英語 `#Bitcoin #BTC` を重複なし・280加重文字上限厳守で自動付与（既存の定常自動投稿の文面・時刻・タグ挙動は維持）。
+- **急変動（`spike`）の終日遅延解消**: `worker.js` の `spikeCheck` でディスパッチ成否・回数を `x:spk` に記録し、`xDispatch` で JST 0〜24時（夜間含む）に未投稿かつクールダウン解除済みの急変動を10分間隔（初回失敗時は5分後）で自動回収するよう修正（既存の2時間クールダウン・1日3本上限は維持）。
+- **急変時の再現ルール自動化（`vol`・`liq`）**: ボラティリティ平常比2.0倍以上（`vol`・日本語1行目を「BTCの値動き、普段のX.X倍。」へ整形・1日上限1本・24時間間隔）と巨額清算（`liq`・BTC≥$30M/ETH≥$25M/SOL≥$8M/BNB≥$3M・1日上限1本・6時間間隔）を `AUTO_ON` に追加（いずれも画像あり・単独親投稿・自動投稿は日本語のみ・手動下書き表示は維持）。`tools/x_stats.mjs` の種類判定にも `vol`・`onthisday` を追加。
+- Worker版数を `2026-12-05-v386` に更新。

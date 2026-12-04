@@ -1,5 +1,13 @@
 export const SPIKE_COOLDOWN_MS = 2 * 60 * 60 * 1000;
 export const SPIKE_DAILY_LIMIT = 3;
+export const SPIKE_WINDOW_MS = 6 * 60 * 60 * 1000;
+export const SPIKE_RETRY_MS = 10 * 60 * 1000;
+export const SPIKE_FAILED_RETRY_MS = 5 * 60 * 1000;
+export const SPIKE_MAX_RETRIES = 4;
+export const LIQ_AUTO_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+export const LIQ_AUTO_DAILY_LIMIT = 1;
+export const VOL_AUTO_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+export const VOL_AUTO_DAILY_LIMIT = 1;
 const JST_MS = 9 * 60 * 60 * 1000;
 
 export function jstDateKey(time) {
@@ -22,6 +30,99 @@ export function spikePostBlock(posts, now) {
   const count = done.filter((time) => jstDateKey(time) === day).length;
   if (count >= SPIKE_DAILY_LIMIT) return { reason: 'daily_limit', count, day };
   return null;
+}
+
+export function liqPostBlock(posts, now) {
+  const day = jstDateKey(now);
+  const done = (posts || [])
+    .filter((post) => post && post.sr === 'liq' && !post.man && post.done && post.done.ja)
+    .map((post) => +post.done.ja)
+    .filter(Number.isFinite);
+  const last = Math.max(0, ...done);
+  if (last && now - last < LIQ_AUTO_COOLDOWN_MS) return { reason: 'cooldown', until: last + LIQ_AUTO_COOLDOWN_MS };
+  const count = done.filter((time) => jstDateKey(time) === day).length;
+  if (count >= LIQ_AUTO_DAILY_LIMIT) return { reason: 'daily_limit', count, day };
+  return null;
+}
+
+export function volPostBlock(posts, now) {
+  const day = jstDateKey(now);
+  const done = (posts || [])
+    .filter((post) => post && post.sr === 'vol' && !post.man && post.done && post.done.ja)
+    .map((post) => +post.done.ja)
+    .filter(Number.isFinite);
+  const last = Math.max(0, ...done);
+  if (last && now - last < VOL_AUTO_COOLDOWN_MS) return { reason: 'cooldown', until: last + VOL_AUTO_COOLDOWN_MS };
+  const count = done.filter((time) => jstDateKey(time) === day).length;
+  if (count >= VOL_AUTO_DAILY_LIMIT) return { reason: 'daily_limit', count, day };
+  return null;
+}
+
+export function pendingSpikeRecovery({
+  spkEvents = [],
+  posts = [],
+  dueItems = [],
+  now = Date.now(),
+  retryMs = SPIKE_RETRY_MS,
+  failedRetryMs = SPIKE_FAILED_RETRY_MS,
+  maxRetries = SPIKE_MAX_RETRIES,
+  windowMs = SPIKE_WINDOW_MS,
+} = {}) {
+  const blocked = spikePostBlock(posts, now);
+  if (blocked) return { action: blocked.reason === 'cooldown' ? 'wait_cooldown' : 'skip', ...blocked };
+
+  const postedIds = new Set(
+    (posts || [])
+      .filter((p) => p && p.sr === 'spike' && p.done && p.done.ja > 0)
+      .map((p) => String(p.id))
+  );
+  const lastPostedAt = (posts || [])
+    .filter((p) => p && p.sr === 'spike' && p.done && p.done.ja > 0)
+    .reduce((best, p) => Math.max(best, +p.done.ja || 0), 0);
+  const cooldownClearedAt = lastPostedAt ? lastPostedAt + SPIKE_COOLDOWN_MS : 0;
+
+  const byId = new Map();
+  for (const ev of spkEvents || []) {
+    if (!ev || !ev.id) continue;
+    const t = +ev.t || 0;
+    if (!t || t > now || now - t >= windowMs) continue;
+    if (postedIds.has(String(ev.id))) continue;
+    byId.set(String(ev.id), {
+      id: String(ev.id),
+      t,
+      disp_at: +ev.disp_at || 0,
+      disp_n: +ev.disp_n || 0,
+      disp_ok: ev.disp_ok !== false,
+    });
+  }
+  for (const item of dueItems || []) {
+    if (!item || !String(item.id || '').startsWith('spike:')) continue;
+    const id = String(item.id);
+    const due = +item.due || 0;
+    if (!due || due > now || now - due >= windowMs) continue;
+    if (postedIds.has(id) || byId.has(id)) continue;
+    byId.set(id, { id, t: due, disp_at: 0, disp_n: 0, disp_ok: true });
+  }
+
+  const ready = [];
+  for (const cand of [...byId.values()].sort((a, b) => a.t - b.t)) {
+    const lastAttempt = cand.disp_at || 0;
+    const clearedAfterLast = cooldownClearedAt > 0 && cooldownClearedAt > lastAttempt && now >= cooldownClearedAt;
+    if (clearedAfterLast && cand.disp_n < maxRetries + 2) {
+      ready.push(cand.id);
+      continue;
+    }
+    if (cand.disp_n >= maxRetries) continue;
+    if (!lastAttempt) {
+      ready.push(cand.id);
+      continue;
+    }
+    const minWait = cand.disp_ok ? retryMs : failedRetryMs;
+    if (now - lastAttempt >= minWait) ready.push(cand.id);
+  }
+
+  if (!ready.length) return { action: 'idle', pending: byId.size };
+  return { action: 'dispatch', ids: ready };
 }
 
 export function onthisdayKey(time) {

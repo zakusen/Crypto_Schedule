@@ -1,5 +1,5 @@
 import { estimateGarch } from './public/garch-model.mjs';
-import { SPIKE_COOLDOWN_MS, SPIKE_DAILY_LIMIT, spikeEventBlock } from './public/spike-policy.mjs';
+import { SPIKE_COOLDOWN_MS, SPIKE_DAILY_LIMIT, SPIKE_WINDOW_MS, pendingSpikeRecovery, spikeEventBlock } from './public/spike-policy.mjs';
 import {
   DEFAULT_X_HANDLE, FOLLOWERS_HOURLY_KEY, FOLLOWERS_HOURLY_MAX,
   appendHourlySnapshot, fetchPublicProfile, floorToHour, formatJstHour,
@@ -16,7 +16,7 @@ import {
 // KVが空・古い・未接続のときだけ、その場で取得する(ライブ取得)。必要な設定: wrangler.jsonc の KV と cron(鍵は不要)
 
 // どの版が公開されているかを /api/events で確認できるようにする目印(コードを直したら更新する)
-const VERSION = '2026-12-04-v385';
+const VERSION = '2026-12-05-v386';
 const PACIFICA = 'https://api.pacifica.fi/api/v1';
 const SYMS = ['BTC', 'ETH', 'SOL', 'BNB'];
 
@@ -1476,9 +1476,9 @@ async function spikeStatus(env) {
     last_spike: last ? { at: new Date(last.t).toISOString(), win: last.win || 1, kind: last.kind || '1h', chg: last.hit && last.hit[SPIKE_COIN] } : null,
     cooling_until: last ? (() => { const c = (last.kind || '1h') === '1h' ? SPIKE_COOL1 : SPIKE_COOL; return now - last.t < c ? new Date(last.t + c).toISOString() : null; })() : null });
 }
-async function spikeCheck(env) {
+export async function spikeCheck(env, { now = Date.now(), dispatch = ghDispatch } = {}) {
   if (!env.CAL) return null;
-  const store = await readPx(env), now = Date.now();
+  const store = await readPx(env);
   const e = store && store.tfs && store.tfs[SPIKE_COIN] && store.tfs[SPIKE_COIN]['5m'];
   if (!e || !e.bars || e.bars.length < 13 || now - e.at > 10 * 60e3) return null;
   const last = e.bars[e.bars.length - 1];
@@ -1503,26 +1503,69 @@ async function spikeCheck(env) {
   }
   if (ev.kind !== '1h') ev.win = Math.max(1, Math.ceil((now - ev.from) / 36e5));
   const rec = { id: 'spike:' + now, t: now, win: ev.win, kind: ev.kind, ...(ev.from ? { from: ev.from } : {}), day: d.day, hit: { [SPIKE_COIN]: ev.chg } };
+  if (!env.GH_DISPATCH_TOKEN || !env.GH_REPO) {
+    await env.CAL.put('x:spk', JSON.stringify({ ev: [...recent, rec].slice(-10) }));
+    return { ev: rec, dispatched: 'GH の鍵が未設定' };
+  }
+  let status = 0;
+  try {
+    const r = await dispatch(env, { spike: rec.id });
+    status = (r && r.status) || 0;
+  } catch (_) {
+    status = 0;
+  }
+  rec.disp_at = now;
+  rec.disp_n = 1;
+  rec.disp_ok = status === 204;
   await env.CAL.put('x:spk', JSON.stringify({ ev: [...recent, rec].slice(-10) }));
-  if (!env.GH_DISPATCH_TOKEN || !env.GH_REPO) return { ev: rec, dispatched: 'GH の鍵が未設定' };
-  const r = await ghDispatch(env, { spike: rec.id });
-  return { ev: rec, dispatched: r.status };
+  return { ev: rec, dispatched: status };
 }
 
-async function xDispatch(env) {
+export async function xDispatch(env, { now = Date.now(), dispatch = ghDispatch } = {}) {
   if (!env.GH_DISPATCH_TOKEN || !env.GH_REPO || !env.CAL) return null;
-  const now = Date.now(), due = await env.CAL.get('x:due', { type: 'json' });
-  const hit = ((due && due.items) || []).filter((x) => x.due <= now && now - x.due < (String(x.id).startsWith('spike:') ? 6 : 3) * 3600e3);   // v147: 急変動は6時間まで
+  const due = await env.CAL.get('x:due', { type: 'json' });
+  const dueItems = (due && due.items) || [];
+  // v386: 急変動(spike)は終日(JST 0〜24時)15分以内にディスパッチ回収する(夜間のtick停止・20分スロットルで取り残されるのを防ぐ)
+  const spkDoc = (await env.CAL.get('x:spk', { type: 'json' })) || {};
+  const spkEvs = Array.isArray(spkDoc.ev) ? spkDoc.ev : [];
+  const hasSpikeCand = spkEvs.some((x) => x && x.t <= now && now - x.t < SPIKE_WINDOW_MS)
+    || dueItems.some((x) => x && String(x.id || '').startsWith('spike:') && x.due <= now && now - x.due < SPIKE_WINDOW_MS);
+  if (hasSpikeCand) {
+    const postsDoc = (await env.CAL.get(POSTS_KEY, { type: 'json' })) || {};
+    const recov = pendingSpikeRecovery({ spkEvents: spkEvs, posts: postsDoc.posts || [], dueItems, now });
+    if (recov.action === 'dispatch') {
+      let status = 0;
+      try {
+        const r = await dispatch(env, { spike_retry: recov.ids });
+        status = (r && r.status) || 0;
+      } catch (_) {
+        status = 0;
+      }
+      const ok = status === 204;
+      const byId = new Map(spkEvs.map((x) => [String(x.id), { ...x }]));
+      for (const id of recov.ids) {
+        const cur = byId.get(id) || { id, t: (dueItems.find((x) => String(x.id) === id) || {}).due || now };
+        cur.disp_at = now;
+        cur.disp_n = (+cur.disp_n || 0) + 1;
+        cur.disp_ok = ok;
+        byId.set(id, cur);
+      }
+      const nextEv = [...byId.values()].filter((x) => now - (x.t || 0) < 48 * 36e5).slice(-10);
+      await env.CAL.put('x:spk', JSON.stringify({ ev: nextEv }));
+      return { spike_retry: status, ids: recov.ids };
+    }
+  }
+  const hit = dueItems.filter((x) => !String(x.id || '').startsWith('spike:') && x.due <= now && now - x.due < 3 * 3600e3);
   if (!hit.length) {   // v252: 予定が無くても日本時間9〜23時は1時間に1回起こす(ショック比較の空き枠を見るため)
     const h = new Date(now + 9 * 3600e3).getUTCHours(); if (h < 9 || h > 23) return null;
     const tk = Number(await env.CAL.get('x:tick')) || 0; if (now - tk < 55 * 60e3) return null;
     await env.CAL.put('x:tick', String(now), { expirationTtl: 86400 });
-    const r = await ghDispatch(env, { tick: 1 }); return { tick: r.status };
+    const r = await dispatch(env, { tick: 1 }); return { tick: r.status };
   }
   const last = Number(await env.CAL.get('x:disp')) || 0;
   if (now - last < 20 * 60e3) return { wait: true, n: hit.length };
   await env.CAL.put('x:disp', String(now), { expirationTtl: 86400 });
-  const r = await ghDispatch(env, { ids: hit.map((x) => x.id).slice(0, 10) });
+  const r = await dispatch(env, { ids: hit.map((x) => x.id).slice(0, 10) });
   return { dispatched: r.status, ids: hit.map((x) => x.id) };
 }
 

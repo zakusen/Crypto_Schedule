@@ -327,11 +327,12 @@ function modalBody(it, keep) {
 }
 function pane(p, lg) {
   let rp = ''; try { rp = L.replyText(p, lg) || ''; } catch (e) { console.error(e); }   // v178: 返信文で失敗しても画面は出す
-  const n = L.xlen(p[lg]), on = p.done && p.done[lg], lab = p.sr === 'daily' ? '予約済み' : '投稿済み';
+  const txt = p.parent ? p[lg] : L.ensureBtcTags(p[lg], lg);
+  const n = L.xlen(txt), on = p.done && p.done[lg], lab = p.sr === 'daily' ? '予約済み' : '投稿済み';
   return `<div class="pane" data-lg="${lg}">
     <div class="lang"><span>${lg === 'en' ? '① ENGLISH(先に)' : '② 日本語'}</span><span class="${n > 280 ? 'over' : ''}">${n}/280</span></div>
     <img alt="" data-lg="${lg}" draggable="true">
-    <pre>${esc(p[lg])}</pre>
+    <pre>${esc(txt)}</pre>
     ${rp ? `<div class="reply"><div class="rh">↩ 返信用(大きいアカウントの関連する投稿に、画像を付けて手で返信。1日3件まで)</div><pre>${esc(rp)}</pre><button class="btn" data-act="reply">返信文コピー</button></div>` : ''}
     <div class="btns">
       <button class="btn main" data-act="share">${MOBILE ? '画像つきで投稿' : '画像をコピーしてXを開く'}</button>
@@ -360,7 +361,7 @@ document.addEventListener('click', async (ev) => {
   if (ev.target.id === 'accept') { try { await api({ accept: OPEN }); const p = POSTS.find((x) => x.id === OPEN); Object.assign(p, p.upd); delete p.upd; OPENUPD = false; build(); render(); toast('新しい内容にしました'); } catch (e) { toast('保存できませんでした(' + e.message + ')'); } return; }
   const b = ev.target.closest('[data-act]'); if (!b || !OPEN) return;
   const it = ITEMS.find((x) => x.id === OPEN), p0 = it && it.post; if (!p0) return;
-  const p = OPENUPD && p0.upd ? { ...p0, ...p0.upd } : p0, lg = b.closest('.pane').dataset.lg, text = p[lg], act = b.dataset.act;
+  const p = OPENUPD && p0.upd ? { ...p0, ...p0.upd } : p0, lg = b.closest('.pane').dataset.lg, text = p.parent ? p[lg] : L.ensureBtcTags(p[lg], lg), act = b.dataset.act;
   if (act === 'done') return mark(p0.id, lg, b.checked);
   if (act === 'copy') { try { await navigator.clipboard.writeText(text); toast('本文をコピーしました'); } catch (_) { toast('コピーできませんでした'); } return; }
   if (act === 'reply') { try { await navigator.clipboard.writeText(L.replyText(p, lg)); toast('返信文をコピーしました。「画像保存」で画像も付けてください'); } catch (_) { toast('コピーできませんでした'); } return; }   // v174
@@ -482,6 +483,7 @@ async function vQuote() {
     txt = (giv >= 100 ? `BTC gave back the entire rally in ${hm(now.t + 300000 - B[H2].t)}.` : `BTC gave back ${Math.round(giv)}% of the rally in ${hm(now.t + 300000 - B[H2].t)}.`)
       + `\n\nLow:  ${f$(B[L2].l)} (${u(B[L2].t)})\nHigh: ${f$(B[H2].h)} (${u(B[H2].t)})\nNow:  ${f$(now.c)} (${pct.toFixed(1)}%)`;
   }
+  txt = L.ensureBtcTags(txt, 'en');
   // 画像: 終値の線 + 山と谷の点
   const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 675; const g = cv.getContext('2d');
   g.fillStyle = '#0b0f14'; g.fillRect(0, 0, 1200, 675);
@@ -513,9 +515,10 @@ async function copyBox(p, name, anchor) {
   let box = document.getElementById('cpBox'); if (!box) { box = document.createElement('div'); box.id = 'cpBox'; box.style.cssText = 'margin:10px 0;padding:12px;border:1px solid #23395a;border-radius:10px;background:#0b1424;display:grid;gap:12px'; (document.getElementById('tools') || anchor.parentNode).after(box); }
   box.innerHTML = '';
   for (const lg of ['ja', 'en']) {
+    const txt = p.parent ? p[lg] : L.ensureBtcTags(p[lg], lg);
     const cv = await drawPost(p, lg), url = cv.toDataURL('image/png'), wrap = document.createElement('div');
-    wrap.innerHTML = `<div style="font-weight:800;margin-bottom:6px">${lg === 'ja' ? '日本語' : 'English'}（${L.xlen(p[lg])}/280）</div>`;
-    const ta = document.createElement('textarea'); ta.value = p[lg]; ta.rows = 10; ta.style.cssText = 'width:100%;background:#06101b;color:#e8f0fb;border:1px solid #23395a;border-radius:6px;padding:8px;font:13px/1.5 inherit';
+    wrap.innerHTML = `<div style="font-weight:800;margin-bottom:6px">${lg === 'ja' ? '日本語' : 'English'}（${L.xlen(txt)}/280）</div>`;
+    const ta = document.createElement('textarea'); ta.value = txt; ta.rows = 10; ta.style.cssText = 'width:100%;background:#06101b;color:#e8f0fb;border:1px solid #23395a;border-radius:6px;padding:8px;font:13px/1.5 inherit';
     const cp = document.createElement('button'); cp.className = 'chip'; cp.textContent = '本文をコピー'; cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = '✓ コピーしました'; } catch (_) { ta.select(); } };
     const dl = document.createElement('a'); dl.className = 'chip'; dl.textContent = '画像を保存'; dl.href = url; dl.download = `csa-${name}-${lg}.png`;
     const im = document.createElement('img'); im.src = url; im.style.cssText = 'width:100%;max-width:600px;border-radius:8px;display:block;margin-top:8px';
@@ -562,9 +565,10 @@ document.getElementById('spBtn').onclick = async (e) => {
     let box = document.getElementById('spBox'); if (!box) { box = document.createElement('div'); box.id = 'spBox'; box.style.cssText = 'margin:10px 0;padding:12px;border:1px solid #23395a;border-radius:10px;background:#0b1424;display:grid;gap:12px'; b.parentNode.after(box); }
     box.innerHTML = '';
     for (const lg of ['ja', 'en']) {
+      const txt = p.parent ? p[lg] : L.ensureBtcTags(p[lg], lg);
       const cv = await drawPost(p, lg), url = cv.toDataURL('image/png'), wrap = document.createElement('div');
-      wrap.innerHTML = `<div style="font-weight:800;margin-bottom:6px">${lg === 'ja' ? '日本語' : 'English'}（${L.xlen(p[lg])}/280）</div>`;
-      const ta = document.createElement('textarea'); ta.value = p[lg]; ta.rows = 9; ta.style.cssText = 'width:100%;background:#06101b;color:#e8f0fb;border:1px solid #23395a;border-radius:6px;padding:8px;font:13px/1.5 inherit';
+      wrap.innerHTML = `<div style="font-weight:800;margin-bottom:6px">${lg === 'ja' ? '日本語' : 'English'}（${L.xlen(txt)}/280）</div>`;
+      const ta = document.createElement('textarea'); ta.value = txt; ta.rows = 9; ta.style.cssText = 'width:100%;background:#06101b;color:#e8f0fb;border:1px solid #23395a;border-radius:6px;padding:8px;font:13px/1.5 inherit';
       const cp = document.createElement('button'); cp.className = 'chip'; cp.textContent = '本文をコピー'; cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = '✓ コピーしました'; } catch (_) { ta.select(); } };
       const dl = document.createElement('a'); dl.className = 'chip'; dl.textContent = '画像を保存'; dl.href = url; dl.download = `csa-spike-${w}h-${lg}.png`;
       const im = document.createElement('img'); im.src = url; im.style.cssText = 'width:100%;max-width:600px;border-radius:8px;display:block;margin-top:8px';
