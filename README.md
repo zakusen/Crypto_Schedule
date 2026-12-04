@@ -1021,3 +1021,7 @@
 ## v384 (2026-12-04)
 
 - 値動きの大きさ（vol）の自動投稿を、その日のスレッドへの返信から単独の新しい投稿に変えた（返信はタイムラインに出ないため。2026-12-04 溶けかけ卿の指示）。
+
+## v385 (2026-12-04)
+
+- RX runner（tools/rx_runner.mjs）が一時フォルダへ worker.js を写す際、public/spike-policy.mjs も public/ へコピーするよう修正（3930ce4 以降の ERR_MODULE_NOT_FOUND を解消）。
