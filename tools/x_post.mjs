@@ -92,6 +92,7 @@ async function oneoffRenderUrl() {
     res.end(fs.readFileSync(fp));
   });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  srv.unref();   // 作業後にプロセスが終われるように（閉じ忘れのサーバーでジョブが時間切れになっていた）
   ONEOFF_RENDER = 'http://127.0.0.1:' + srv.address().port;
   return ONEOFF_RENDER;
 }
