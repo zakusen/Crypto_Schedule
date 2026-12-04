@@ -8,6 +8,7 @@
 // X_DRY=1 で投稿しない(文面と画像を x_out/ に書き出すだけ。Actions の成果物で確認できる)
 // --check: 投稿するものがあるかだけ調べて GITHUB_OUTPUT に need=true/false を書く(ブラウザの用意を省くため)
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -38,6 +39,12 @@ const posts = store.posts || [];
 const todo = [];
 for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 言語ごとの投稿時刻(dues)と出す言語(langs)
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
+if (ONEOFF) {   // 2026-12-04 1回限り：自動の投稿は出さず、画像つきの2本だけ
+  todo.length = 0;
+  const one = posts.filter((x) => String(x.id).startsWith('oneoff-drop') && x.man && !(x.done && (x.done.ja || x.done.en))).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  for (const p of (DRY ? one : one.slice(0, 1))) todo.push({ p, lg: 'ja', d: NOW });
+  console.log('[post] 作業ブランチ: 画像つき2本のみ' + (DRY ? '（試し: 2本）' : '（1回に1本）'), todo.map((t) => t.p.id).join(', ') || 'なし');
+}
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));   // v187: 返信(parent あり)は親の後
 if (DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
@@ -70,12 +77,30 @@ async function xapi(url, body) {
 
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
+// 2026-12-04 1回限り（作業ブランチだけ）：この枝の public/ を手元で配り、新しい画像を描く（本番の render.html は旧版のため）
+const ONEOFF = process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204';
+let ONEOFF_RENDER = null;
+async function oneoffRenderUrl() {
+  if (ONEOFF_RENDER) return ONEOFF_RENDER;
+  const base = path.join(process.cwd(), 'public');
+  const srv = http.createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
+    const fp = path.join(base, rel);
+    if (!fp.startsWith(base) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); return res.end(); }
+    const type = /\.(m?js)$/.test(fp) ? 'text/javascript; charset=utf-8' : fp.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream';
+    res.writeHead(200, { 'content-type': type });
+    res.end(fs.readFileSync(fp));
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  ONEOFF_RENDER = 'http://127.0.0.1:' + srv.address().port;
+  return ONEOFF_RENDER;
+}
 async function render(p, lg) {
   try {
     if (!page) {
       const { chromium } = await import('playwright');
       browser = await chromium.launch(); page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-      await page.goto(SITE + '/render.html', { waitUntil: 'networkidle', timeout: 60000 });
+      await page.goto((ONEOFF ? await oneoffRenderUrl() : SITE) + '/render.html', { waitUntil: 'networkidle', timeout: 60000 });
       await page.waitForFunction(() => window.renderReady === true, null, { timeout: 30000 });
     }
     const url = await page.evaluate(([q, l]) => window.renderPost(q, l), [p, lg]);
