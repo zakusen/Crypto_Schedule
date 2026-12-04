@@ -793,6 +793,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/drop-images-20261204') {
       pv.id = 'oneoff-vol:' + new Date(v.end).toISOString().slice(0, 13);
       pv.man = 1; pv.due = NOW; pv.langs = ['ja']; delete pv.parent;
       pv.ja = String(pv.ja).replace(/^📊 BTCの値動きが普段の([0-9.]+)倍に/u, 'BTCの値動き、普段の$1倍。');   // 1行目で一番強い事実を言い切る（2026-12-04 オーナー指示）
+      pv.h = String(pv.h) + ':lead1';   // 文面を変えたので、同じ時刻の古い下書きを置き換える
       const o = byId.get(pv.id);
       if (o && o.done && (o.done.ja || o.done.en)) console.log('[x] oneoff vol: 投稿済みなので作り直しません', pv.id);
       else { put(pv); console.log('[x] oneoff の下書き:', pv.id, 'ratio', v.ratio, 'now1', v.now1, 'typ1', v.typ && v.typ[1]); }
