@@ -1,5 +1,10 @@
 import { estimateGarch } from './public/garch-model.mjs';
 import { SPIKE_COOLDOWN_MS, SPIKE_DAILY_LIMIT, spikeEventBlock } from './public/spike-policy.mjs';
+import {
+  DEFAULT_X_HANDLE, FOLLOWERS_HOURLY_KEY, FOLLOWERS_HOURLY_MAX,
+  appendHourlySnapshot, fetchPublicProfile, floorToHour, formatJstHour,
+  hasHourSlot, recomputeDeltas, sanitizeHandle, summarizeHourly,
+} from './public/followers-hourly.mjs';
 // CRYPTO SIGNAL ARCHIVE の小さなサーバー部分(Cloudflare Worker)。
 //   /api/candles?sym=BTC&tf=1h  … Pacificaのローソク足(公開API・鍵なし)
 //   /api/events                 … 日米欧のマクロ指標カレンダー(TradingViewの公開カレンダー。予備: Forex Factory) + 任意の追加イベント(public/events_manual.json)
@@ -1003,6 +1008,10 @@ async function health(env) {
   const eq = await readEthQ(env);
   let sk = null;
   try { sk = await env.CAL.get(STAKE_KEY, 'json'); } catch (_) {}
+  let fhHourly = null;
+  try { fhHourly = await env.CAL.get(FOLLOWERS_HOURLY_KEY, 'json'); } catch (_) {}
+  const fhEntries = Array.isArray(fhHourly && fhHourly.entries) ? fhHourly.entries : [];
+  const fhLast = fhEntries.length ? fhEntries[fhEntries.length - 1] : null;
   const lastT = (a) => (a && a.length ? a[a.length - 1][0] * 1000 : 0);
   return json({
     version: VERSION, now: new Date(now).toISOString(),
@@ -1014,6 +1023,7 @@ async function health(env) {
     chain: st && st.chain ? Object.fromEntries(Object.entries(st.chain.by || {}).map(([k, v]) => [k, { min_ago: min(v.at), count: v.out.length }])) : null,
     ethqueue: eq ? { min_ago: min(lastT(eq.samples)), act_error: eq.act_error || null } : null,
     stake: sk ? Object.fromEntries(['SOL', 'BNB'].map((k) => [k, { min_ago: min(lastT(sk[k] && sk[k].samples ? sk[k].samples : sk[k])) }])) : null,
+    followers_hourly: fhHourly ? { min_ago: min(Date.parse(fhHourly.updated_at)), count: fhEntries.length, latest: fhLast ? { jst: fhLast.jst, followers: fhLast.followers, delta: fhLast.delta, source: fhLast.source } : null } : null,
   });
 }
 
@@ -2038,6 +2048,114 @@ async function patLogApi(env, request) {
   return json({ access: 'ok', locked: false, ...stat, rows: ev });
 }
 
+// === 毎時フォロワー記録(AIなし・X API費用ゼロ) ===
+// 既存の 30分ごと cron(*/30 * * * *) の中で実行する。毎時 :00 に公開エンドポイント(fxtwitter → vxtwitter)から取得して KV(x:followers:hourly)へ直近60日(1,440時間)分を保存。
+// その時間の記録が既にあれば :30 の回はスキップ(外部取得・KV書き込みゼロ)。:00 が通信失敗した場合のみ :30 に自動リトライする。
+export async function refreshFollowersHourly(env, { now = Date.now(), force = false, fetchImpl = fetch } = {}) {
+  if (!env || !env.CAL) return { ok: false, skipped: 'no_kv' };
+  const handle = sanitizeHandle(env.X_HANDLE || DEFAULT_X_HANDLE);
+  let doc = null;
+  try { doc = await env.CAL.get(FOLLOWERS_HOURLY_KEY, 'json'); } catch (_) {}
+  const existing = Array.isArray(doc && doc.entries) ? doc.entries : [];
+  if (!force && hasHourSlot(existing, now)) {
+    return { ok: true, skipped: 'already_recorded', hour: formatJstHour(floorToHour(now)), count: existing.length };
+  }
+  const res = await fetchPublicProfile(handle, fetchImpl);
+  if (!res.ok || !res.data) {
+    return { ok: false, errors: res.errors || ['unknown error'], count: existing.length };
+  }
+  const { entries, latest } = appendHourlySnapshot(existing, res.data, now, FOLLOWERS_HOURLY_MAX);
+  const nextDoc = {
+    v: 1,
+    handle,
+    updated_at: new Date(now).toISOString(),
+    last_source: latest.source,
+    entries,
+  };
+  await env.CAL.put(FOLLOWERS_HOURLY_KEY, JSON.stringify(nextDoc));
+  return {
+    ok: true,
+    hour: latest.jst,
+    followers: latest.followers,
+    following: latest.following,
+    tweets: latest.tweets,
+    delta: latest.delta,
+    tweets_delta: latest.tweets_delta,
+    source: latest.source,
+    count: entries.length,
+  };
+}
+
+async function followersHourlyApi(env, url) {
+  if (!env || !env.CAL) return json({ error: 'KV(CAL)が接続されていません', entries: [] }, 503);
+  let doc = null;
+  try { doc = await env.CAL.get(FOLLOWERS_HOURLY_KEY, 'json'); } catch (_) {}
+  const all = Array.isArray(doc && doc.entries) ? doc.entries : [];
+  const rawLimit = url.searchParams.get('hours') || url.searchParams.get('limit') || '';
+  const parsed = parseInt(rawLimit, 10);
+  const limit = Number.isFinite(parsed) && parsed > 0 ? Math.min(FOLLOWERS_HOURLY_MAX, parsed) : all.length;
+  const entries = limit < all.length ? all.slice(-limit) : all;
+  const latest = all.length ? all[all.length - 1] : null;
+  const r = json({
+    v: 1,
+    handle: (doc && doc.handle) || sanitizeHandle(env.X_HANDLE || DEFAULT_X_HANDLE),
+    updated_at: (doc && doc.updated_at) || null,
+    last_source: (doc && doc.last_source) || (latest && latest.source) || null,
+    total: all.length,
+    count: entries.length,
+    latest,
+    summary: summarizeHourly(all),
+    entries,
+  });
+  r.headers.set('cache-control', 'public, max-age=120');
+  return r;
+}
+
+async function followersHourlyAdminPut(request, env) {
+  if (!adminOk(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (!env || !env.CAL) return json({ error: 'KV(CAL)が接続されていません' }, 503);
+  const text = await request.text();
+  if (!text || text.length > 500000) return json({ error: 'bad body' }, 400);
+  let body = null;
+  try { body = JSON.parse(text); } catch (_) { return json({ error: 'bad json' }, 400); }
+  let doc = null;
+  try { doc = await env.CAL.get(FOLLOWERS_HOURLY_KEY, 'json'); } catch (_) {}
+  const existing = Array.isArray(doc && doc.entries) ? doc.entries : [];
+  const handle = sanitizeHandle((body && body.handle) || (doc && doc.handle) || env.X_HANDLE || DEFAULT_X_HANDLE);
+  let entries;
+  let latest;
+  try {
+    if (Array.isArray(body && body.entries)) {
+      entries = recomputeDeltas([...existing, ...body.entries], FOLLOWERS_HOURLY_MAX);
+      latest = entries.length ? entries[entries.length - 1] : null;
+      if (!latest) return json({ error: 'no valid entries' }, 400);
+    } else {
+      const res = appendHourlySnapshot(existing, body, Number(body && body.at) || Date.now(), FOLLOWERS_HOURLY_MAX);
+      entries = res.entries;
+      latest = res.latest;
+    }
+  } catch (e) {
+    return json({ error: String((e && e.message) || e) }, 400);
+  }
+  const nextDoc = {
+    v: 1,
+    handle,
+    updated_at: new Date().toISOString(),
+    last_source: latest.source,
+    entries,
+  };
+  await env.CAL.put(FOLLOWERS_HOURLY_KEY, JSON.stringify(nextDoc));
+  return json({ ok: true, count: entries.length, latest });
+}
+
+async function followersHourlyAdminCollect(request, url, env) {
+  if (!adminOk(request, env)) return json({ error: 'unauthorized' }, 401);
+  if (!env || !env.CAL) return json({ error: 'KV(CAL)が接続されていません' }, 503);
+  const force = url.searchParams.get('force') === '1';
+  const res = await refreshFollowersHourly(env, { now: Date.now(), force });
+  return json(res, res.ok ? 200 : 502);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -2072,6 +2190,9 @@ export default {
     if (url.pathname === '/api/corr') return cached(ctx, request, 300, async () => { const t = env.CAL ? await env.CAL.get('corr:v1') : null; return new Response(t || '{}', { headers: { 'content-type': 'application/json; charset=utf-8' } }); });   // v95: S&P500 との相関(保存を返すだけ)
     if (url.pathname === '/api/px-run') { const r = await pxRun(env); r.headers.set('cache-control', 'no-store'); return r; }
     if (url.pathname === '/api/health') { const r = await health(env); r.headers.set('cache-control', 'no-store'); return r; }
+    if (url.pathname === '/api/followers-hourly' && request.method === 'GET') { return followersHourlyApi(env, url); }
+    if (url.pathname === '/api/admin/followers-hourly' && request.method === 'POST') { const r = await followersHourlyAdminPut(request, env); r.headers.set('cache-control', 'no-store'); return r; }
+    if (url.pathname === '/api/admin/followers-hourly/collect' && request.method === 'POST') { const r = await followersHourlyAdminCollect(request, url, env); r.headers.set('cache-control', 'no-store'); return r; }
     if (url.pathname === '/api/admin/rx' && request.method === 'POST') { const r = await rxAdmin(request, env); r.headers.set('cache-control', 'no-store'); return r; }
     if (url.pathname === '/api/admin/rx-get' && request.method === 'GET') { const r = await rxGet(request, env); r.headers.set('cache-control', 'no-store'); return r; }
     if (url.pathname === '/api/admin/pac' && request.method === 'GET') {   // v377: 合言葉つき。短い期間の相関用に Pacifica の1分足・5分足を中継(ブラウザから直接取れない時の予備)
@@ -2135,6 +2256,7 @@ export default {
       refreshStore(env).then(log('macro refresh')).catch(() => {}).then(() => storeEvents(env)).then(log('events store')),
       refreshEthQ(env).then(log('ethq refresh')),
       refreshStake(env).then(log('stake refresh')),
+      refreshFollowersHourly(env, { now: event.scheduledTime || Date.now() }).then(log('followers hourly')).catch(e => console.log('followers hourly FAILED', String((e && e.message) || e))),
       NEWS_ENABLED ? refreshNews(env).then(log('news refresh')) : null,
       rxCron(env).then(log('rx step')).catch(e => console.log('rx step FAILED', String((e && e.message) || e))),
     ]);

@@ -30,7 +30,7 @@ const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'rx-')), 'worker.mjs
 fs.writeFileSync(tmp, fs.readFileSync(path.join(here, '..', 'worker.js'), 'utf8') + '\nexport { jaLabel, rxCalc, rxBucket, RX_LEN };\n');
 // v193/v385: worker.js が読み込む ./public/*.mjs も同じ場所に置く(無いと起動できない)
 fs.mkdirSync(path.join(path.dirname(tmp), 'public'), { recursive: true });
-for (const f of ['garch-model.mjs', 'spike-policy.mjs']) {
+for (const f of ['garch-model.mjs', 'spike-policy.mjs', 'followers-hourly.mjs']) {
   fs.copyFileSync(path.join(here, '..', 'public', f), path.join(path.dirname(tmp), 'public', f));
 }
 const { jaLabel, rxCalc, rxBucket, RX_LEN } = await import(pathToFileURL(tmp).href);
