@@ -200,6 +200,7 @@ for (const { p, lg } of todo) {
       reply = (tw.get(last.id + ':' + lg)) || last.tw[lg]; no = 1 + mem.filter((x) => !x.parent).length + 1;
     }
   }
+  if (ONEOFF) { if (reply) console.log("[post] 作業ブランチ: 返信にしない", p.id); reply = null; no = null; }   // 2026-12-04 1回限り：画像つきは必ず単独の投稿
   let text = p[lg];
   // v221: 大型ハッキング。過去の大型ハッキングと重ねた画像と本文を投稿時に作る
   if (p.sr === 'hack') {
