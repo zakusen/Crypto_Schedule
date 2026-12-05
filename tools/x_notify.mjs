@@ -73,7 +73,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-poll-20261205') {
     'あなたは今、どう動いていますか？',
     '',
     '急変の“過去比較”を最速で出します。フォローで通知をオン。',
-  ].join('\\n');
+  ].join('\n');
   const withTags = L.ensureBtcTags(ja, 'ja');
   if (xlen(withTags) > 280) throw new Error(`oneoff crash poll xlen=${xlen(withTags)} > 280`);
   const p = { at: NOW, id, sr: 'crashpoll', man: 1, due: NOW, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'x-poll', options: ['買い増し', '様子見', '売った', 'ノーポジ'], duration_minutes: 720 } };
