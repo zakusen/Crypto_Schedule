@@ -82,7 +82,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
   const xWeighted = xlen(withTags) + 9; // X treats Alternative.me as a URL and charges its 23-character t.co length.
   if (xWeighted > 280) throw new Error(`oneoff crash X weighted length=${xWeighted} > 280 (local=${xlen(withTags)})`);
   console.log(`[x] CMC history ${study.history.days} days (${new Date(study.history.start).toISOString().slice(0, 10)} to ${new Date(study.history.end).toISOString().slice(0, 10)}); ≤9 days=${study.thresholds[9].days}, observed episodes=${study.thresholds[9].observedEpisodes}, complete=${study.thresholds[9].completeEpisodes}`);
-  console.log(`[x] CMC/Binance outcomes ≤9: 7d median ${pc(study.stats7.median)} up=${study.stats7.up} down=${study.stats7.down}; 30d median ${pc(study.stats30.median)} up=${study.stats30.up} down=${study.stats30.down}; Feb 6=${JSON.stringify(study.feb6)}`);
+  console.log(`[x] CMC/Binance outcomes ≤9: 7d median ${pct1(study.stats7.median)}% up=${study.stats7.up} down=${study.stats7.down}; 30d median ${pct1(study.stats30.median)}% up=${study.stats30.up} down=${study.stats30.down}; Feb 6=${JSON.stringify(study.feb6)}`);
   const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', file: 'oneoff-out/csa-crash-02-20261205.png', study, fetchedAt: at } };
   const old = byId.get(id);
   if (old && old.done && old.done.ja) { console.log('[x] oneoff crash already posted; not replacing', id); process.exit(0); }
