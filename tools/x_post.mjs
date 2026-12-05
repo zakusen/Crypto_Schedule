@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+const ONEOFF_CRASH02 = process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205';
 
 import { loadBtc5m } from './pattern.mjs';
 import { weekMatch, liveMatch, liveLine, fomcMatch, fomcHist, spikeMatch, moveMatch, hackMatch, HACKS } from './weekmatch.mjs';   // v204: BTC実況。v206: 全ての投稿で期間を変えて使う
@@ -36,11 +37,17 @@ async function site(p, opt = {}) {
 const store = await (await site('/api/admin/posts')).json();
 const posts = store.posts || [];
 const todo = [];
+if (ONEOFF_CRASH02) {
+  const p = posts.find((x) => x.id === 'oneoff-crash-02:2026-12-05' && x.man && !(x.done && x.done.ja));
+  if (p) { delete p.parent; todo.push({ p, lg: 'ja', d: NOW }); }
+  console.log('[post] oneoff crash branch target only:', todo.map((t) => t.p.id).join(', ') || 'none');
+} else {
 for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 言語ごとの投稿時刻(dues)と出す言語(langs)
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
+}
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));   // v187: 返信(parent あり)は親の後
-if (DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
+if (!ONEOFF_CRASH02 && DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
   for (const sr of ['daily', 'arch', 'week']) { const p = posts.filter((x) => x.sr === sr && x.due).sort((a, b) => Math.abs(a.due - NOW) - Math.abs(b.due - NOW))[0]; if (p) for (const lg of ['en', 'ja']) todo.push({ p, lg }); }
 }
 console.log(`[post] 投稿するもの ${todo.length}件${todo.length ? ' (' + todo.map((t) => t.p.id + ':' + t.lg).join(', ') + ')' : ''}${DRY ? ' / DRY' : ''}`);
@@ -77,6 +84,17 @@ async function xapi(url, body) {
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
 async function render(p, lg) {
+  if (ONEOFF_CRASH02 && p.id === 'oneoff-crash-02:2026-12-05') {
+    const qs = p.img && p.img.quotes;
+    if (!Array.isArray(qs) || qs.length !== 3) throw new Error('oneoff crash image data missing');
+    if (!page) { const { chromium } = await import('playwright'); browser = await chromium.launch(); page = await browser.newPage({ viewport: { width: 1200, height: 675 }, deviceScaleFactor: 1 }); }
+    const rows = qs.map((q) => `<text x="76" y="${280 + qs.indexOf(q) * 112}" fill="#eef2fa" font-size="32" font-weight="700">${q.symbol}</text><rect x="210" y="${248 + qs.indexOf(q) * 112}" width="${Math.max(10, Math.abs(q.change) / Math.max(...qs.map(x => Math.abs(x.change))) * 590)}" height="48" rx="12" fill="#ff526d"/><text x="${Math.min(820, 225 + Math.abs(q.change) / Math.max(...qs.map(x => Math.abs(x.change))) * 590)}" y="${281 + qs.indexOf(q) * 112}" fill="#fff" font-size="26" font-weight="700">${q.change.toFixed(2)}%</text><text x="870" y="${280 + qs.indexOf(q) * 112}" fill="#aeb8cc" font-size="22">安値 $${Number(q.low).toLocaleString('en-US', { maximumFractionDigits: 2 })}</text>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"><rect width="1200" height="675" fill="#0b0f17"/><text x="76" y="100" fill="#f5f7fb" font-size="42" font-weight="800">急落、24時間でどれだけ売られた？</text><text x="76" y="150" fill="#9ba8bd" font-size="22">BTC・ETH・SOL｜24時間騰落率と安値</text>${rows}<text x="76" y="610" fill="#8f9bb0" font-size="18">出典：Binance現物（BTCUSDT・ETHUSDT・SOLUSDT）｜${new Date(p.img.fetchedAt + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST</text></svg>`;
+    await page.setContent(svg, { waitUntil: 'load' });
+    const png = await page.locator('svg').screenshot({ type: 'png' });
+    if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 675) throw new Error('oneoff crash PNG dimensions invalid');
+    return png;
+  }
   try {
     if (!page) {
       const { chromium } = await import('playwright');
@@ -246,6 +264,7 @@ for (const { p, lg } of todo) {
     } catch (e) { console.log('[post] onthisday: 送信直前のBinance価格を取れないため投稿しません', e.message); continue; }
   }
   if (no) { const d = lg === 'en' ? new Date(Date.now()) : new Date(Date.now() + 9 * 36e5), tag = `🔹 ${lg === 'en' ? ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()] + ' ' + d.getUTCDate() : (d.getUTCMonth() + 1) + '/' + d.getUTCDate()} · #${no}`; if (L.xlen(text + '\n\n' + tag) <= 280) text += '\n\n' + tag; }
+  if (ONEOFF_CRASH02) text = L.ensureBtcTags(text, lg);
   // v379→v386: 自動投稿および全ての単独親投稿(!p.parent && !reply、man:1含む)に言語別の BTC タグを安全に付与(重複なし・280字上限厳守)。
   if (L.isAuto(p) || (!p.parent && !reply)) {
     text = L.ensureBtcTags(text, lg);
@@ -260,10 +279,12 @@ for (const { p, lg } of todo) {
   }
   try {
     let media = null;
+    if (ONEOFF_CRASH02 && !png) throw new Error('oneoff crash image missing; refusing text-only post');
     if (png) {
       try { const m = await xapi('https://api.x.com/2/media/upload', { media: png.toString('base64'), media_category: 'tweet_image' }); media = m && m.data && m.data.id; }
-      catch (e) { console.log('[post] 画像のアップロードに失敗(文だけで投稿します):', e.message); }
+      catch (e) { if (ONEOFF_CRASH02) throw e; console.log('[post] 画像のアップロードに失敗(文だけで投稿します):', e.message); }
     }
+    if (ONEOFF_CRASH02 && !media) throw new Error('oneoff crash media_id missing; refusing post');
     const res = await xapi('https://api.x.com/2/tweets', { text, ...(media ? { media: { media_ids: [String(media)] } } : {}), ...(reply ? { reply: { in_reply_to_tweet_id: String(reply) } } : {}) });
     if (res && res.data && res.data.id) tw.set(p.id + ':' + lg, res.data.id);
     if (res && res.data && res.data.id) { p.tw = { ...(p.tw || {}), [lg]: String(res.data.id) }; if (no) p.no = { ...(p.no || {}), [lg]: no }; }

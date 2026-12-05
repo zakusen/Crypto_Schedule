@@ -60,6 +60,36 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+// ---- 2026-12-05 one-off crash comparison: branch only ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
+  const id = 'oneoff-crash-02:2026-12-05';
+  const url = 'https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D';
+  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`Binance 24hr HTTP ${r.status}`);
+  const quotes = await r.json();
+  const at = Date.now();
+  const coins = ['BTC', 'ETH', 'SOL'].map((symbol) => {
+    const q = quotes.find((x) => x.symbol === symbol + 'USDT');
+    if (!q) throw new Error(`Missing Binance quote ${symbol}`);
+    return { symbol, price: Number(q.lastPrice), change: Number(q.priceChangePercent), high: Number(q.highPrice), low: Number(q.lowPrice), drawdown: (Number(q.lowPrice) / Number(q.highPrice) - 1) * 100 };
+  });
+  const leader = [...coins].sort((a, b) => a.change - b.change)[0];
+  const ja = [
+    `急落で最も売られたのは${leader.symbol}。24時間で${leader.change.toFixed(2)}%。`,
+    '',
+    ...coins.map((c) => `${c.symbol} $${c.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}｜24h ${c.change.toFixed(2)}%｜安値 $${c.low.toLocaleString('en-US', { maximumFractionDigits: 2 })}`),
+    '',
+    '出典：Binance現物（BTCUSDT・ETHUSDT・SOLUSDT）',
+    `取得：${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
+  ].join('\n');
+  if (xlen(ja + '\n#ビットコイン #BTC') > 280) throw new Error(`oneoff crash xlen=${xlen(ja)} > 280`);
+  const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', quotes: coins, fetchedAt: at } };
+  const old = byId.get(id);
+  if (old && old.done && old.done.ja) { console.log('[x] oneoff crash already posted; not replacing', id); process.exit(0); }
+  const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: [p], remove: [] }) })).json();
+  console.log(`[x] oneoff crash draft saved: ${id} (ja ${xlen(ja)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)
