@@ -60,6 +60,46 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+// ---- 2026-12-05 1回限り（作業ブランチのみ）：英語急落#1 約1,000日ぶり安値($42,000)画像つき単独投稿 ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-en01-20261205') {
+  const id = 'oneoff-crash-en01:2026-12-05';
+  const o = byId.get(id);
+  if (o && o.done && o.done.en) {
+    console.log('[x] oneoff-crash-en01: 投稿済みなので作り直しません', id);
+    process.exit(0);
+  }
+  const en = [
+    '[CRASH #1] Bitcoin hit a ~1,000-day low ($42,000 on Binance).',
+    '',
+    '-15.7% in 24h — exceeding the worst 1-day drop in ~3y (-14.0%).',
+    'Fear & Greed: 9 (Extreme Fear, Alternative.me).',
+    '',
+    'Next: 30d returns after single-digit Fear & Greed.',
+    'Follow for instant crash comparisons.',
+  ].join('\n');
+  const withTags = L.ensureBtcTags(en, 'en');
+  if (!withTags.startsWith(en)) throw new Error(`oneoff-crash-en01: ensureBtcTags truncated text (${xlen(en)} -> ${xlen(withTags)})`);
+  if (xlen(withTags) > 280) throw new Error(`oneoff-crash-en01 xlen=${xlen(withTags)} > 280`);
+  const p = {
+    at: NOW,
+    id,
+    sr: 'crashen01',
+    man: 1,
+    due: NOW,
+    langs: ['en'],
+    ja: '',
+    en,
+    h: hashStr(en),
+    img: { kind: 'oneoff-crash-en01', file: 'oneoff-out/csa-crash-en01-20261205.png' },
+  };
+  const res = await (await site('/api/admin/posts', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ upsert: [p], remove: [] }),
+  })).json();
+  console.log(`[x] oneoff-crash-en01 の下書きを保存: ${id} (en ${xlen(en)}/280, withTags ${xlen(withTags)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)
