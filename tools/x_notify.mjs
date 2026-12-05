@@ -67,11 +67,13 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
   const study = await fearStudy(NOW);
   const at = Date.now();
   const pc = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}%`;
+  const jst = new Date(at + 9 * 3600000);
+  const fetchedJst = `${jst.getUTCMonth() + 1}/${jst.getUTCDate()} ${String(jst.getUTCHours()).padStart(2, '0')}:${String(jst.getUTCMinutes()).padStart(2, '0')} JST`;
   const ja = [
     `【暴落速報#2】CMC指数${study.current.value}、23/6〜記録最低`,
     `Alternative.me${study.altNow.value}｜12/4 CMC${study.yesterday.value}｜≤9:19日/3回`,
     `7d med ${pc(study.stats7.median)} ↑${study.stats7.up}↓${study.stats7.down}｜30d med ${pc(study.stats30.median)} ↑${study.stats30.up}↓${study.stats30.down}`,
-    `CoinMarketCap Fear/Binance BTCUSDT｜${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
+    `CoinMarketCap Fear/Binance BTCUSDT｜${fetchedJst}`,
     '次回:BTC/ETH/SOLの最大下落通貨',
     '急変の過去比較を最速で出します。フォローで通知をオン。',
   ].join('\n');
