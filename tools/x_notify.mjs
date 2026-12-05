@@ -60,6 +60,46 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+// ---- 2026-12-05 1回限り（作業ブランチのみ）：暴落速報#1 CoinMarketCap恐怖指数「2」史上最低更新 画像つき単独投稿 ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-series01-20261205') {
+  const id = 'oneoff-crash-series01:2026-12-05';
+  const o = byId.get(id);
+  if (o && o.done && o.done.ja) {
+    console.log('[x] oneoff-crash-series01: 投稿済みなので作り直しません', id);
+    process.exit(0);
+  }
+  const ja = [
+    '【暴落速報 #1】恐怖指数「2」史上最低を更新。',
+    '',
+    'CoinMarketCap恐怖指数 7→3→2 (12/3-5)。',
+    'BTC 24h -15.8% (一時$42,000・現$44,492)、約2年10カ月ぶり安値圏。',
+    '',
+    '次は前回最低「5」(2026/2)のその後30日。フォローで通知オン。',
+    '出典: CoinMarketCap・Binance (12/5 09:56 JST)',
+  ].join('\n');
+  const withTags = L.ensureBtcTags(ja, 'ja');
+  if (xlen(withTags) > 280) throw new Error(`oneoff-crash-series01 xlen=${xlen(withTags)} > 280`);
+  if (!withTags.startsWith(ja)) throw new Error('oneoff-crash-series01 ensureBtcTags truncated body');
+  const p = {
+    at: NOW,
+    id,
+    sr: 'crashseries01',
+    man: 1,
+    due: NOW,
+    langs: ['ja'],
+    ja,
+    en: '',
+    h: hashStr(ja),
+    img: { kind: 'oneoff-crash-series01', file: 'oneoff-out/csa-crash-series01-20261205.png' },
+  };
+  const res = await (await site('/api/admin/posts', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ upsert: [p], remove: [] }),
+  })).json();
+  console.log(`[x] oneoff-crash-series01 の下書きを保存: ${id} (ja ${xlen(ja)}/280, withTags ${xlen(withTags)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)

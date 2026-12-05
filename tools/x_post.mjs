@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+const ONEOFF_CRASH_SERIES01 = process.env.GITHUB_REF_NAME === 'oneoff/crash-series01-20261205';
 
 import { loadBtc5m } from './pattern.mjs';
 import { weekMatch, liveMatch, liveLine, fomcMatch, fomcHist, spikeMatch, moveMatch, hackMatch, HACKS } from './weekmatch.mjs';   // v204: BTC実況。v206: 全ての投稿で期間を変えて使う
@@ -38,9 +39,15 @@ const posts = store.posts || [];
 const todo = [];
 for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 言語ごとの投稿時刻(dues)と出す言語(langs)
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
+if (ONEOFF_CRASH_SERIES01) {   // 2026-12-05 1回限り：暴落速報#1 画像つき単独投稿のみ
+  todo.length = 0;
+  const p = posts.find((x) => x.id === 'oneoff-crash-series01:2026-12-05' && x.man && !(x.done && x.done.ja));
+  if (p) { delete p.parent; todo.push({ p, lg: 'ja', d: NOW }); }
+  console.log('[post] 作業ブランチ(oneoff/crash-series01-20261205): 対象のみ', todo.map((t) => t.p.id).join(', ') || 'なし');
+}
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));   // v187: 返信(parent あり)は親の後
-if (DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
+if (!ONEOFF_CRASH_SERIES01 && DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
   for (const sr of ['daily', 'arch', 'week']) { const p = posts.filter((x) => x.sr === sr && x.due).sort((a, b) => Math.abs(a.due - NOW) - Math.abs(b.due - NOW))[0]; if (p) for (const lg of ['en', 'ja']) todo.push({ p, lg }); }
 }
 console.log(`[post] 投稿するもの ${todo.length}件${todo.length ? ' (' + todo.map((t) => t.p.id + ':' + t.lg).join(', ') + ')' : ''}${DRY ? ' / DRY' : ''}`);
@@ -52,10 +59,10 @@ if (CHECK) {
     return true;
   });
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `need=${runnable.length ? 'true' : 'false'}\n`);
-  if (!DRY && !runnable.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
+  if (!DRY && !ONEOFF_CRASH_SERIES01 && !runnable.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
   process.exit(0);
 }
-if (!todo.length) { await writeDue(); process.exit(0); }
+if (!todo.length) { if (!ONEOFF_CRASH_SERIES01) await writeDue(); process.exit(0); }
 if (!DRY && !(X.key && X.secret && X.token && X.tokenSecret)) { console.log('[post] X の鍵(X_API_KEY など4つ)が未設定のため投稿しません'); process.exit(0); }
 
 // ---- OAuth 1.0a の署名(本文は署名に含めない: JSON の送信) ----
@@ -77,6 +84,15 @@ async function xapi(url, body) {
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
 async function render(p, lg) {
+  if (ONEOFF_CRASH_SERIES01 && p.id === 'oneoff-crash-series01:2026-12-05') {
+    const imgPath = path.join(process.cwd(), 'oneoff-out', 'csa-crash-series01-20261205.png');
+    const buf = fs.readFileSync(imgPath);
+    if (buf.length < 24 || buf.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('Invalid PNG: ' + imgPath);
+    const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+    if (w !== 1200 || h !== 675) throw new Error(`Unexpected PNG dimensions ${w}x${h}`);
+    console.log(`[post] oneoff-crash-series01 画像読み込み: ${imgPath} (${w}x${h}, ${buf.length} bytes)`);
+    return buf;
+  }
   try {
     if (!page) {
       const { chromium } = await import('playwright');
@@ -185,6 +201,7 @@ for (const { p, lg } of todo) {
       reply = (tw.get(last.id + ':' + lg)) || last.tw[lg]; no = 1 + mem.filter((x) => !x.parent).length + 1;
     }
   }
+  if (ONEOFF_CRASH_SERIES01) { if (reply) console.log('[post] 作業ブランチ: 返信にしない', p.id); reply = null; no = null; }
   let text = p[lg];
   // v221: 大型ハッキング。過去の大型ハッキングと重ねた画像と本文を投稿時に作る
   if (p.sr === 'hack') {
@@ -255,19 +272,25 @@ for (const { p, lg } of todo) {
   if (DRY) {
     fs.writeFileSync(path.join(OUT, name + '.txt'), text + `\n\n(${L.xlen(text)}/280)\n`);
     if (png) fs.writeFileSync(path.join(OUT, name + '.png'), png);
-    console.log(`==== ${name} (${L.xlen(text)}/280${png ? ', 画像あり' : ', 画像なし'}) ====\n${text}\n`);
+    console.log(`==== ${name} (${L.xlen(text)}/280${png ? ', 画像あり' : ', 画像なし'}, reply=${reply || 'なし'}) ====\n${text}\n`);
     n++; continue;
   }
   try {
     let media = null;
+    if (ONEOFF_CRASH_SERIES01 && !png) throw new Error('oneoff-crash-series01: 画像が無いため投稿を中止します');
     if (png) {
       try { const m = await xapi('https://api.x.com/2/media/upload', { media: png.toString('base64'), media_category: 'tweet_image' }); media = m && m.data && m.data.id; }
-      catch (e) { console.log('[post] 画像のアップロードに失敗(文だけで投稿します):', e.message); }
+      catch (e) {
+        if (ONEOFF_CRASH_SERIES01) throw new Error('oneoff-crash-series01: 画像のアップロードに失敗したため投稿を中止します: ' + e.message);
+        console.log('[post] 画像のアップロードに失敗(文だけで投稿します):', e.message);
+      }
     }
+    if (ONEOFF_CRASH_SERIES01 && !media) throw new Error('oneoff-crash-series01: media_id が空のため投稿を中止します');
     const res = await xapi('https://api.x.com/2/tweets', { text, ...(media ? { media: { media_ids: [String(media)] } } : {}), ...(reply ? { reply: { in_reply_to_tweet_id: String(reply) } } : {}) });
     if (res && res.data && res.data.id) tw.set(p.id + ':' + lg, res.data.id);
     if (res && res.data && res.data.id) { p.tw = { ...(p.tw || {}), [lg]: String(res.data.id) }; if (no) p.no = { ...(p.no || {}), [lg]: no }; }
-    console.log(`[post] 投稿しました ${p.id}:${lg} → ${res && res.data && res.data.id}${media ? ' (画像つき)' : ''}`);
+    console.log(`[post] 投稿しました ${p.id}:${lg} → ${res && res.data && res.data.id}${media ? ' (画像つき)' : ''}${reply ? ' (reply:' + reply + ')' : ' (単独投稿)'}`);
+    if (ONEOFF_CRASH_SERIES01 && res && res.data && res.data.id) console.log(`[post] URL: https://x.com/csa_archive/status/${res.data.id}`);
     await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' ? { text } : {}) } }) });   // v382: 更新した急変動/onthisdayの本文を保存
     p.done = p.done || {}; p.done[lg] = Date.now();
     n++;
@@ -298,7 +321,7 @@ if (!DRY && FAIL.length) {
 }
 if (browser) await browser.close();
 if (!DRY && (LIVE.ja || LIVE.en)) { try { let o = {}; try { o = (await (await site('/api/admin/rx-one?name=wk')).json()) || {}; } catch (_) {} await site('/api/admin/rx-put?name=wk', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ ...o, ...LIVE, at: Date.now() }) }); } catch (e) { console.log('[post] BTC実況をサイトに保存できませんでした', e.message); } }
-if (!DRY) await writeDue();
+if (!DRY && !ONEOFF_CRASH_SERIES01) await writeDue();
 console.log(`[post] ${DRY ? '試し(投稿なし)' : '投稿'} ${n}件`);
 
 // Worker が見張る予定(x:due)を書き直す
