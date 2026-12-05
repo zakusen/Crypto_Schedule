@@ -79,12 +79,13 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
   const leader = [...coins].sort((a, b) => a.change - b.change)[0];
   console.log('[x] Binance 24h high-to-low drawdown:', coins.map((c) => `${c.symbol} ${c.drawdown.toFixed(2)}% ($${c.high} -> $${c.low})`).join(' | '));
   const ja = [
-    `急落で最も売られたのは${leader.symbol}。24時間で${leader.change.toFixed(2)}%。`,
+    `${leader.symbol}が24時間で最大下落、${leader.change.toFixed(2)}%。`,
     '',
     ...coins.map((c) => `${c.symbol} $${c.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}｜24h ${c.change.toFixed(2)}%｜安値 $${c.low.toLocaleString('en-US', { maximumFractionDigits: 2 })}`),
     '',
-    '出典：Binance現物（BTCUSDT・ETHUSDT・SOLUSDT）',
+    '出典：Binance現物 BTC・ETH・SOL',
     `取得：${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
+    '過去のBTC値動き・比較記録はプロフィールのリンクから。',
   ].join('\n');
   if (xlen(ja + '\n#ビットコイン #BTC') > 280) throw new Error(`oneoff crash xlen=${xlen(ja)} > 280`);
   const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', quotes: coins, fetchedAt: at, source: quoteSource } };
