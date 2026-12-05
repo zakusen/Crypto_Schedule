@@ -77,7 +77,17 @@ async function xapi(url, body) {
 }
 
 if (POLL_BRANCH) {
-  const q = await (await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT')).json();
+  let q = null, quoteError = '';
+  for (const base of ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api1.binance.com']) {
+    try {
+      const r = await fetch(`${base}/api/v3/ticker/24hr?symbol=BTCUSDT`, { signal: AbortSignal.timeout(10000) });
+      if (!r.ok) { quoteError = `HTTP ${r.status}`; continue; }
+      const candidate = await r.json();
+      if (Number.isFinite(Number(candidate.lastPrice)) && Number.isFinite(Number(candidate.lowPrice)) && Number.isFinite(Number(candidate.closeTime))) { q = candidate; break; }
+      quoteError = 'incomplete Binance BTCUSDT ticker response';
+    } catch (e) { quoteError = e.message; }
+  }
+  if (!q) throw new Error(`Could not obtain live Binance BTCUSDT price and 24h low: ${quoteError}`);
   const at = new Date(Number(q.closeTime)).toISOString();
   const usd = (v) => '$' + Math.round(Number(v)).toLocaleString('en-US');
   let text = `【暴落速報 アンケート】BTC、約1000日ぶりの安値圏（Binance BTCUSDT 24h安値 ${usd(q.lowPrice)}、現在値 ${usd(q.lastPrice)}、${at} UTC）。\n\nあなたは今、どう動いていますか？\n\n急変の“過去比較”を最速で出します。フォローで通知をオン。`;
