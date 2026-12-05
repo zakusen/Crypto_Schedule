@@ -85,14 +85,11 @@ async function xapi(url, body) {
 let browser = null, page = null;
 async function render(p, lg) {
   if (ONEOFF_CRASH02 && p.id === 'oneoff-crash-02:2026-12-05') {
-    const qs = p.img && p.img.quotes;
-    if (!Array.isArray(qs) || qs.length !== 3) throw new Error('oneoff crash image data missing');
-    if (!page) { const { chromium } = await import('playwright'); browser = await chromium.launch(); page = await browser.newPage({ viewport: { width: 1200, height: 675 }, deviceScaleFactor: 1 }); }
-    const rows = qs.map((q, i) => { const w = Math.max(10, Math.abs(q.change) / Math.max(...qs.map(x => Math.abs(x.change))) * 500); return `<text x="76" y="${280 + i * 112}" fill="#eef2fa" font-size="32" font-weight="700">${q.symbol}</text><rect x="210" y="${248 + i * 112}" width="${w}" height="48" rx="12" fill="#ff526d"/><text x="${Math.min(720, 225 + w)}" y="${281 + i * 112}" fill="#fff" font-size="26" font-weight="700">${q.change.toFixed(2)}%</text><text x="210" y="${320 + i * 112}" fill="#9ba8bd" font-size="17">24h高値→安値 ${q.drawdown.toFixed(2)}%</text><text x="820" y="${280 + i * 112}" fill="#aeb8cc" font-size="22">安値 $${Number(q.low).toLocaleString('en-US', { maximumFractionDigits: 2 })}</text>`; }).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"><rect width="1200" height="675" fill="#0b0f17"/><text x="76" y="100" fill="#f5f7fb" font-size="42" font-weight="800">急落、24時間でどれだけ売られた？</text><text x="76" y="150" fill="#9ba8bd" font-size="22">BTC・ETH・SOL｜24h騰落率・高安幅・安値</text>${rows}<text x="76" y="610" fill="#8f9bb0" font-size="18">出典：Binance現物（BTCUSDT・ETHUSDT・SOLUSDT）｜${new Date(p.img.fetchedAt + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST</text></svg>`;
-    await page.setContent(svg, { waitUntil: 'load' });
-    const png = await page.locator('svg').screenshot({ type: 'png' });
+    const imgPath = path.join(process.cwd(), 'oneoff-out', 'csa-crash-02-20261205.png');
+    const png = fs.readFileSync(imgPath);
+    if (png.length < 24 || png.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('Invalid oneoff crash PNG: ' + imgPath);
     if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 675) throw new Error('oneoff crash PNG dimensions invalid');
+    console.log(`[post] oneoff crash card loaded: ${imgPath} (1200x675, ${png.length} bytes)`);
     return png;
   }
   try {
@@ -178,7 +175,7 @@ for (const { p, lg } of todo) {
   }
   if (n >= MAX_POSTS && !p.parent) { console.log('[post] 1回の上限に達したので残りは次回'); break; }   // v188: 返信は上限でも親と一緒に出す(親だけ出て返信が捨てられるのを防ぐ)
   // v187: 返信は、この回に親を出した時だけ(親の投稿IDが要る)。親が前の回に出ていたら返信は出さずに済みにする
-  let reply = null;
+  let reply = null, no = null;
   if (p.parent) {
     reply = tw.get(p.parent + ':' + lg) || null;
     if (!reply && !DRY) {
@@ -187,13 +184,13 @@ for (const { p, lg } of todo) {
       continue;
     }
   }
+  if (ONEOFF_CRASH02) { if (reply) console.log('[post] oneoff crash standalone only:', p.id); reply = null; no = null; }
   // v247: ショック比較は、英語を同じ投稿の日本語への返信にする(1と2、3と4がそれぞれ親子)。日本語がまだなら次の回
   if ((p.sr === 'shockbn' || p.sr === 'shockcmp' || p.sr === 'midterm') && lg === 'en') {   // v260: 中間選挙も英語は日本語への返信
     reply = tw.get(p.id + ':ja') || (p.tw && p.tw.ja) || null;
     if (!reply && !(p.done && p.done.ja)) { console.log('[post] 日本語が出てから英語を返信で出します', p.id); continue; }
   }
   // v202: 日誌スレッド。毎朝の予定(daily)をその日の親にして、ほかの自動投稿はその日の最新の投稿への返信としてつなぐ。番号「10/26 · #3」を最後に付ける
-  let no = null;
   if (!p.parent && (THREAD_SR.has(p.sr) || p.sr === 'daily')) {
     const root = p.sr === 'daily' ? null : latestRoot(lg);
     if (p.sr === 'daily') no = 1;

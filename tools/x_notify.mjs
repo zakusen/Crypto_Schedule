@@ -60,39 +60,30 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
-// ---- 2026-12-05 one-off crash comparison: branch only ----
+// ---- 2026-12-05 one-off crash #02 fear history card: branch only ----
 if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
   const id = 'oneoff-crash-02:2026-12-05';
-  const url = 'https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D';
-  let quotes = null, quoteSource = 'Binance spot';
-  for (const endpoint of [url, 'https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D']) {
-    try { const r = await fetch(endpoint, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); quotes = await r.json(); break; }
-    catch (e) { if (endpoint === url) console.log(`[x] Binance primary unavailable (${e.message}); trying Binance market data mirror`); }
-  }
-  if (!quotes) throw new Error('Binance 24hr ticker unavailable from primary and mirror');
+  const { fearStudy } = await import('./crash02-study.mjs');
+  const study = await fearStudy(NOW);
   const at = Date.now();
-  const coins = ['BTC', 'ETH', 'SOL'].map((symbol) => {
-    const q = quotes.find((x) => x.symbol === symbol + 'USDT');
-    if (!q) throw new Error(`Missing Binance quote ${symbol}`);
-    return { symbol, price: Number(q.lastPrice), change: Number(q.priceChangePercent), high: Number(q.highPrice), low: Number(q.lowPrice), drawdown: (Number(q.lowPrice) / Number(q.highPrice) - 1) * 100 };
-  });
-  const leader = [...coins].sort((a, b) => a.change - b.change)[0];
-  console.log('[x] Binance 24h high-to-low drawdown:', coins.map((c) => `${c.symbol} ${c.drawdown.toFixed(2)}% ($${c.high} -> $${c.low})`).join(' | '));
+  const pc = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}%`;
   const ja = [
-    `${leader.symbol}が24時間で最大下落、${leader.change.toFixed(2)}%。`,
-    '',
-    ...coins.map((c) => `${c.symbol} $${c.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}｜24h ${c.change.toFixed(2)}%｜安値 $${c.low.toLocaleString('en-US', { maximumFractionDigits: 2 })}`),
-    '',
-    '出典：Binance現物',
-    `取得：${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
-    '過去のBTC値動き・比較記録はプロフィールのリンクから。',
+    `【暴落速報#2】CMC指数${study.current.value}、23/6〜記録最低`,
+    `Alternative.me${study.altNow.value}｜12/4 CMC${study.yesterday.value}｜≤9:19日/3回`,
+    `7d med ${pc(study.stats7.median)} ↑${study.stats7.up}↓${study.stats7.down}｜30d med ${pc(study.stats30.median)} ↑${study.stats30.up}↓${study.stats30.down}`,
+    `CoinMarketCap Fear/Binance BTCUSDT｜${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
+    '次回:BTC/ETH/SOLの最大下落通貨',
+    '急変の過去比較を最速で出します。フォローで通知をオン。',
   ].join('\n');
-  if (xlen(ja + '\n#ビットコイン #BTC') > 280) throw new Error(`oneoff crash xlen=${xlen(ja)} > 280`);
-  const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', quotes: coins, fetchedAt: at, source: quoteSource } };
+  const withTags = L.ensureBtcTags(ja, 'ja');
+  if (xlen(withTags) > 280) throw new Error(`oneoff crash xlen=${xlen(withTags)} > 280`);
+  console.log(`[x] CMC history ${study.history.days} days (${new Date(study.history.start).toISOString().slice(0, 10)} to ${new Date(study.history.end).toISOString().slice(0, 10)}); ≤9 days=${study.thresholds[9].days}, observed episodes=${study.thresholds[9].observedEpisodes}, complete=${study.thresholds[9].completeEpisodes}`);
+  console.log(`[x] CMC/Binance outcomes ≤9: 7d median ${pc(study.stats7.median)} up=${study.stats7.up} down=${study.stats7.down}; 30d median ${pc(study.stats30.median)} up=${study.stats30.up} down=${study.stats30.down}; Feb 6=${JSON.stringify(study.feb6)}`);
+  const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', file: 'oneoff-out/csa-crash-02-20261205.png', study, fetchedAt: at } };
   const old = byId.get(id);
   if (old && old.done && old.done.ja) { console.log('[x] oneoff crash already posted; not replacing', id); process.exit(0); }
   const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: [p], remove: [] }) })).json();
-  console.log(`[x] oneoff crash draft saved: ${id} (ja ${xlen(ja)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  console.log(`[x] oneoff crash draft saved: ${id} (ja ${xlen(ja)}/280, withTags ${xlen(withTags)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
   process.exit(0);
 }
 const out = [];
