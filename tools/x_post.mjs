@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+const ONEOFF_DIRECT_BRANCH = 'oneoff/crash-direct-20261205';
+const ONEOFF_DIRECT = process.env.GITHUB_REF_NAME === ONEOFF_DIRECT_BRANCH;
 
 import { loadBtc5m } from './pattern.mjs';
 import { weekMatch, liveMatch, liveLine, fomcMatch, fomcHist, spikeMatch, moveMatch, hackMatch, HACKS } from './weekmatch.mjs';   // v204: BTC実況。v206: 全ての投稿で期間を変えて使う
@@ -26,6 +28,38 @@ const MAX_POSTS = 10;                     // 1回の実行で出す上限(不具
 const NOW = Date.now();
 
 if (!KEY) { console.log('[post] RX_ADMIN_KEY が未設定'); process.exit(0); }
+let DIRECT_CFG = null;
+if (ONEOFF_DIRECT) {
+  const cfgPath = path.join(process.cwd(), 'oneoff-out', 'current.json');
+  if (!fs.existsSync(cfgPath)) throw new Error(`oneoff-crash-direct: ${cfgPath} が見つかりません`);
+  const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, ''));
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('oneoff-crash-direct: current.json は JSON オブジェクトである必要があります');
+  const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+  if (!id || id.length > 80) throw new Error(`oneoff-crash-direct: invalid id "${raw.id}"`);
+  const lang = raw.lang;
+  if (lang !== 'ja' && lang !== 'en') throw new Error(`oneoff-crash-direct: invalid lang "${lang}"`);
+  const rawImg = raw.imgFile == null ? '' : (typeof raw.imgFile === 'string' ? raw.imgFile.trim() : null);
+  if (rawImg === null) throw new Error('oneoff-crash-direct: imgFile は文字列または null/空である必要があります');
+  const imgFile = rawImg ? rawImg.replace(/^\.?\/*oneoff-out[\\/]/, '') : '';
+  const oneoffDir = path.resolve(process.cwd(), 'oneoff-out');
+  const imgPath = imgFile ? path.resolve(oneoffDir, imgFile) : null;
+  if (imgPath && !imgPath.startsWith(oneoffDir + path.sep)) throw new Error(`oneoff-crash-direct: invalid imgFile "${raw.imgFile}"`);
+  let poll = null;
+  if (raw.poll != null) {
+    if (typeof raw.poll !== 'object' || Array.isArray(raw.poll)) throw new Error('oneoff-crash-direct: poll はオブジェクトである必要があります');
+    const options = Array.isArray(raw.poll.options) ? raw.poll.options.map((x) => (typeof x === 'string' ? x.trim() : '')) : [];
+    if (options.length < 2 || options.length > 4 || options.some((x) => !x || [...x].length > 25)) {
+      throw new Error('oneoff-crash-direct: poll.options は 2〜4 個の非空文字列（各25文字以内）である必要があります');
+    }
+    const duration = raw.poll.duration_minutes == null ? 720 : Number(raw.poll.duration_minutes);
+    if (!Number.isInteger(duration) || duration < 5 || duration > 10080) {
+      throw new Error(`oneoff-crash-direct: invalid poll.duration_minutes "${raw.poll.duration_minutes}"`);
+    }
+    poll = { options, duration_minutes: duration };
+  }
+  if (imgFile && poll) throw new Error('oneoff-crash-direct: imgFile と poll は同時に指定できません');
+  DIRECT_CFG = { id, lang, imgFile, imgPath, poll };
+}
 async function site(p, opt = {}) {
   const r = await fetch(SITE + p, { ...opt, headers: { 'User-Agent': 'signal-archive-x-post/1.0', 'x-admin-key': KEY, ...(opt.headers || {}) }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(p.split('?')[0] + ' HTTP ' + r.status);
@@ -38,9 +72,15 @@ const posts = store.posts || [];
 const todo = [];
 for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 言語ごとの投稿時刻(dues)と出す言語(langs)
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
+if (ONEOFF_DIRECT) {
+  todo.length = 0;
+  const p = posts.find((x) => x.id === DIRECT_CFG.id && x.man && !(x.done && x.done[DIRECT_CFG.lang]));
+  if (p) { delete p.parent; todo.push({ p, lg: DIRECT_CFG.lang, d: NOW }); }
+  console.log(`[post] 作業ブランチ(${ONEOFF_DIRECT_BRANCH}): 対象のみ`, todo.map((t) => `${t.p.id}:${t.lg}`).join(', ') || 'なし');
+}
 for (const t of todo) if (t.p.sr === 'shockbn' || t.p.sr === 'shockcmp' || t.p.sr === 'midterm') { if (t.p.parent) console.log('[post] ショック比較は返信にしない:', t.p.id); delete t.p.parent; }   // v246: ショック比較は必ず単独の投稿
 todo.sort((a, b) => a.d - b.d || (a.p.parent ? 1 : 0) - (b.p.parent ? 1 : 0));   // v187: 返信(parent あり)は親の後
-if (DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
+if (!ONEOFF_DIRECT && DRY && !todo.length) {                 // 試しの時、投稿時刻のものが無ければ、種類ごとに一番近い下書きを1つずつ使う(文面と画像の確認用)
   for (const sr of ['daily', 'arch', 'week']) { const p = posts.filter((x) => x.sr === sr && x.due).sort((a, b) => Math.abs(a.due - NOW) - Math.abs(b.due - NOW))[0]; if (p) for (const lg of ['en', 'ja']) todo.push({ p, lg }); }
 }
 console.log(`[post] 投稿するもの ${todo.length}件${todo.length ? ' (' + todo.map((t) => t.p.id + ':' + t.lg).join(', ') + ')' : ''}${DRY ? ' / DRY' : ''}`);
@@ -52,10 +92,10 @@ if (CHECK) {
     return true;
   });
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `need=${runnable.length ? 'true' : 'false'}\n`);
-  if (!DRY && !runnable.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
+  if (!DRY && !ONEOFF_DIRECT && !runnable.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
   process.exit(0);
 }
-if (!todo.length) { await writeDue(); process.exit(0); }
+if (!todo.length) { if (!ONEOFF_DIRECT) await writeDue(); process.exit(0); }
 if (!DRY && !(X.key && X.secret && X.token && X.tokenSecret)) { console.log('[post] X の鍵(X_API_KEY など4つ)が未設定のため投稿しません'); process.exit(0); }
 
 // ---- OAuth 1.0a の署名(本文は署名に含めない: JSON の送信) ----
@@ -77,6 +117,18 @@ async function xapi(url, body) {
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
 async function render(p, lg) {
+  if (ONEOFF_DIRECT && p.id === DIRECT_CFG.id) {
+    if (!DIRECT_CFG.imgFile) {
+      console.log(`[post] oneoff-crash-direct: 画像なし (${p.id})`);
+      return null;
+    }
+    const buf = fs.readFileSync(DIRECT_CFG.imgPath);
+    if (buf.length < 24 || buf.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('Invalid PNG: ' + DIRECT_CFG.imgPath);
+    const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+    if (w !== 1200 || h !== 675) throw new Error(`Unexpected PNG dimensions ${w}x${h} (expected 1200x675): ${DIRECT_CFG.imgPath}`);
+    console.log(`[post] oneoff-crash-direct 画像読み込み: ${DIRECT_CFG.imgPath} (${w}x${h}, ${buf.length} bytes)`);
+    return buf;
+  }
   try {
     if (!page) {
       const { chromium } = await import('playwright');
@@ -185,6 +237,7 @@ for (const { p, lg } of todo) {
       reply = (tw.get(last.id + ':' + lg)) || last.tw[lg]; no = 1 + mem.filter((x) => !x.parent).length + 1;
     }
   }
+  if (ONEOFF_DIRECT) { if (reply) console.log('[post] 作業ブランチ: 返信にしない', p.id); reply = null; no = null; }
   let text = p[lg];
   // v221: 大型ハッキング。過去の大型ハッキングと重ねた画像と本文を投稿時に作る
   if (p.sr === 'hack') {
@@ -250,29 +303,41 @@ for (const { p, lg } of todo) {
   if (L.isAuto(p) || (!p.parent && !reply)) {
     text = L.ensureBtcTags(text, lg);
   }
+  if (ONEOFF_DIRECT) {
+    if (reply) throw new Error('oneoff-crash-direct: reply が付いているため中止します');
+    if (L.xlen(text) > 280) throw new Error(`oneoff-crash-direct: xlen=${L.xlen(text)} > 280`);
+  }
   if (!DRY && L.xlen(text) > 280) { console.log(`[post] 文字数オーバー(${L.xlen(text)}/280・日本語は1字2)なので出しません: ${p.id}:${lg}`); FAIL.push({ at: Date.now(), id: p.id, lang: lg, sr: p.sr, status: 'len', detail: '文字数 ' + L.xlen(text) + '/280' }); continue; }   // v263: X は長すぎると 403 で返すので、出す前に止めて分かるようにする
   const png = await render(p, lg), name = `${p.id.replace(/[^a-z0-9-]+/gi, '-')}-${lg}`;
   if (DRY) {
-    fs.writeFileSync(path.join(OUT, name + '.txt'), text + `\n\n(${L.xlen(text)}/280)\n`);
+    fs.writeFileSync(path.join(OUT, name + '.txt'), text + `\n\n(${L.xlen(text)}/280)\n` + (ONEOFF_DIRECT && DIRECT_CFG.poll ? `\nPOLL: ${JSON.stringify(DIRECT_CFG.poll)}\n` : ''));
     if (png) fs.writeFileSync(path.join(OUT, name + '.png'), png);
-    console.log(`==== ${name} (${L.xlen(text)}/280${png ? ', 画像あり' : ', 画像なし'}) ====\n${text}\n`);
+    console.log(`==== ${name} (${L.xlen(text)}/280${png ? ', 画像あり' : ', 画像なし'}${ONEOFF_DIRECT && DIRECT_CFG.poll ? ', pollあり' : ''}, reply=${reply || 'なし'}) ====\n${text}\n`);
+    if (ONEOFF_DIRECT && DIRECT_CFG.poll) console.log('[post] DRY poll:', JSON.stringify(DIRECT_CFG.poll));
     n++; continue;
   }
   try {
     let media = null;
+    if (ONEOFF_DIRECT && DIRECT_CFG.imgFile && !png) throw new Error('oneoff-crash-direct: 画像が無いため投稿を中止します');
     if (png) {
       try { const m = await xapi('https://api.x.com/2/media/upload', { media: png.toString('base64'), media_category: 'tweet_image' }); media = m && m.data && m.data.id; }
-      catch (e) { console.log('[post] 画像のアップロードに失敗(文だけで投稿します):', e.message); }
+      catch (e) {
+        if (ONEOFF_DIRECT && DIRECT_CFG.imgFile) throw new Error('oneoff-crash-direct: 画像のアップロードに失敗したため投稿を中止します: ' + e.message);
+        console.log('[post] 画像のアップロードに失敗(文だけで投稿します):', e.message);
+      }
     }
-    const res = await xapi('https://api.x.com/2/tweets', { text, ...(media ? { media: { media_ids: [String(media)] } } : {}), ...(reply ? { reply: { in_reply_to_tweet_id: String(reply) } } : {}) });
+    if (ONEOFF_DIRECT && DIRECT_CFG.imgFile && !media) throw new Error('oneoff-crash-direct: media_id が空のため投稿を中止します');
+    const res = await xapi('https://api.x.com/2/tweets', { text, ...(media ? { media: { media_ids: [String(media)] } } : {}), ...(ONEOFF_DIRECT && DIRECT_CFG.poll ? { poll: DIRECT_CFG.poll } : {}), ...(reply ? { reply: { in_reply_to_tweet_id: String(reply) } } : {}) });
     if (res && res.data && res.data.id) tw.set(p.id + ':' + lg, res.data.id);
     if (res && res.data && res.data.id) { p.tw = { ...(p.tw || {}), [lg]: String(res.data.id) }; if (no) p.no = { ...(p.no || {}), [lg]: no }; }
-    console.log(`[post] 投稿しました ${p.id}:${lg} → ${res && res.data && res.data.id}${media ? ' (画像つき)' : ''}`);
-    await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' ? { text } : {}) } }) });   // v382: 更新した急変動/onthisdayの本文を保存
+    console.log(`[post] 投稿しました ${p.id}:${lg} → ${res && res.data && res.data.id}${media ? ' (画像つき)' : ''}${ONEOFF_DIRECT && DIRECT_CFG.poll ? ' (Poll)' : ''}${reply ? ' (reply:' + reply + ')' : ' (単独投稿)'}`);
+    if (ONEOFF_DIRECT && res && res.data && res.data.id) console.log(`POSTED_URL=https://x.com/csa_archive/status/${res.data.id}`);
+    await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true, tw: res && res.data && res.data.id, no, ...(ONEOFF_DIRECT || FOMC_SR.has(p.sr) || p.sr === 'spkcmp' || p.sr === 'hack' || p.sr === 'spike' || p.sr === 'onthisday' ? { text } : {}) } }) });   // v382: 更新した急変動/onthisdayの本文を保存
     p.done = p.done || {}; p.done[lg] = Date.now();
     n++;
     await new Promise((r) => setTimeout(r, 3000));
   } catch (e) {
+    if (ONEOFF_DIRECT) throw e;
     console.log('[post] 投稿に失敗:', p.id + ':' + lg, e.message);
     // v262: 失敗はサイトに記録(x:fail・直近50件)し、403 は1回なら次の投稿を試す(中身で断られたのか、アカウント・鍵の問題かを見分けるため)
     const st = (String(e.message).match(/HTTP (\d{3})/) || [])[1] || '?';
@@ -298,7 +363,7 @@ if (!DRY && FAIL.length) {
 }
 if (browser) await browser.close();
 if (!DRY && (LIVE.ja || LIVE.en)) { try { let o = {}; try { o = (await (await site('/api/admin/rx-one?name=wk')).json()) || {}; } catch (_) {} await site('/api/admin/rx-put?name=wk', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ ...o, ...LIVE, at: Date.now() }) }); } catch (e) { console.log('[post] BTC実況をサイトに保存できませんでした', e.message); } }
-if (!DRY) await writeDue();
+if (!DRY && !ONEOFF_DIRECT) await writeDue();
 console.log(`[post] ${DRY ? '試し(投稿なし)' : '投稿'} ${n}件`);
 
 // Worker が見張る予定(x:due)を書き直す

@@ -60,6 +60,87 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+// ---- 2026-12-05 再利用可能ダイレクト単独投稿（作業ブランチ oneoff/crash-direct-20261205 のみ） ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-direct-20261205') {
+  const cfgPath = path.join(process.cwd(), 'oneoff-out', 'current.json');
+  if (!fs.existsSync(cfgPath)) throw new Error(`oneoff-crash-direct: ${cfgPath} が見つかりません`);
+  const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, ''));
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('oneoff-crash-direct: current.json は JSON オブジェクトである必要があります');
+  const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+  if (!id || id.length > 80) throw new Error(`oneoff-crash-direct: invalid id "${raw.id}" (1〜80文字必須)`);
+  const lang = raw.lang;
+  if (lang !== 'ja' && lang !== 'en') throw new Error(`oneoff-crash-direct: invalid lang "${lang}" ('ja' または 'en' 必須)`);
+  const o = byId.get(id);
+  if (o && o.done && o.done[lang]) {
+    console.log(`[x] oneoff-crash-direct: 投稿済みなので作り直しません (${id}:${lang})`);
+    process.exit(0);
+  }
+  const text = typeof raw.text === 'string' ? raw.text.replace(/\r\n/g, '\n') : '';
+  if (!text.trim()) throw new Error('oneoff-crash-direct: text が空です');
+  const rawImg = raw.imgFile == null ? '' : (typeof raw.imgFile === 'string' ? raw.imgFile.trim() : null);
+  if (rawImg === null) throw new Error('oneoff-crash-direct: imgFile は文字列または null/空である必要があります');
+  const imgFile = rawImg ? rawImg.replace(/^\.?\/*oneoff-out[\\/]/, '') : '';
+  const oneoffDir = path.resolve(process.cwd(), 'oneoff-out');
+  const imgPath = imgFile ? path.resolve(oneoffDir, imgFile) : null;
+  if (imgPath && !imgPath.startsWith(oneoffDir + path.sep)) throw new Error(`oneoff-crash-direct: invalid imgFile "${raw.imgFile}"`);
+  let poll = null;
+  if (raw.poll != null) {
+    if (typeof raw.poll !== 'object' || Array.isArray(raw.poll)) throw new Error('oneoff-crash-direct: poll はオブジェクトである必要があります');
+    const options = Array.isArray(raw.poll.options) ? raw.poll.options.map((x) => (typeof x === 'string' ? x.trim() : '')) : [];
+    if (options.length < 2 || options.length > 4 || options.some((x) => !x || [...x].length > 25)) {
+      throw new Error('oneoff-crash-direct: poll.options は 2〜4 個の非空文字列（各25文字以内）である必要があります');
+    }
+    const duration = raw.poll.duration_minutes == null ? 720 : Number(raw.poll.duration_minutes);
+    if (!Number.isInteger(duration) || duration < 5 || duration > 10080) {
+      throw new Error(`oneoff-crash-direct: invalid poll.duration_minutes "${raw.poll.duration_minutes}" (5〜10080の整数)`);
+    }
+    poll = { options, duration_minutes: duration };
+  }
+  if (imgFile && poll) throw new Error('oneoff-crash-direct: imgFile と poll は同時に指定できません');
+  if (imgPath) {
+    if (!fs.existsSync(imgPath)) throw new Error(`oneoff-crash-direct: 画像ファイルが見つかりません: ${imgPath}`);
+    const png = fs.readFileSync(imgPath);
+    if (png.length < 24 || png.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error(`oneoff-crash-direct: PNG ヘッダ不正: ${imgPath}`);
+    const w = png.readUInt32BE(16), h = png.readUInt32BE(20);
+    if (w !== 1200 || h !== 675) throw new Error(`oneoff-crash-direct: PNG サイズ不正 ${w}x${h} (1200x675 必須): ${imgPath}`);
+  }
+  const base = text.replace(/\bbitcoin:native\b/gi, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trimEnd();
+  const withTags = L.ensureBtcTags(text, lang);
+  const rawLen = L.xlen(base), taggedLen = L.xlen(withTags);
+  if (rawLen > 280 || taggedLen > 280) {
+    throw new Error(`oneoff-crash-direct: 文字数超過 raw=${rawLen}/280, withTags=${taggedLen}/280`);
+  }
+  if (!withTags.startsWith(base)) {
+    throw new Error(`oneoff-crash-direct: ensureBtcTags で本文末尾が削られました (raw=${rawLen}/280, withTags=${taggedLen}/280)`);
+  }
+  const RESERVED_SR = new Set(['daily', 'sum', 'pre', 'arch', 'week', 'pat', 'spike', 'spkcmp', 'liq', 'vol', 'hack', 'fomc', 'fomcc', 'fomcres', 'onthisday', 'shockbn', 'shockcmp', 'midterm']);
+  const srRaw = typeof raw.sr === 'string' && raw.sr.trim() ? raw.sr.trim() : 'crashdirect';
+  if (RESERVED_SR.has(srRaw)) throw new Error(`oneoff-crash-direct: sr "${srRaw}" は自動投稿用予約名のため使えません`);
+  const img = imgFile
+    ? { kind: 'oneoff', file: imgFile }
+    : poll
+      ? { kind: 'x-poll', options: poll.options, duration_minutes: poll.duration_minutes }
+      : null;
+  const p = {
+    at: NOW,
+    id,
+    sr: srRaw,
+    man: 1,
+    due: NOW,
+    langs: [lang],
+    ja: lang === 'ja' ? text : '',
+    en: lang === 'en' ? text : '',
+    h: hashStr(JSON.stringify([lang, text, imgFile, poll])),
+    img,
+  };
+  const res = await (await site('/api/admin/posts', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ upsert: [p], remove: [] }),
+  })).json();
+  console.log(`[x] oneoff-crash-direct 下書きを保存: ${id}:${lang} (raw ${rawLen}/280, withTags ${taggedLen}/280, img=${imgFile || 'なし'}, poll=${poll ? poll.options.length + '択' : 'なし'}, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)
