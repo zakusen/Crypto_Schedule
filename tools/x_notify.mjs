@@ -60,6 +60,27 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-poll-20261205') {
+  const id = 'oneoff-crash-poll:2026-12-05';
+  const old = byId.get(id);
+  if (old && old.done && old.done.ja) {
+    console.log('[x] oneoff crash poll already posted', id);
+    process.exit(0);
+  }
+  const ja = [
+    '【暴落速報 アンケート】BTC、約1000日ぶりの安値圏（Binance BTCUSDT 24h安値・現在値は投稿時点）。',
+    '',
+    'あなたは今、どう動いていますか？',
+    '',
+    '急変の“過去比較”を最速で出します。フォローで通知をオン。',
+  ].join('\\n');
+  const withTags = L.ensureBtcTags(ja, 'ja');
+  if (xlen(withTags) > 280) throw new Error(`oneoff crash poll xlen=${xlen(withTags)} > 280`);
+  const p = { at: NOW, id, sr: 'crashpoll', man: 1, due: NOW, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'x-poll', options: ['買い増し', '様子見', '売った', 'ノーポジ'], duration_minutes: 720 } };
+  const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: [p], remove: [] }) })).json();
+  console.log(`[x] oneoff crash poll draft upserted: ${id} (ja ${xlen(ja)}/280, withTags ${xlen(withTags)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)

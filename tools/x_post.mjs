@@ -57,7 +57,7 @@ if (CHECK) {
   if (!DRY && !runnable.length) await writeDue();   // v209: 投稿が無い回も Worker の予定(x:due)を書き直す(反映直後に新しい種類の投稿を予定に入れるため)
   process.exit(0);
 }
-if (!todo.length) { await writeDue(); process.exit(0); }
+if (!todo.length && !POLL_BRANCH) { await writeDue(); process.exit(0); }
 if (!DRY && !(X.key && X.secret && X.token && X.tokenSecret)) { console.log('[post] X の鍵(X_API_KEY など4つ)が未設定のため投稿しません'); process.exit(0); }
 
 // ---- OAuth 1.0a の署名(本文は署名に含めない: JSON の送信) ----
