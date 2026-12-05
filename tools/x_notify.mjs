@@ -83,7 +83,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
     '',
     ...coins.map((c) => `${c.symbol} $${c.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}｜24h ${c.change.toFixed(2)}%｜安値 $${c.low.toLocaleString('en-US', { maximumFractionDigits: 2 })}`),
     '',
-    '出典：Binance現物 BTC・ETH・SOL',
+    '出典：Binance現物',
     `取得：${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
     '過去のBTC値動き・比較記録はプロフィールのリンクから。',
   ].join('\n');
