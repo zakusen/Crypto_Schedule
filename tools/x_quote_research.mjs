@@ -13,7 +13,8 @@ function auth(method, url) {
 async function get(url) {
   const r = await fetch(url, { headers: { authorization: auth('GET', url), 'user-agent': 'csa-crash-quote-research/1.0' } });
   const body = await r.text();
-  if (!r.ok) { console.log(`[research] GET ${new URL(url).pathname} HTTP ${r.status}: ${body.slice(0, 500)}`); return null; }
+  console.log(`[research] HTTP ${r.status} GET ${new URL(url).pathname}`);
+  if (!r.ok) { console.log(`[research] ERROR ${body.slice(0, 500)}`); return null; }
   return JSON.parse(body);
 }
 const root = 'https://api.x.com/2';
@@ -26,7 +27,7 @@ do {
   next = j.meta?.next_token || '';
 } while (next && people.size < 1000);
 const top = [...people.values()].sort((a, b) => (b.public_metrics?.followers_count || 0) - (a.public_metrics?.followers_count || 0));
-console.log('[research] TOP_FOLLOWERS ' + JSON.stringify(top.slice(0, 100).map((u) => ({ username: u.username, name: u.name, followers: u.public_metrics?.followers_count }))));
+for (const u of top.slice(0, 100)) console.log('[research] TOP_FOLLOWER ' + JSON.stringify({ username: u.username, name: u.name, followers: u.public_metrics?.followers_count }));
 const candidates = ['coin_post','CoinDeskJAPAN','neweconomy_jp','crypto_times','bitbank_inc','bitFlyer','coincheckjp','ZaifJP','SBIVC_official','WatcherGuru','WuBlockchain','Cointelegraph','CoinDesk','BitcoinMagazine','lookonchain','glassnode','DocumentingBTC','whale_alert','saylor','tier10k','BTC_Archive', ...top.slice(0, 10).map((u) => u.username)];
 for (const handle of [...new Set(candidates.map((x) => x.toLowerCase()))]) {
   const found = people.get(handle);
