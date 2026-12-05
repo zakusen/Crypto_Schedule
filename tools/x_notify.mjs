@@ -77,6 +77,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
     return { symbol, price: Number(q.lastPrice), change: Number(q.priceChangePercent), high: Number(q.highPrice), low: Number(q.lowPrice), drawdown: (Number(q.lowPrice) / Number(q.highPrice) - 1) * 100 };
   });
   const leader = [...coins].sort((a, b) => a.change - b.change)[0];
+  console.log('[x] Binance 24h high-to-low drawdown:', coins.map((c) => `${c.symbol} ${c.drawdown.toFixed(2)}% ($${c.high} -> $${c.low})`).join(' | '));
   const ja = [
     `急落で最も売られたのは${leader.symbol}。24時間で${leader.change.toFixed(2)}%。`,
     '',
