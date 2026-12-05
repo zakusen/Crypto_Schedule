@@ -30,7 +30,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-quote01-20261205') {
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'need=true\n');
     process.exit(0);
   }
-  await import('./x_quote_research.mjs');
+  await import('./x_quote_post.mjs');
   process.exit(0);
 }
 
