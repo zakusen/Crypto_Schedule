@@ -66,26 +66,28 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
   const { fearStudy } = await import('./crash02-study.mjs');
   const study = await fearStudy(NOW);
   const at = Date.now();
-  const pc = (x) => `${x > 0 ? '+' : ''}${x.toFixed(2)}%`;
+  const pct1 = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x).toFixed(1)}`;
   const jst = new Date(at + 9 * 3600000);
   const fetchedJst = `${jst.getUTCMonth() + 1}/${jst.getUTCDate()} ${String(jst.getUTCHours()).padStart(2, '0')}:${String(jst.getUTCMinutes()).padStart(2, '0')} JST`;
+  const febDate = `${String(new Date(study.feb6.t + 9 * 3600000).getUTCFullYear()).slice(-2)}/${new Date(study.feb6.t + 9 * 3600000).getUTCMonth() + 1}/${new Date(study.feb6.t + 9 * 3600000).getUTCDate()}`;
   const ja = [
-    `【暴落速報#2】CMC指数${study.current.value}、23/6〜記録最低`,
-    `Alternative.me${study.altNow.value}｜12/4 CMC${study.yesterday.value}｜≤9:19日/3回`,
-    `7d med ${pc(study.stats7.median)} ↑${study.stats7.up}↓${study.stats7.down}｜30d med ${pc(study.stats30.median)} ↑${study.stats30.up}↓${study.stats30.down}`,
-    `CoinMarketCap Fear/Binance BTCUSDT｜${fetchedJst}`,
-    '次回:BTC/ETH/SOLの最大下落通貨',
-    '急変の過去比較を最速で出します。フォローで通知をオン。',
+    `【暴落速報 #2】恐怖指数${study.current.value}、記録上最低。前回最低の30日後は${pct1(study.feb6.d30)}%。`,
+    '',
+    `CoinMarketCap ${study.current.value}（2023年6月〜最低）／Alternative.me ${study.altNow.value}。`,
+    `前回${study.feb6.value}(${febDate})の7日後${pct1(study.feb6.d7)}%、30日後${pct1(study.feb6.d30)}%(Binance・${fetchedJst})。`,
+    '',
+    '次はBTC・ETH・SOL比較。過去比較を最速で→フォロー通知オン。',
   ].join('\n');
   const withTags = L.ensureBtcTags(ja, 'ja');
-  if (xlen(withTags) > 280) throw new Error(`oneoff crash xlen=${xlen(withTags)} > 280`);
+  const xWeighted = xlen(withTags) + 9; // X treats Alternative.me as a URL and charges its 23-character t.co length.
+  if (xWeighted > 280) throw new Error(`oneoff crash X weighted length=${xWeighted} > 280 (local=${xlen(withTags)})`);
   console.log(`[x] CMC history ${study.history.days} days (${new Date(study.history.start).toISOString().slice(0, 10)} to ${new Date(study.history.end).toISOString().slice(0, 10)}); ≤9 days=${study.thresholds[9].days}, observed episodes=${study.thresholds[9].observedEpisodes}, complete=${study.thresholds[9].completeEpisodes}`);
   console.log(`[x] CMC/Binance outcomes ≤9: 7d median ${pc(study.stats7.median)} up=${study.stats7.up} down=${study.stats7.down}; 30d median ${pc(study.stats30.median)} up=${study.stats30.up} down=${study.stats30.down}; Feb 6=${JSON.stringify(study.feb6)}`);
   const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', file: 'oneoff-out/csa-crash-02-20261205.png', study, fetchedAt: at } };
   const old = byId.get(id);
   if (old && old.done && old.done.ja) { console.log('[x] oneoff crash already posted; not replacing', id); process.exit(0); }
   const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: [p], remove: [] }) })).json();
-  console.log(`[x] oneoff crash draft saved: ${id} (ja ${xlen(ja)}/280, withTags ${xlen(withTags)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  console.log(`[x] oneoff crash draft saved: ${id} (ja ${xlen(ja)}/280, withTags ${xlen(withTags)}/280, X-weighted ${xWeighted}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
   process.exit(0);
 }
 const out = [];
