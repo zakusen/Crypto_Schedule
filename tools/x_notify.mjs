@@ -60,6 +60,7 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-quote01-20261205') process.exit(0);
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)

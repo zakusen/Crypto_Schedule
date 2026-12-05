@@ -25,6 +25,15 @@ const X = { key: process.env.X_API_KEY, secret: process.env.X_API_SECRET, token:
 const MAX_POSTS = 10;                     // 1回の実行で出す上限(不具合で連投しないように)
 const NOW = Date.now();
 
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-quote01-20261205') {
+  if (CHECK) {
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'need=true\n');
+    process.exit(0);
+  }
+  await import('./x_quote_research.mjs');
+  process.exit(0);
+}
+
 if (!KEY) { console.log('[post] RX_ADMIN_KEY が未設定'); process.exit(0); }
 async function site(p, opt = {}) {
   const r = await fetch(SITE + p, { ...opt, headers: { 'User-Agent': 'signal-archive-x-post/1.0', 'x-admin-key': KEY, ...(opt.headers || {}) }, signal: AbortSignal.timeout(60000) });
