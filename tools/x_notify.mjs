@@ -64,9 +64,12 @@ const byId = new Map((store.posts || []).map((p) => [p.id, p]));
 if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
   const id = 'oneoff-crash-02:2026-12-05';
   const url = 'https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D';
-  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error(`Binance 24hr HTTP ${r.status}`);
-  const quotes = await r.json();
+  let quotes = null, quoteSource = 'Binance spot';
+  for (const endpoint of [url, 'https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D']) {
+    try { const r = await fetch(endpoint, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); quotes = await r.json(); break; }
+    catch (e) { if (endpoint === url) console.log(`[x] Binance primary unavailable (${e.message}); trying Binance market data mirror`); }
+  }
+  if (!quotes) throw new Error('Binance 24hr ticker unavailable from primary and mirror');
   const at = Date.now();
   const coins = ['BTC', 'ETH', 'SOL'].map((symbol) => {
     const q = quotes.find((x) => x.symbol === symbol + 'USDT');
@@ -83,7 +86,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-02-20261205') {
     `取得：${new Date(at + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ')} JST`,
   ].join('\n');
   if (xlen(ja + '\n#ビットコイン #BTC') > 280) throw new Error(`oneoff crash xlen=${xlen(ja)} > 280`);
-  const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', quotes: coins, fetchedAt: at } };
+  const p = { at, id, sr: 'crash02', man: 1, due: at, langs: ['ja'], ja, en: '', h: hashStr(ja), img: { kind: 'oneoff-crash02', quotes: coins, fetchedAt: at, source: quoteSource } };
   const old = byId.get(id);
   if (old && old.done && old.done.ja) { console.log('[x] oneoff crash already posted; not replacing', id); process.exit(0); }
   const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert: [p], remove: [] }) })).json();
