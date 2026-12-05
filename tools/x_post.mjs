@@ -41,7 +41,7 @@ for (const p of posts.filter((p) => L.isAuto(p) && p.due && !p.upd))   // v173: 
   for (const lg of L.langsOf(p)) { const d = L.dueOf(p, lg); if (!(p.done && p.done[lg]) && d <= NOW && NOW - d < L.winOf(p)) todo.push({ p, lg, d }); }
 if (ONEOFF_CRASH_EN01) {   // 2026-12-05 1回限り：英語急落#1 画像つき単独投稿のみ
   todo.length = 0;
-  const p = posts.find((x) => x.id === 'oneoff-crash-en01:2026-12-05' && x.man && !(x.done && x.done.en));
+  const p = posts.find((x) => x.id === 'oneoff-crash-en01-v2:2026-12-05' && x.man && !(x.done && x.done.en));
   if (p) { delete p.parent; todo.push({ p, lg: 'en', d: NOW }); }
   console.log('[post] 作業ブランチ(oneoff/crash-en01-20261205): 対象のみ', todo.map((t) => t.p.id + ':' + t.lg).join(', ') || 'なし');
 }
@@ -84,7 +84,7 @@ async function xapi(url, body) {
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
 async function render(p, lg) {
-  if (ONEOFF_CRASH_EN01 && p.id === 'oneoff-crash-en01:2026-12-05') {
+  if (ONEOFF_CRASH_EN01 && p.id === 'oneoff-crash-en01-v2:2026-12-05') {
     const imgPath = path.join(process.cwd(), 'oneoff-out', 'csa-crash-en01-20261205.png');
     const buf = fs.readFileSync(imgPath);
     if (buf.length < 24 || buf.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('Invalid PNG: ' + imgPath);
