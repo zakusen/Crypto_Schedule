@@ -25,7 +25,8 @@ const X = { key: process.env.X_API_KEY, secret: process.env.X_API_SECRET, token:
 const MAX_POSTS = 10;                     // 1回の実行で出す上限(不具合で連投しないように)
 const NOW = Date.now();
 
-if (!KEY) { console.log('[post] RX_ADMIN_KEY が未設定'); process.exit(0); }
+const POLL_BRANCH = process.env.GITHUB_REF_NAME === 'oneoff/crash-poll-20261205';
+if (!KEY && !POLL_BRANCH) { console.log('[post] RX_ADMIN_KEY missing'); process.exit(0); }
 async function site(p, opt = {}) {
   const r = await fetch(SITE + p, { ...opt, headers: { 'User-Agent': 'signal-archive-x-post/1.0', 'x-admin-key': KEY, ...(opt.headers || {}) }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(p.split('?')[0] + ' HTTP ' + r.status);
@@ -45,6 +46,7 @@ if (DRY && !todo.length) {                 // 試しの時、投稿時刻のも�
 }
 console.log(`[post] 投稿するもの ${todo.length}件${todo.length ? ' (' + todo.map((t) => t.p.id + ':' + t.lg).join(', ') + ')' : ''}${DRY ? ' / DRY' : ''}`);
 if (CHECK) {
+  if (POLL_BRANCH) { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'need=true' + String.fromCharCode(10)); process.exit(0); }
   const runnable = DRY ? todo : todo.filter(({ p }) => {
     if (p.sr === 'spike' && spikePostBlock(posts, NOW)) return false;
     if (p.sr === 'liq' && liqPostBlock(posts, NOW)) return false;
@@ -74,6 +76,22 @@ async function xapi(url, body) {
   return j;
 }
 
+if (POLL_BRANCH) {
+  const q = await (await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT')).json();
+  const at = new Date(Number(q.closeTime)).toISOString();
+  const usd = (v) => '$' + Math.round(Number(v)).toLocaleString('en-US');
+  let text = `【暴落速報 アンケート】BTC、約1000日ぶりの安値圏（Binance BTCUSDT 24h安値 ${usd(q.lowPrice)}、現在値 ${usd(q.lastPrice)}、${at} UTC）。\n\nあなたは今、どう動いていますか？\n\n急変の“過去比較”を最速で出します。フォローで通知をオン。`;
+  text = L.ensureBtcTags(text, 'ja');
+  if (L.xlen(text) > 280) throw new Error(`poll text too long: ${L.xlen(text)}`);
+  const payload = { text, poll: { options: ['買い増し', '様子見', '売った', 'ノーポジ'], duration_minutes: 720 } };
+  console.log(`[poll] Binance BTCUSDT current=${q.lastPrice} 24h_low=${q.lowPrice} at=${at} (${L.xlen(text)}/280)`);
+  if (DRY) console.log(JSON.stringify(payload, null, 2));
+  else if (!CHECK) {
+    const res = await xapi('https://api.x.com/2/tweets', payload);
+    console.log(`[poll] posted ${res?.data?.id}`);
+  }
+  process.exit(0);
+}
 // ---- 画像(サイトの /render.html を裏のブラウザで開いて描く。/posts.html と同じ見た目) ----
 let browser = null, page = null;
 async function render(p, lg) {
