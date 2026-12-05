@@ -60,6 +60,44 @@ const events = pickEvents(await (await site('/api/cal')).json());
 const between = (a, b) => groups(events.filter((e) => e.ts >= a && e.ts < b));
 const store = await (await site('/api/admin/posts')).json();
 const byId = new Map((store.posts || []).map((p) => [p.id, p]));
+// ---- 2026-12-05 1回限り（作業ブランチのみ）：急落#01 24h安値$42,000・約2年10カ月ぶり画像つき単独投稿 ----
+if (process.env.GITHUB_REF_NAME === 'oneoff/crash-01-20261205') {
+  const id = 'oneoff-crash-01:2026-12-05';
+  const o = byId.get(id);
+  if (o && o.done && o.done.ja) {
+    console.log('[x] oneoff-crash-01: 投稿済みなので作り直しません', id);
+    process.exit(0);
+  }
+  const ja = [
+    'BTC、一時$42,000。約2年10カ月ぶり（1,037日ぶり）の安値水準。',
+    '',
+    '前回$42,000以下をつけたのは2024-02-01（日足安値$41,884）。',
+    '現在$44,486（24h -16.3%）。12/2 UTC終値$58,935から3日間で-24.5%（安値比-28.7%）。',
+    '',
+    '出典: Binance BTCUSDT（2026-12-05 09:45 JST）',
+  ].join('\n');
+  const withTags = L.ensureBtcTags(ja, 'ja');
+  if (xlen(withTags) > 280) throw new Error(`oneoff-crash-01 xlen=${xlen(withTags)} > 280`);
+  const p = {
+    at: NOW,
+    id,
+    sr: 'crash01',
+    man: 1,
+    due: NOW,
+    langs: ['ja'],
+    ja,
+    en: '',
+    h: hashStr(ja),
+    img: { kind: 'oneoff-crash-01', file: 'oneoff-out/csa-crash-01-20261205.png' },
+  };
+  const res = await (await site('/api/admin/posts', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ upsert: [p], remove: [] }),
+  })).json();
+  console.log(`[x] oneoff-crash-01 の下書きを保存: ${id} (ja ${xlen(ja)}/280, withTags ${xlen(withTags)}/280, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+  process.exit(0);
+}
 const out = [];
 // 中身が保存と同じなら送らない(書き込みを減らす)。予約済みで upd に同じ中身が添えてある時も送らない
 const DAILY_LINK = false;                                                   // v87: 朝の予定の投稿にURLを入れるか(いったん入れない。true で入る)
