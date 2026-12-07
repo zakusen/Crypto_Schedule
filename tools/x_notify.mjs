@@ -64,8 +64,50 @@ const byId = new Map((store.posts || []).map((p) => [p.id, p]));
 if (process.env.GITHUB_REF_NAME === 'oneoff/crash-direct-20261205') {
   const cfgPath = path.join(process.cwd(), 'oneoff-out', 'current.json');
   if (!fs.existsSync(cfgPath)) throw new Error(`oneoff-crash-direct: ${cfgPath} が見つかりません`);
-  const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, ''));
+  const cfgText = fs.readFileSync(cfgPath, 'utf8').replace(/^\uFEFF/, '');
+  const mojibake = /\uFFFD|ã€|(?:ã|Ã|æ|ç|è|å|ï|Â)[\u0080-\u00ff]|縺[ぁ-ん]|繧[ぁ-ん]/u;
+  if (mojibake.test(cfgText)) throw new Error('oneoff-crash-direct: current.json に文字化けパターンがあります');
+  const raw = JSON.parse(cfgText);
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('oneoff-crash-direct: current.json は JSON オブジェクトである必要があります');
+  if (Array.isArray(raw.thread)) {
+    const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+    const lang = raw.lang;
+    if (!id || id.length > 80) throw new Error(`oneoff-crash-direct: invalid id "${raw.id}"`);
+    if (lang !== 'ja' && lang !== 'en') throw new Error(`oneoff-crash-direct: invalid lang "${lang}"`);
+    if (raw.thread.length < 2 || raw.thread.length > 10) throw new Error('oneoff-crash-direct: thread は2〜10件で指定してください');
+    const oneoffDir = path.resolve(process.cwd(), 'oneoff-out');
+    const upsert = raw.thread.map((item, i) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`oneoff-crash-direct: thread[${i}] はオブジェクトである必要があります`);
+      const text = typeof item.text === 'string' ? item.text.replace(/\r\n/g, '\n') : '';
+      if (!text.trim() || mojibake.test(text)) throw new Error(`oneoff-crash-direct: thread[${i}] が空または文字化けしています`);
+      const img = item.imgFile == null ? '' : (typeof item.imgFile === 'string' ? item.imgFile.trim() : null);
+      if (img === null) throw new Error(`oneoff-crash-direct: thread[${i}].imgFile は文字列または null である必要があります`);
+      const imgFile = img ? img.replace(/^\.?\/*oneoff-out[\\/]/, '') : '';
+      const imgPath = imgFile ? path.resolve(oneoffDir, imgFile) : null;
+      if (imgPath && !imgPath.startsWith(oneoffDir + path.sep)) throw new Error(`oneoff-crash-direct: invalid imgFile "${img}"`);
+      if (imgPath) {
+        if (!fs.existsSync(imgPath)) throw new Error(`oneoff-crash-direct: 画像ファイルが見つかりません: ${imgPath}`);
+        const png = fs.readFileSync(imgPath);
+        if (png.length < 24 || png.slice(0, 8).toString('hex') !== '89504e470d0a1a0a' || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 675) throw new Error(`oneoff-crash-direct: PNG は1200x675である必要があります: ${imgPath}`);
+      }
+      const postId = i === 0 ? id : `${id}-${i + 1}`;
+      const base = text.replace(/\bbitcoin:native\b/gi, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trimEnd();
+      const withTags = i === 0 ? L.ensureBtcTags(text, lang) : text;
+      const rawLen = L.xlen(base), postLen = L.xlen(withTags);
+      if (rawLen > 280 || postLen > 280) throw new Error(`oneoff-crash-direct: thread[${i}] 文字数超過 raw=${rawLen}/280, withTags=${postLen}/280`);
+      if (i === 0 && !withTags.startsWith(base)) throw new Error('oneoff-crash-direct: ensureBtcTags で親本文が削られました');
+      const imgData = imgFile ? { kind: 'oneoff', file: imgFile } : null;
+      return {
+        at: NOW, id: postId, sr: 'crashdirect', man: 1, due: NOW, langs: [lang],
+        ja: lang === 'ja' ? text : '', en: lang === 'en' ? text : '',
+        h: hashStr(JSON.stringify([lang, text, imgFile])), img: imgData,
+        ...(i > 0 ? { parent: i === 1 ? id : `${id}-${i}` } : {}),
+      };
+    });
+    const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert, remove: [] }) })).json();
+    console.log(`[x] oneoff-crash-direct スレッド下書きを保存: ${upsert.length}件 (${upsert.map((p) => p.id).join(', ')}, added=${res.added ?? '-'}, changed=${res.changed ?? '-'})`);
+    process.exit(0);
+  }
   const id = typeof raw.id === 'string' ? raw.id.trim() : '';
   if (!id || id.length > 80) throw new Error(`oneoff-crash-direct: invalid id "${raw.id}" (1〜80文字必須)`);
   const lang = raw.lang;
