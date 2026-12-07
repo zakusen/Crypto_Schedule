@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第2号：LUNA・UST 崩壊（2022年5月）| Crypto Signal Archive">
+  <meta property="og:description" content="2022年5月、1週間でLUNA・USTの価値がほぼ消えた記録。Binance日足の実測と公的記録から、構造と結末を辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/luna.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/luna-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第2号：LUNA・UST 崩壊（2022年5月）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 001 / 2021.06</span>
+    </div>
+  </header>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 002 / 2022.05</span>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div class="archive-meta">Record 002 &mdash; Algorithmic Stablecoin &amp; Death Spiral</div>
+
+    <h1>LUNA・UST 崩壊：1週間で消えた「1ドル」の約束（2022年5月）</h1>
+
+    <p class="lead">
+      2022年5月、時価総額の上位に入っていたブロックチェーン Terra と、その姉妹トークン LUNA、ステーブルコイン UST が、わずか1週間で価値のほぼすべてを失った。<br>
+      UST は1ドルの価値を、担保ではなく取引の仕組みで保とうとしていた。その設計が崩れたとき、何が起きたのか。Binance の日足実測と公的な記録から辿る。
+    </p>
+
+    <figure class="hero-figure">
+      <img src="luna-hero.png" alt="LUNAの2022年4月から5月13日までの日足ローソク足チャートと、わずか1週間で価値がほぼ消えたことを示す数字">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第2号</figcaption>
+    </figure>
+
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象プロトコル</div>
+        <div class="spec-value">Terra（Terraform Labs）</div>
+        <div class="spec-label">主要トークン</div>
+        <div class="spec-value">UST（アルゴリズム型ステーブルコイン）／ LUNA（姉妹トークン・Terra の手数料・価値の受け皿）</div>
+        <div class="spec-label">主な利回りの場</div>
+        <div class="spec-value">Anchor Protocol（UST 預け入れで年利約20%）</div>
+        <div class="spec-label">LUNA の日足高値</div>
+        <div class="spec-value">$119.55（2022年4月5日・UTC）</div>
+      </div>
+    </section>
+
+    <h2>第1章：年利20%という「磁石」（なぜ資金が集まったのか）</h2>
+    <p>
+      2022年初頭、Terra のエコシステムには多くの資金が集まっていた。その中心にあったのが、UST を預けると年利約20%が得られるとされた貸付プロトコル Anchor Protocol である。ステーブルコインを預けて、これほど高い利回りが付くことは当時の市場では珍しく、「安全な1ドル」を求める資金と、利回りを求める資金の両方を引き寄せた。
+    </p>
+    <p>
+      LUNA の価格は、2022年4月5日の日足高値で <span class="mono">$119.55</span> を記録している。UST が1ドルに戻るときに LUNA の価値が使われる仕組みだったため、LUNA の価格上昇は UST への信頼を支える材料として見られていた。ステーブルコインの安定と、そのための姉妹トークンの値上がりが、互いを支え合う構造になっていた。
+    </p>
+
+    <h2>第2章：運営側の視点（1ドルを保つ仕組みと、防衛の限界）</h2>
+    <p>
+      UST の1ドル維持は、主に次の仕組みで行われた。UST が1ドルを下回ると、利用者は1 UST を1ドル分の LUNA に交換できる。UST を買い戻して減らし、LUNA を新たに発行して吸収する。逆に UST が1ドルを上回る局面では、LUNA を UST に変えて供給を増やす。価格を戻す役割は、利用者の裁定取引に委ねられていた。
+    </p>
+    <p>
+      この仕組みは、UST を買う需要と LUNA の価格が十分に高いときは機能した。しかし、UST が売られて価格が1ドルを割ると、利用者が UST を LUNA に交換するたびに LUNA が大量に発行される。発行が増えれば LUNA の価格は下がり、下がった LUNA で同じ1ドル分を戻すには、さらに多くの LUNA を発行しなければならない。TITAN（2021年6月）の崩壊と同じく、価格の下落が供給の膨張を呼ぶ構造である。
+    </p>
+    <p>
+      運営の Terraform Labs と財団の Luna Foundation Guard（LFG）は、ペグを守るため、ビットコインを中心とした準備資産を市場で売却し、UST を買い支える対応をとった。しかし、売りの勢いは準備資産の規模を超え、1ドルの防衛は及ばなかった。
+    </p>
+
+    <h2>第3章：ユーザー側の視点（1週間で日足が刻んだ記録）</h2>
+    <p>
+      2022年5月7日、UST が1ドルを割り込み始めると、預け入れていた資金の引き出しが加速した。Binance の LUNA 日足（UTC）を追うと、崩壊の速さが数字で見える。
+    </p>
+    <p>
+      5月7日は <span class="mono">$77.30</span> で始まり、日中の安値は <span class="mono">$63.25</span> まで下がった。翌5月8日の安値は <span class="mono">$59.40</span>、5月9日には日中に <span class="mono">$30.00</span> を割り、終値は <span class="mono">$30.29</span> となる。5月10日は一時 <span class="mono">$13.57</span> まで落ち、5月11日の安値は <span class="mono">$0.69</span> であった。そして5月12日には <span class="mono">$0.00028</span>、5月13日には <span class="mono">$0.00004</span> まで沈んだ。
+    </p>
+    <p>
+      5月7日の始値 <span class="mono">$77.30</span> を基準にすると、5月13日の安値 <span class="mono">$0.00004</span> は <span class="mono">-99.99995%</span> にあたる。わずか1週間の出来事である。
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>LUNA 日中安値</th>
+            <th>LUNA 終値</th>
+            <th>出来事（報道・公的記録ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">5/7</td>
+            <td class="price-cell">$63.25</td>
+            <td class="price-cell">$68.13</td>
+            <td>UST が1ドルを割り込み始め、引き出しが加速</td>
+          </tr>
+          <tr>
+            <td class="mono">5/8</td>
+            <td class="price-cell">$59.40</td>
+            <td class="price-cell">$64.26</td>
+            <td>売りが続き、ペグ防衛策が報じられる</td>
+          </tr>
+          <tr>
+            <td class="mono">5/9</td>
+            <td class="price-cell price-drop">$30.00</td>
+            <td class="price-cell">$30.29</td>
+            <td>日中に半値以下へ。UST のペグ割れが拡大</td>
+          </tr>
+          <tr>
+            <td class="mono">5/10</td>
+            <td class="price-cell price-drop">$13.57</td>
+            <td class="price-cell">$17.46</td>
+            <td>一時1桁台の下落。LUNA の大量発行が続く</td>
+          </tr>
+          <tr>
+            <td class="mono">5/11</td>
+            <td class="price-cell price-drop">$0.69</td>
+            <td class="price-cell">$1.08</td>
+            <td>1ドルを割り込み、事実上の価値消失へ</td>
+          </tr>
+          <tr>
+            <td class="mono">5/12</td>
+            <td class="price-cell price-drop">$0.00028</td>
+            <td class="price-cell price-drop">$0.00032</td>
+            <td>価格がほぼゼロに到達</td>
+          </tr>
+          <tr>
+            <td class="mono">5/13</td>
+            <td class="price-cell price-drop">$0.00004</td>
+            <td class="price-cell price-drop">$0.00005</td>
+            <td>1週間の下落の終点（日足安値）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      ここで多くの保有者は、利回りを得るために預けた資金が、ペグ防衛の過程でほぼ戻らなくなる現実に直面した。「1ドルのはずのものが、1ドルを保てない」という事実が広がった瞬間、預け入れの引き出しと売りが同時に起きた。
+    </p>
+
+    <h2>第4章：その後（Terra 2.0 と、2025年の判決）</h2>
+    <p>
+      UST は崩壊時に1ドルから <span class="mono">$0.09</span> 前後まで落ちたとされ、被害総額は約400億ドルと報じられた。5月下旬、Terra は新チェーン「Terra 2.0」へ移行し、旧チェーンの LUNA は「LUNC」として取引が続けられることになった。
+    </p>
+    <p>
+      Terraform Labs の共同創業者ドゥ・クォン（Do Kwon）氏は、米国の検察当局による起訴を経て有罪を認めた。2025年12月11日、ニューヨーク南部地区連邦地裁は懲役15年の判決を言い渡した。判決は、この事件を「桁外れの規模の詐欺」と評している。米証券取引委員会（SEC）も Terraform Labs の清算手続きを進め、2024年には投資家への配分として45億ドル規模の確保が報じられた。
+    </p>
+    <p>
+      崩壊は、暗号資産の規制と、ステーブルコインの準備資産の透明性をめぐる議論に大きな影響を与えた。
+    </p>
+
+    <h2>第5章：歴史的な位置づけ（TITAN との比較）</h2>
+    <p>
+      この記録を前号 TITAN（Iron Finance、2021年6月）と並べると、構造の共通点が見える。どちらも、1ドル連動を担保や準備資産ではなく、自社トークンの価格と発行の仕組みに依存していた。価格の下落が供給の膨張を呼び、その供給がさらに価格を押し下げる。TITAN が「22時間」で崩れたのに対し、UST と LUNA はおよそ1週間で崩れた。
+    </p>
+    <p>
+      10か月あまりの間隔で、同じ構造の崩壊が規模を変えて起きた。歴史が示したのは、利回りの高さそのものよりも、1ドルを支える仕組みが市場の売りに耐えられるかどうかという点である。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（LUNAUSDT・2022年4月1日〜5月13日・UTC）：本記事の価格・日付はすべてこの実測値に基づく</li>
+      <li>報道記録（Bloomberg・The Block・Decrypt 等）：2025年12月11日の判決、被害総額約400億ドル、UST の下落水準</li>
+      <li>米証券取引委員会（SEC）および Terraform Labs の清算に関する記録（2024年の配分）</li>
+      <li>Anchor Protocol の公表利回り（UST 預け入れ年利約20%）</li>
+      <li>前号記録：Iron Finance（TITAN）崩壊、DeFiLlama 実測（2021年6月）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>

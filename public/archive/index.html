@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暗号資産の歴史図書館 書棚 | Crypto Signal Archive</title>
+  <meta property="og:title" content="暗号資産の歴史図書館 書棚 | Crypto Signal Archive">
+  <meta property="og:description" content="暗号資産の崩壊・暴落の歴史を、一次データと記録から淡々と辿る読み物の一覧。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/index.html">
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+  <style>
+    .book-list{list-style:none;padding:0;margin:0}
+    .book{border-top:1px solid var(--border)}
+    .book:last-child{border-bottom:1px solid var(--border)}
+    .book a{display:block;padding:22px 4px;color:inherit;text-decoration:none}
+    .book a:hover .bt{text-decoration:underline}
+    .no{display:inline-block;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);letter-spacing:.08em;margin-bottom:6px}
+    .bt{display:block;font-family:var(--font-serif);font-size:19px;font-weight:700;color:var(--text-main);line-height:1.5}
+    .bd{display:block;font-size:13px;color:var(--text-muted);margin-top:4px}
+    .bs{display:block;font-size:14.5px;color:var(--text-muted);margin-top:8px;line-height:1.8}
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span class="site-brand">Crypto Signal Archive</span>
+      <span>暗号資産の歴史図書館</span>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div class="archive-meta">Library &mdash; 崩壊・暴落の歴史</div>
+    <h1>暗号資産の歴史図書館</h1>
+    <p class="lead">
+      暗号資産の崩壊・暴落の出来事を、事実と一次データだけで淡々と記録する読み物の一覧です。予想や売買の助言は含みません。
+    </p>
+    <ul class="book-list">
+<li class="book"><a href="luna.html"><span class="no">第2号</span><span class="bt">LUNA・UST 崩壊：1週間で消えた「1ドル」の約束</span><span class="bd">2022年5月7日〜13日</span><span class="bs">年利約20%の預け入れ先と、1ドルを保てなかった姉妹トークン。Binance 日足で1週間の下落を辿る。</span></a></li>
+<li class="book"><a href="titan.html"><span class="no">第1号</span><span class="bt">Iron Finance（TITAN）崩壊と、再起の果てに消えた ICE</span><span class="bd">2021年6月16日〜17日</span><span class="bs">22時間で −99.999999%。ハッキングではなく、設計どおりに動いたアルゴリズムが引き起こした取り付け騒ぎ。</span></a></li>
+    </ul>
+
+    <footer class="disclaimer">
+      本ページの記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+  </main>
+
+</body>
+</html>
