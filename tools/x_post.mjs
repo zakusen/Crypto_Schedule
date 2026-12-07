@@ -243,7 +243,7 @@ for (const { p, lg } of todo) {
   const parentId = ONEOFF_DIRECT && DIRECT_CFG.thread && p.id === DIRECT_CFG.id && DIRECT_CFG.replyTo ? DIRECT_CFG.replyTo : p.parent;
   if (parentId) {
     reply = tw.get(parentId + ':' + lg) || null;
-    if (ONEOFF_DIRECT && DIRECT_CFG.thread && DRY) reply = parentId;
+    if (ONEOFF_DIRECT && DIRECT_CFG.thread && (DRY || (p.id === DIRECT_CFG.id && DIRECT_CFG.replyTo))) reply = parentId;
     if (!reply && !DRY) {
       if (ONEOFF_DIRECT && DIRECT_CFG.thread) throw new Error(`oneoff-crash-direct: 親投稿IDが見つからないため中止します (${parentId})`);
       const par = posts.find((x) => x.id === parentId);
