@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第1号：Iron Finance（TITAN）崩壊と、再起の果てに消えた ICE | Crypto Signal Archive">
+  <meta property="og:description" content="2021年6月、22時間で−99.999999%になったTITAN崩壊と、26日後の再起ICEの記録。運営側・ユーザー側・実測データから辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/titan.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/titan-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第1号：Iron Finance（TITAN）崩壊と、再起の果てに消えた ICE | Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 001 / 2021.06</span>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <div class="archive-meta">Record 001 &mdash; Algorithmic Stablecoin &amp; Bank Run</div>
+
+    <h1>Iron Finance（TITAN）崩壊と、再起の果てに消えた ICE（2021年6月〜）</h1>
+
+    <p class="lead">
+      2021年6月、Polygon ネットワーク上で預かり資産20億ドル超を集めたプロトコル「Iron Finance」の自社トークン TITAN は、わずか22時間で価値の99.999999%を失った。<br>
+      ハッキングでも不正流出でもなく、コードは仕様どおりに稼働していた。暗号資産史上初の大型取り付け騒ぎはいかにして起き、26日後の再起「ICE」は何を残したのか。一次データと記録から当時の構造を辿る。
+    </p>
+
+    <figure class="hero-figure">
+      <!-- 生成したキービジュアル画像のパスに差し替えてください -->
+      <img src="titan-hero.png" alt="鉄の柱が氷の破片となって崩れ落ちる様子と急落するチャートを描いた挿絵">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第1号</figcaption>
+    </figure>
+
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象プロトコル</div>
+        <div class="spec-value">Iron Finance（Polygon ネットワーク）</div>
+        <div class="spec-label">主要トークン</div>
+        <div class="spec-value">IRON（部分担保型ステーブルコイン：75% USDC ＋ 25% TITAN）／ TITAN（自社トークン）</div>
+        <div class="spec-label">TITAN コントラクト</div>
+        <div class="spec-value mono">0xaAa5B9e6c589642f98a1cDA99B9D024B8407285A</div>
+        <div class="spec-label">ピーク時 TVL</div>
+        <div class="spec-value">20億ドル超（2021年6月中旬）</div>
+      </div>
+    </section>
+
+    <h2>第1章：熱狂の2週間（なぜ資金が集まったのか）</h2>
+    <p>
+      2021年春、分散型金融（DeFi）の主戦場であった Ethereum はガス代の高騰に悩まされていた。個人投資家や利回り追求型の資金は、手数料が極めて安価なレイヤー2およびサイドチェーンへと向かい、その受け皿のひとつが Polygon ネットワークであった。
+    </p>
+    <p>
+      この資金移動の渦中で急速に存在感を高めたのが、部分担保型（フラクショナル・アルゴリズム型）ステーブルコインを手がける Iron Finance である。同プロトコルが発行するステーブルコイン <span class="mono">IRON</span> は、1ドル相当の価値を維持するために「75%の USDC」と「25%の自社トークン <span class="mono">TITAN</span>」を裏付けとする設計を採用していた。
+    </p>
+    <p>
+      資金流入の直接的な原動力となったのは、流動性提供に対する高い報酬設計である。Iron Finance のファーミングプールでは、年利数百%から数千%に達する利回りが提示されていた。ユーザーが報酬を得るために IRON や TITAN を購入・預け入れすると、IRON の発行需要が TITAN の需要を押し上げ、TITAN の価格上昇がさらなる高利回りを生み出す循環が形成された。
+    </p>
+    <p>
+      DeFiLlama の日足実測データによれば、2021年6月2日の始値で <span class="mono">$1.34</span> だった TITAN は、わずか約2週間後の6月16日 06:01 UTC に <span class="mono">$63.72</span> のピークを記録する。価格は47倍へと膨れ上がり、プロトコル全体の預かり資産（TVL）は20億ドルを超えた。当時、Polygon エコシステムにおいて最も多くの資金を集めるプロトコルのひとつとなっていた。
+    </p>
+
+    <h2>第2章：運営側の視点（設計の意図と「仕様どおり」のデススパイラル）</h2>
+    <p>
+      Iron Finance の設計思想は、100%を法定通貨担保で裏付ける従来型ステーブルコインの資本効率の低さを改善し、アルゴリズムと自社トークンを組み合わせることで柔軟な供給拡大を図る点にあった。市場が拡大している局面では、この仕組みは円滑に機能した。
+    </p>
+    <p>
+      しかし、価格が下落に転じた際の挙動は非対称であった。IRON を保有するユーザーが 1 IRON を償還（Redeem）する際、プロトコルは 0.75ドル相当の USDC と、0.25ドル相当の TITAN を払い出す仕様になっている。この 0.25ドル分の TITAN は、償還のたびにスマートコントラクトによって自動で新規発行（Mint）される。
+    </p>
+    <p>
+      ここで致命的な連鎖が生じる。大口保有者の売却などをきっかけに TITAN の価格が下がり、IRON の安全性に懸念が生じて償還が殺到すると、プロトコルは 0.25ドル相当を賄うために以前よりも多くの枚数の TITAN を新規発行せざるを得なくなる。市場に放出された大量の TITAN は即座に売却され、価格をさらに押し下げる。価格が下がれば、次の償還で発行される TITAN の枚数はさらに増える。いわゆる「デススパイラル」である。
+    </p>
+    <p>
+      崩壊後に Iron Finance 運営チームが公開した公式事後報告（Post-Mortem）には、この現象に対する冷静な総括が記されている。運営は「ハッキングでも、スマートコントラクトのバグでも、運営による持ち逃げ（ラグプル）でもない」と明言した上で、「コードは設計された仕様どおりに動いた。起きたのは暗号資産史上初の大型取り付け騒ぎ（Bank Run）である」と説明した。実際に、償還の殺到とペグ維持機能の破綻により、1ドルに連動するはずだった IRON も一時 <span class="mono">$0.70</span> 台までペグ割れを起こしている。
+    </p>
+
+    <h2>第3章：ユーザー側の視点（押し目買いの錯覚、2時間の崩壊、マーク・キューバン氏）</h2>
+    <p>
+      2021年6月16日から17日にかけての22時間は、市場参加者の心理とアルゴリズムの機械的な処理が正面から衝突した記録でもある。
+    </p>
+    <p>
+      6月16日 06:01 UTC に <span class="mono">$63.72</span> の高値をつけた TITAN は、わずか4時間後の 10:00 UTC には <span class="mono">$33.02</span> へと約半減した。しかし、崩壊は一直線には進まなかった。さらに4時間後の 14:02 UTC には <span class="mono">$51.46</span> まで急反発を見せている。この反発局面を「一時的な調整（押し目）」と判断し、高利回りファーミングへの参入や買い増しに動いたユーザー層も少なくなかった。
+    </p>
+    <p>
+      だが、売り圧力と償還の連鎖は止まらなかった。20:02 UTC には <span class="mono">$20.77</span>、日付が変わった6月17日 00:04 UTC には <span class="mono">$9.54</span> まで下落する。そして次の2時間で、価格の桁そのものが消失した。02:02 UTC には <span class="mono">$0.00082</span> と2時間で1万分の1以下へ転落し、04:03 UTC には <span class="mono">$0.00000008</span> に到達。ピークから22時間で <span class="mono">-99.999999%</span> という垂直落下であった。
+    </p>
+
+    <div class="chart-card">
+      <div class="chart-title">TITAN 価格推移（2021年6月16日〜17日・UTC）</div>
+      <div class="chart-subtitle">DeFiLlama 2時間足実測データより作成（縦軸は価格水準の推移を示す概念スケール）</div>
+      <svg class="chart-svg" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TITANの22時間における価格推移グラフ">
+        <!-- Grid -->
+        <line x1="60" y1="30" x2="640" y2="30" stroke="#e5e9f0" stroke-width="1"/>
+        <line x1="60" y1="80" x2="640" y2="80" stroke="#e5e9f0" stroke-width="1"/>
+        <line x1="60" y1="130" x2="640" y2="130" stroke="#e5e9f0" stroke-width="1"/>
+        <line x1="60" y1="180" x2="640" y2="180" stroke="#e5e9f0" stroke-width="1"/>
+        <line x1="60" y1="220" x2="640" y2="220" stroke="#cbd5e1" stroke-width="1.5"/>
+
+        <!-- Y-axis labels -->
+        <text x="52" y="34" font-size="11" fill="#57606a" text-anchor="end" font-family="monospace">$64</text>
+        <text x="52" y="84" font-size="11" fill="#57606a" text-anchor="end" font-family="monospace">$48</text>
+        <text x="52" y="134" font-size="11" fill="#57606a" text-anchor="end" font-family="monospace">$32</text>
+        <text x="52" y="184" font-size="11" fill="#57606a" text-anchor="end" font-family="monospace">$16</text>
+        <text x="52" y="224" font-size="11" fill="#57606a" text-anchor="end" font-family="monospace">$0</text>
+
+        <polyline fill="none" stroke="#2c3e50" stroke-width="2.5" points="70,31 165,127 260,69 400,165 495,191 555,219.5 620,220"/>
+
+        <!-- Points -->
+        <circle cx="70" cy="31" r="4" fill="#2c3e50"/>
+        <circle cx="165" cy="127" r="4" fill="#2c3e50"/>
+        <circle cx="260" cy="69" r="4" fill="#2c3e50"/>
+        <circle cx="400" cy="165" r="4" fill="#2c3e50"/>
+        <circle cx="495" cy="191" r="4" fill="#2c3e50"/>
+        <circle cx="555" cy="219.5" r="4" fill="#8b3a3a"/>
+        <circle cx="620" cy="220" r="4" fill="#8b3a3a"/>
+
+        <!-- Value Annotations -->
+        <text x="70" y="20" font-size="11" fill="#1f2328" text-anchor="middle" font-family="monospace" font-weight="bold">$63.72</text>
+        <text x="165" y="146" font-size="11" fill="#57606a" text-anchor="middle" font-family="monospace">$33.02</text>
+        <text x="260" y="56" font-size="11" fill="#1f2328" text-anchor="middle" font-family="monospace" font-weight="bold">$51.46 (反発)</text>
+        <text x="400" y="154" font-size="11" fill="#57606a" text-anchor="middle" font-family="monospace">$20.77</text>
+        <text x="495" y="180" font-size="11" fill="#57606a" text-anchor="middle" font-family="monospace">$9.54</text>
+        <text x="555" y="207" font-size="10.5" fill="#8b3a3a" text-anchor="middle" font-family="monospace">$0.00082</text>
+        <text x="620" y="246" font-size="10.5" fill="#8b3a3a" text-anchor="end" font-family="monospace">$0.00000008</text>
+
+        <!-- X-axis labels -->
+        <text x="70" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-family="monospace">6/16 06:01</text>
+        <text x="165" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-family="monospace">10:00</text>
+        <text x="260" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-family="monospace">14:02</text>
+        <text x="400" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-family="monospace">20:02</text>
+        <text x="495" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-family="monospace">6/17 00:04</text>
+        <text x="555" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-family="monospace">02:02</text>
+      </svg>
+    </div>
+
+    <p>
+      この崩壊に巻き込まれたのは一般の個人ユーザーだけではなかった。米国の著名投資家マーク・キューバン氏も、分散型取引所 QuickSwap 上の DAI/TITAN プールに流動性を提供していたひとりである。キューバン氏は崩壊後、メディアの取材に対して「I got hit like everyone else（みんなと同じように自分もやられた）」と語り、ステーブルコインの定義や規制の枠組みを明確にする必要性について言及した。著名投資家の損失公表により、Polygon 上の一プロトコルで起きた出来事は、暗号資産市場全体のニュースとして広く知られることとなった。
+    </p>
+
+    <h2>第4章：26日後の再起「ICE」と、2度目の静かな崩壊</h2>
+    <p>
+      Iron Finance の物語は、6月17日の崩壊で終わったわけではない。運営チームは旧 TITAN の権限を放棄し、プロトコルの再構築へと動いた。崩壊からわずか26日後の2021年7月12日、Iron Finance V2 がローンチされる。
+    </p>
+    <p>
+      V2 では新トークン <span class="mono">ICE</span>（通称 TITANv2）が発行され、ステーブルコイン同士の交換に特化した <span class="mono">IronSwap</span> が稼働。続く8月にはレンディング機能である <span class="mono">IronLend</span> も展開された。市場の反応は意外なほど早く、V2 ローンチから初日24時間で再び15億ドル超の TVL が流入した。高利回りを求める資金の記憶は、1か月足らずで再び呼び戻されたのである。
+    </p>
+    <p>
+      しかし、V2 は発足当初から構造的な重荷を背負っていた。ICE の総発行上限は100億枚と定められたが、そのうち29%にあたる29億 ICE が、旧 TITAN 崩壊による被害者への補償基金に割り当てられていた。補償として配布される ICE は、過去の損失を少しでも回収しようとする保有者によって即座に売却されやすく、市場には常に構造的な売り圧力が存在し続けた。
+    </p>
+    <p>
+      一度失われた信頼が完全に回復することはなく、ファーミング報酬の低下と暗号資産市場全体の冷え込みが重なると、ICE は長期的な下落傾向を辿り、やがて流動性も枯渇していった。1度目の TITAN が「22時間の垂直落下」であったとすれば、2度目の ICE は「補償売りと信頼喪失による長期の摩耗」によって静かに幕を閉じたのである。
+    </p>
+
+    <h2>第5章：この事件が残したもの（FRB論文と11か月後の Terra / LUNA）</h2>
+    <p>
+      Iron Finance の崩壊は、DeFi における一過性の失敗例にとどまらなかった。のちに米連邦準備制度（FRB）の調査論文においても、「アルゴリズム型ステーブルコインにおける取り付け騒ぎ」の具体的な事例として記録されている。伝統的な銀行システムで長年研究されてきた取り付け騒ぎが、スマートコントラクト上では数時間から数十分という極端な速度で完結し得ることが、実測データとして残された。
+    </p>
+    <p>
+      そして、TITAN 崩壊から約11か月後の2022年5月。同じ「アルゴリズム型ステーブルコインと自社トークンの相互依存」という構造を持つ Terra（UST / LUNA）において、同様のデススパイラルが数兆円規模で再発した。2021年6月の Polygon 上で起きた22時間の記録は、暗号資産史における最初の明確な予兆であった。
+    </p>
+
+    <h2>タイムライン：Iron Finance（TITAN / ICE）の記録</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日時（UTC）</th>
+            <th>出来事</th>
+            <th>TITAN 実測価格 / 指標</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2021-06-02</td>
+            <td>高利回りファーミングへの資金流入が加速</td>
+            <td class="price-cell">$1.34（日足始値）</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-16 06:01</td>
+            <td>約2週間で47倍へ急騰。ピーク時 TVL は20億ドル超</td>
+            <td class="price-cell">$63.72（ピーク）</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-16 10:00</td>
+            <td>大口売却等を契機に4時間で約半減</td>
+            <td class="price-cell">$33.02</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-16 14:02</td>
+            <td>一時的な急反発。押し目と見た資金も流入</td>
+            <td class="price-cell">$51.46</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-16 20:02</td>
+            <td>IRON の償還殺到と TITAN 自動新規発行が加速</td>
+            <td class="price-cell">$20.77</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-17 00:04</td>
+            <td>10ドル割れ。IRON も一時 $0.70 台へペグ割れ</td>
+            <td class="price-cell">$9.54</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-17 02:02</td>
+            <td>デススパイラルが極限に達し、2時間で1万分の1以下へ</td>
+            <td class="price-cell price-drop">$0.00082</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-06-17 04:03</td>
+            <td>ピークから22時間で -99.999999% に到達</td>
+            <td class="price-cell price-drop">$0.00000008</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-07-12</td>
+            <td>崩壊から26日後、Iron Finance V2（ICE / IronSwap）をローンチ</td>
+            <td class="price-cell">初日 TVL 15億ドル超</td>
+          </tr>
+          <tr>
+            <td class="mono">2021-08 以降</td>
+            <td>IronLend 展開。補償基金（29億 ICE）の売り圧力と信頼喪失により長期下落・流動性枯渇へ</td>
+            <td class="price-cell">&mdash;</td>
+          </tr>
+          <tr>
+            <td class="mono">2022-05</td>
+            <td>Terra（UST / LUNA）にて同構造のデススパイラルが数兆円規模で再発</td>
+            <td class="price-cell">&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>DeFiLlama：TITAN 価格推移（2時間足・日足実測データ、UTC）および Iron Finance TVL 履歴</li>
+      <li>Polygon オンチェーン記録：TITAN コントラクト（<span class="mono">0xaAa5B9e6c589642f98a1cDA99B9D024B8407285A</span>）</li>
+      <li>Iron Finance 公式事後報告（Post-Mortem：2021年6月公開）</li>
+      <li>Iron Finance V2 公式発表およびトークノミクス仕様（ICE 総発行上限100億枚・補償基金29億枚配分）</li>
+      <li>マーク・キューバン氏 発言記録（2021年6月 各報道機関インタビュー）</li>
+      <li>米連邦準備制度（FRB）調査論文：アルゴリズム型ステーブルコインの取り付け騒ぎに関する事例記録</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料および実測データに基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+  </main>
+
+</body>
+</html>
