@@ -21,7 +21,7 @@ jobs:
   post:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25   # v384: インストールに5分×2回まで使うので、15分では足りなくなった
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,8 +39,21 @@ jobs:
           SITE_URL: ${{ secrets.SITE_URL }}
           RX_ADMIN_KEY: ${{ secrets.RX_ADMIN_KEY }}
           X_DRY: ${{ github.event.inputs.dry || '0' }}
-      - name: Install browser and fonts
+      # v384: 1回目は5分で打ち切る。昨夜から3回、この手順で止まったため（47173466798、47176468016、47232440437）
+      - name: Install browser and fonts (1回目)
+        id: inst1
         if: steps.chk.outputs.need == 'true'
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-cjk
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      # v384: 1回目が時間切れ・失敗した時だけ、もう一度だけ5分で行う
+      - name: Install browser and fonts (やり直し)
+        if: steps.chk.outputs.need == 'true' && steps.inst1.outcome != 'success'
+        timeout-minutes: 5
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-cjk
