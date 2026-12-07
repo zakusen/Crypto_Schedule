@@ -72,8 +72,10 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-direct-20261205') {
   if (Array.isArray(raw.thread)) {
     const id = typeof raw.id === 'string' ? raw.id.trim() : '';
     const lang = raw.lang;
+    const replyTo = raw.replyTo == null ? '' : (typeof raw.replyTo === 'string' ? raw.replyTo.trim() : '');
     if (!id || id.length > 80) throw new Error(`oneoff-crash-direct: invalid id "${raw.id}"`);
     if (lang !== 'ja' && lang !== 'en') throw new Error(`oneoff-crash-direct: invalid lang "${lang}"`);
+    if (raw.replyTo != null && !/^\d+$/.test(replyTo)) throw new Error('oneoff-crash-direct: replyTo must be a tweet ID');
     if (raw.thread.length < 2 || raw.thread.length > 10) throw new Error('oneoff-crash-direct: thread は2〜10件で指定してください');
     const oneoffDir = path.resolve(process.cwd(), 'oneoff-out');
     const upsert = raw.thread.map((item, i) => {
@@ -92,7 +94,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-direct-20261205') {
       }
       const postId = i === 0 ? id : `${id}-${i + 1}`;
       const base = text.replace(/\bbitcoin:native\b/gi, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trimEnd();
-      const withTags = i === 0 ? L.ensureBtcTags(text, lang) : text;
+      const withTags = i === 0 && !replyTo ? L.ensureBtcTags(text, lang) : text;
       const rawLen = L.xlen(base), postLen = L.xlen(withTags);
       if (rawLen > 280 || postLen > 280) throw new Error(`oneoff-crash-direct: thread[${i}] 文字数超過 raw=${rawLen}/280, withTags=${postLen}/280`);
       if (i === 0 && !withTags.startsWith(base)) throw new Error('oneoff-crash-direct: ensureBtcTags で親本文が削られました');
@@ -101,7 +103,7 @@ if (process.env.GITHUB_REF_NAME === 'oneoff/crash-direct-20261205') {
         at: NOW, id: postId, sr: 'crashdirect', man: 1, due: NOW, langs: [lang],
         ja: lang === 'ja' ? text : '', en: lang === 'en' ? text : '',
         h: hashStr(JSON.stringify([lang, text, imgFile])), img: imgData,
-        ...(i > 0 ? { parent: i === 1 ? id : `${id}-${i}` } : {}),
+        ...(i === 0 && replyTo ? { parent: replyTo } : i > 0 ? { parent: i === 1 ? id : `${id}-${i}` } : {}),
       };
     });
     const res = await (await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ upsert, remove: [] }) })).json();

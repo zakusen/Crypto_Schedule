@@ -41,6 +41,8 @@ if (ONEOFF_DIRECT) {
   if (!id || id.length > 80) throw new Error(`oneoff-crash-direct: invalid id "${raw.id}"`);
   const lang = raw.lang;
   if (lang !== 'ja' && lang !== 'en') throw new Error(`oneoff-crash-direct: invalid lang "${lang}"`);
+  const replyTo = raw.replyTo == null ? '' : (typeof raw.replyTo === 'string' ? raw.replyTo.trim() : '');
+  if (raw.replyTo != null && !/^\d+$/.test(replyTo)) throw new Error('oneoff-crash-direct: replyTo must be a tweet ID');
   const rawImg = raw.imgFile == null ? '' : (typeof raw.imgFile === 'string' ? raw.imgFile.trim() : null);
   if (rawImg === null) throw new Error('oneoff-crash-direct: imgFile は文字列または null/空である必要があります');
   const imgFile = rawImg ? rawImg.replace(/^\.?\/*oneoff-out[\\/]/, '') : '';
@@ -71,14 +73,14 @@ if (ONEOFF_DIRECT) {
       const file = f ? f.replace(/^\.?\/*oneoff-out[\\/]/, '') : '';
       const fullPath = file ? path.resolve(oneoffDir, file) : null;
       if (fullPath && !fullPath.startsWith(oneoffDir + path.sep)) throw new Error(`oneoff-crash-direct: invalid imgFile "${f}"`);
-      return { id: i === 0 ? id : `${id}-${i + 1}`, text: item.text.replace(/\r\n/g, '\n'), imgFile: file, imgPath: fullPath, parent: i === 0 ? null : (i === 1 ? id : `${id}-${i}`) };
+      return { id: i === 0 ? id : `${id}-${i + 1}`, text: item.text.replace(/\r\n/g, '\n'), imgFile: file, imgPath: fullPath, parent: i === 0 ? (replyTo || null) : (i === 1 ? id : `${id}-${i}`) };
     });
   } else {
     const text = typeof raw.text === 'string' ? raw.text.replace(/\r\n/g, '\n') : '';
     if (text && mojibake.test(text)) throw new Error('oneoff-crash-direct: text に文字化けパターンがあります');
     items = [{ id, text, imgFile, imgPath, parent: null }];
   }
-  DIRECT_CFG = { id, lang, imgFile, imgPath, poll, items, thread: Array.isArray(raw.thread) };
+  DIRECT_CFG = { id, lang, imgFile, imgPath, poll, replyTo: replyTo || null, items, thread: Array.isArray(raw.thread) };
 }
 async function site(p, opt = {}) {
   const r = await fetch(SITE + p, { ...opt, headers: { 'User-Agent': 'signal-archive-x-post/1.0', 'x-admin-key': KEY, ...(opt.headers || {}) }, signal: AbortSignal.timeout(60000) });
@@ -238,12 +240,13 @@ for (const { p, lg } of todo) {
   if (n >= MAX_POSTS && !p.parent) { console.log('[post] 1回の上限に達したので残りは次回'); break; }   // v188: 返信は上限でも親と一緒に出す(親だけ出て返信が捨てられるのを防ぐ)
   // v187: 返信は、この回に親を出した時だけ(親の投稿IDが要る)。親が前の回に出ていたら返信は出さずに済みにする
   let reply = null;
-  if (p.parent) {
-    reply = tw.get(p.parent + ':' + lg) || null;
-    if (ONEOFF_DIRECT && DIRECT_CFG.thread && DRY) reply = p.parent;
+  const parentId = ONEOFF_DIRECT && DIRECT_CFG.thread && p.id === DIRECT_CFG.id && DIRECT_CFG.replyTo ? DIRECT_CFG.replyTo : p.parent;
+  if (parentId) {
+    reply = tw.get(parentId + ':' + lg) || null;
+    if (ONEOFF_DIRECT && DIRECT_CFG.thread && DRY) reply = parentId;
     if (!reply && !DRY) {
-      if (ONEOFF_DIRECT && DIRECT_CFG.thread) throw new Error(`oneoff-crash-direct: 親投稿IDが見つからないため中止します (${p.parent})`);
-      const par = posts.find((x) => x.id === p.parent);
+      if (ONEOFF_DIRECT && DIRECT_CFG.thread) throw new Error(`oneoff-crash-direct: 親投稿IDが見つからないため中止します (${parentId})`);
+      const par = posts.find((x) => x.id === parentId);
       if (par && par.done && par.done[lg]) { await site('/api/admin/posts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mark: { id: p.id, lang: lg, v: true } }) }); console.log('[post] 親が前の回に出ているので返信は出しません', p.id + ':' + lg); }
       continue;
     }
@@ -327,7 +330,7 @@ for (const { p, lg } of todo) {
   }
   if (no) { const d = lg === 'en' ? new Date(Date.now()) : new Date(Date.now() + 9 * 36e5), tag = `🔹 ${lg === 'en' ? ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()] + ' ' + d.getUTCDate() : (d.getUTCMonth() + 1) + '/' + d.getUTCDate()} · #${no}`; if (L.xlen(text + '\n\n' + tag) <= 280) text += '\n\n' + tag; }
   // v379→v386: 自動投稿および全ての単独親投稿(!p.parent && !reply、man:1含む)に言語別の BTC タグを安全に付与(重複なし・280字上限厳守)。
-  if (L.isAuto(p) || (!p.parent && !reply)) {
+  if (L.isAuto(p) || (!p.parent && !reply && !(ONEOFF_DIRECT && DIRECT_CFG.replyTo && p.id === DIRECT_CFG.id))) {
     text = L.ensureBtcTags(text, lg);
   }
   if (ONEOFF_DIRECT) {
