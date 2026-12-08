@@ -1043,3 +1043,6 @@ v388 (2026-12-07)
 v389 (2026-12-08)
 - 「暗号資産の歴史図書館」第3号 FTX 崩壊の読み物を追加（public/archive/ftx.html・ftx-hero.png）。書棚 public/archive/index.html に第3号を追加。価格・日付は Binance 日足（FTTUSDT・UTC）の実測値のみ、ロゴは CoinGecko。
 - Worker版数を `2026-12-08-v389` に更新。
+v390 (2026-12-08)
+- 「暗号資産の歴史図書館」第4号 Mt.Gox 破綻（2014年2月）の読み物を追加（public/archive/mtgox.html・mtgox-hero.png）。書棚 public/archive/index.html に第4号を追加。価格・日付は Bitstamp 日足（BTCUSD・UTC）の実測値のみ（2014年はBinance日足なし）、ロゴは Wikimedia Commons。
+- Worker版数を `2026-12-08-v390` に更新。

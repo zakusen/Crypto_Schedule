@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第4号：Mt.Gox 破綻（2014年2月）| Crypto Signal Archive">
+  <meta property="og:description" content="2014年2月、ビットコイン取引の大半を担った東京の取引所 Mt.Gox が、約85万BTCの不足を公表して崩れた記録。Bitstamp日足の実測と報道記録から辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/mtgox.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/mtgox-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第4号：Mt.Gox 破綻（2014年2月）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 004 / 2014.02</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 004 &mdash; Exchange Collapse &amp; Lost Bitcoin</div>
+    <h1>Mt.Gox 破綻：約85万BTCが消えた取引所（2014年2月）</h1>
+    <p class="lead">
+      2014年2月、ビットコイン取引の大半を担っていた東京の取引所 Mt.Gox が、出金の停止のあと取引を止め、約85万BTCの不足を公表した。東京地裁へ民事再生を申請したのは2月28日である。<br>
+      Binance の日足は2017年に始まるため、この号の価格は Bitstamp の日足（BTC/USD・UTC）で実測した。2月1日の始値 <span class="mono">$803.00</span> から2月28日の終値 <span class="mono">$551.89</span> まで、1か月で約31%下がった。
+    </p>
+    <figure class="hero-figure">
+      <img src="mtgox-hero.png" alt="BTC/USD の2014年1月31日から2月28日までの日足ローソク足チャートと、2月の1か月で約31%下落したことを示す数字">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第4号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">Mt.Gox（東京の暗号資産取引所）</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">出金の停止（2月上旬）、取引の停止（2月下旬）、東京地裁への民事再生の申請（2月28日）</div>
+        <div class="spec-label">公表された不足</div>
+        <div class="spec-value">約85万BTC（うち顧客分は約75万BTC）。当時の流通量の約7%</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2月1日 始値 $803.00 → 2月28日 終値 $551.89（Bitstamp 日足・UTC）＝ −31.3%</div>
+      </div>
+    </section>
+
+    <h2>第1章：取引所が「ビットコインの入口」だった時代</h2>
+    <p>
+      Mt.Gox はもとは、トレーディングカードの取引サイトとして始まった。2011年ごろに暗号資産の取引所となり、2013年には世界のビットコイン取引の大半を扱うと言われるほど、利用者が集まった。米ドルで買う人にとって、最も使いやすい入口の一つだった。
+    </p>
+    <p>
+      取引所が一つに集中すると、その取引所の不具合は、市場全体の不具合になる。Mt.Gox の利用者が多かったことは、後の被害の大きさにそのまま表れた。
+    </p>
+
+    <h2>第2章：運営側の視点（出金の停止から、不足の公表まで）</h2>
+    <p>
+      2014年2月上旬、Mt.Gox はビットコインの出金を止めた。運営側は、技術的な問題による一時的な停止だと説明した。ただ、出金が戻らないまま、利用者の不安は高まった。
+    </p>
+    <p>
+      2月下旬には取引が止まり、サイトに接続できない状態が続いた。2月28日、運営は東京地裁へ民事再生の手続きを申請し、約85万BTCが所在不明だと公表した。そのうち約75万BTCは顧客のものだとされた。
+    </p>
+    <p>
+      運営は原因の一つとして「取引展性（トランザクション・マリアビリティ）」と呼ばれる仕組みの欠陥を挙げた。ただ、この説明には外部の専門家から異論も出た。被害の全体像や原因は、その後も争われている。
+    </p>
+
+    <h2>第3章：ユーザー側の視点（日足が刻んだ、2月の下落）</h2>
+    <p>
+      Bitstamp の日足（UTC）で2月を追うと、下落は段階的だった。2月1日の始値は <span class="mono">$803.00</span>、日中高値は <span class="mono">$827.38</span> だった。2月7日には日中安値が <span class="mono">$619.00</span> まで下がり、終値は <span class="mono">$705.01</span> だった。出金停止が報じられた時期と重なる。
+    </p>
+    <p>
+      2月25日の日中安値は <span class="mono">$400.00</span> と記録されている。これは同日の終値 <span class="mono">$535.00</span> より大きく下に伸びた、一時的な値である。2月28日の終値は <span class="mono">$551.89</span> で、この月の始値からの下落は <span class="mono">−31.3%</span> になる。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>BTC 日中安値</th>
+            <th>BTC 終値</th>
+            <th>出来事（報道・公的記録ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2/1</td>
+            <td class="price-cell">$802.59</td>
+            <td class="price-cell">$813.23</td>
+            <td>この月の始値 $803.00（記録の基準）</td>
+          </tr>
+          <tr>
+            <td class="mono">2/7</td>
+            <td class="price-cell price-drop">$619.00</td>
+            <td class="price-cell">$705.01</td>
+            <td>Mt.Gox が BTC の出金停止を報じられる</td>
+          </tr>
+          <tr>
+            <td class="mono">2/24</td>
+            <td class="price-cell price-drop">$514.02</td>
+            <td class="price-cell">$535.49</td>
+            <td>取引が止まり、サイトへの接続が難しくなる</td>
+          </tr>
+          <tr>
+            <td class="mono">2/25</td>
+            <td class="price-cell price-drop">$400.00</td>
+            <td class="price-cell">$535.00</td>
+            <td>この月の日中安値（一時的な値）</td>
+          </tr>
+          <tr>
+            <td class="mono">2/28</td>
+            <td class="price-cell">$541.00</td>
+            <td class="price-cell">$551.89</td>
+            <td>東京地裁へ民事再生を申請。約85万BTCの不足を公表</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      価格の「1か月で −31.3%」は、2月1日の始値から2月28日の終値までの実測である。ビットコイン全体の下落を示すものではなく、この取引所の崩壊と同じ時期の市場の動きを記録したものだ。
+    </p>
+
+    <h2>第4章：その後（不明な BTC と、長い手続き）</h2>
+    <p>
+      3月に入ると、運営は古いウォレットから約20万BTCを見つけたと公表し、不明分は約65万BTCに減ったとした。同じ3月には、米国テキサス州の連邦破産裁判所にも保護を申請した。米国の利用者による訴訟を止めるためだったと報じられている。
+    </p>
+    <p>
+      その後の手続きは、長い年月にわたって続いた。債権者への返済は2024年7月に始まった。失われた BTC の行方、被害の補償、取引所の運営の責任は、いずれも長く争われた。
+    </p>
+
+    <h2>第5章：歴史的な位置づけ（前号・TITAN とのあいだ）</h2>
+    <p>
+      前号 FTX（2022年11月）が、自社トークンへの依存と資金の混ざりで崩れたのに対し、Mt.Gox は取引所そのものの信用が崩れた例である。2014年の段階では、取引所の資産を分別して管理する仕組みも、準備資産を外から確かめる仕組みも、まだ十分ではなかった。
+    </p>
+    <p>
+      この号の出来事は、「取引所に預けたビットコインは、取引所の中にある」という事実を、多くの利用者に初めて突きつけた。その後の取引所の開示や保全の議論は、この時期の被害から始まったと言える。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Bitstamp 日足データ（BTCUSD・2014年1月31日〜2月28日・UTC）：本記事の価格・日付はすべてこの実測値に基づく（Binance 日足は2017年から始まるため使用せず）</li>
+      <li>Wikimedia Commons（Mt.Gox のロゴ）</li>
+      <li>報道記録（TechCrunch 2014年2月28日、Computerworld・InfoWorld・IEEE Spectrum 等）：出金の停止、民事再生の申請、約85万BTCの不足の公表、2014年3月の米国での保護申請、約20万BTCの発見</li>
+      <li>返済の開始（2024年7月）：Decrypt 等の報道</li>
+      <li>前号記録：FTX / FTT 崩壊（Binance 日足、2022年11月）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
