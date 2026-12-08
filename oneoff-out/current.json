@@ -1,17 +1,17 @@
 {
-  "id": "history-03-ftx-20261208",
+  "id": "history-04-mtgox-20261208",
   "lang": "ja",
   "thread": [
     {
-      "text": "2022年11月、FTXとFTTは9日で崩れた。報道から破産申請まで、わずか9日だった。\n\n11/5終値24.08ドル → 11/14安値1.23ドル（Binance日足）。その記録を追う（1/3）\n#ビットコイン #BTC",
-      "imgFile": "csa-ftx-01-20261208.png"
+      "text": "2014年2月、ビットコインの取引の多くを担っていた東京の取引所 Mt.Gox が、約85万BTCの不足を公表した。BTCは2月1日の始値から28日の終値まで −31.3%（Bitstamp 日足）。その記録を追う（1/3）\n#ビットコイン #BTC",
+      "imgFile": "csa-mtgox-01-20261208.png"
     },
     {
-      "text": "11月2日、取引所の系列ファンドの資産の多くが、FTX発行の自社トークンFTTなどだったと報じられた。11月6日にはBinanceがFTTの売却を公表。11月8日、FTTは1日で始値22.08ドルから安値2.51ドルまで下がった（2/3）",
+      "text": "2月上旬、Mt.Gox は BTC の出金を止めた。運営は、技術的な問題による一時的な停止だと説明した。2月7日の日中安値は $619.00、終値は $705.01。出金の停止が報じられた時期と重なる（2/3）",
       "imgFile": null
     },
     {
-      "text": "11月11日、FTXと関連会社は米国で破産申請。創業者は2023年に有罪評決を受けた。被害は多くの利用者に及んだ。\n\n読み物（本サイト）：https://crypto-schedule.signalarchive.workers.dev/archive/ftx （3/3）",
+      "text": "2月28日、Mt.Gox は東京地裁へ民事再生を申請し、約85万BTCの不足を公表した。そのうち約75万BTCは顧客のものとされた。3月には約20万BTCが見つかったと発表された。\n\n読み物（本サイト）：https://crypto-schedule.signalarchive.workers.dev/archive/mtgox （3/3）",
       "imgFile": null
     }
   ]
