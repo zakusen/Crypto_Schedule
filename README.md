@@ -1039,3 +1039,7 @@ v387 (2026-12-07)
 v388 (2026-12-07)
 - 「暗号資産の歴史図書館」第2号 LUNA・UST 崩壊の読み物を追加（public/archive/luna.html・luna-hero.png）。書棚トップ public/archive/index.html（第1号・第2号の一覧）を追加。価格・日付は Binance 日足（LUNAUSDT・UTC）の実測値のみ。
 - Worker版数を `2026-12-07-v388` に更新。
+
+v389 (2026-12-08)
+- 「暗号資産の歴史図書館」第3号 FTX 崩壊の読み物を追加（public/archive/ftx.html・ftx-hero.png）。書棚 public/archive/index.html に第3号を追加。価格・日付は Binance 日足（FTTUSDT・UTC）の実測値のみ、ロゴは CoinGecko。
+- Worker版数を `2026-12-08-v389` に更新。

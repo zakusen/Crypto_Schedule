@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第3号：FTX 崩壊（2022年11月）| Crypto Signal Archive">
+  <meta property="og:description" content="2022年11月、FTXとFTTが9日で崩れた記録。Binance日足の実測と報道記録から、構造と結末を辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/ftx.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/ftx-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第3号：FTX 崩壊（2022年11月）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 003 / 2022.11</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 003 &mdash; Exchange Collapse &amp; Self-issued Token</div>
+    <h1>FTX 崩壊：9日で消えた「世界2位クラス」の取引所（2022年11月）</h1>
+    <p class="lead">
+      2022年11月、当時取引量で世界上位とされた暗号資産取引所 FTX と、その発行トークン FTT が、わずか9日で崩れた。バランスシートの報道から破産申請まで、9日である。<br>
+      FTT の価格は、Binance の日足で11月5日の終値 <span class="mono">$24.08</span> から11月14日の安値 <span class="mono">$1.23</span> まで、約95%下がった。何が起きたのかを、実測と公的な記録から辿る。
+    </p>
+    <figure class="hero-figure">
+      <img src="ftx-hero.png" alt="FTT の2022年10月28日から11月15日までの日足ローソク足チャートと、9日間で約95%下落したことを示す数字">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第3号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">FTX（FTX Trading Ltd. および関連会社）／ 運営の取引所とその系列ファンド Alameda Research</div>
+        <div class="spec-label">主要トークン</div>
+        <div class="spec-value">FTT（FTX が発行した取引所トークン）</div>
+        <div class="spec-label">FTT の史上最高値</div>
+        <div class="spec-value">$84.18（2021年9月9日・CoinGecko）</div>
+        <div class="spec-label">崩壊期間の実測</div>
+        <div class="spec-value">11月5日 終値 $24.08 → 11月14日 安値 $1.23（Binance 日足・UTC）＝ −94.9%</div>
+      </div>
+    </section>
+
+    <h2>第1章：取引所のトークンという「信用」（なぜ FTT が支えになったのか）</h2>
+    <p>
+      FTT は、FTX の取引手数料の割引や、取引所内の優遇などに使える発行トークンだった。取引所が自社トークンを持つこと自体は珍しくないが、FTT は FTX の成長とともに価格が上がり、2021年9月には <span class="mono">$84.18</span> という史上最高値を付けた。取引所の成功が FTT の価値を支え、FTT の価値が取引所の信用を裏づける。その循環が、外からは堅固に見えていた。
+    </p>
+    <p>
+      一方で、FTT が多く残るほど、その価格に依存した資産の評価も大きくなる。どれだけの資産が自社トークンで裏づけられているのかは、外からは見えにくかった。
+    </p>
+
+    <h2>第2章：運営側の視点（報道された資産の中身と、連鎖した売り）</h2>
+    <p>
+      2022年11月2日、暗号資産メディア CoinDesk が、FTX の系列ファンド Alameda Research の貸借対照表を報じた。報道によれば、その資産の大きな部分は FTT など FTX 関連の自社トークンだった。取引所と、その取引所と深くつながったファンドの資産が、同じトークンで支え合っている構図である。
+    </p>
+    <p>
+      11月6日、Binance の創業者 趙長鵬（CZ）氏は、Binance が保有していた FTT を売却すると公表した。報道では、その規模は約5億8000万ドル相当とされた。大口の売却が公になると、FTT を担保や準備として持つ人々の不安が一気に広がった。
+    </p>
+    <p>
+      11月8日、Binance は FTX の買収に関する基本合意（拘束力のないもの）を発表した。しかし、翌11月9日、Binance は買収の見送りを発表し、合意は撤回された。買収の期待で一度持ち直すかに見えた市場は、支えを失った。
+    </p>
+
+    <h2>第3章：ユーザー側の視点（9日間の日足が刻んだ記録）</h2>
+    <p>
+      Binance の FTT 日足（UTC）を追うと、崩壊の速さが数字で見える。11月5日の終値は <span class="mono">$24.08</span> だった。11月6日の安値は <span class="mono">$21.42</span> で、出来高は前日の約9倍に膨らんでいる。
+    </p>
+    <p>
+      最も大きな変化は11月8日に起きた。始値は <span class="mono">$22.08</span>、日中の安値は <span class="mono">$2.51</span> まで下がり、始値からの下落は <span class="mono">−88.6%</span> にあたる。出来高は前日の約20倍に達した。報道では、この日に顧客の出金要求が急増し、出金が止まったとされた。その後も FTT は11月9日に <span class="mono">$2.01</span>、11月14日に <span class="mono">$1.23</span> まで沈んだ。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>FTT 日中安値</th>
+            <th>FTT 終値</th>
+            <th>出来事（報道・公的記録ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">11/2</td>
+            <td class="price-cell">$24.92</td>
+            <td class="price-cell">$25.02</td>
+            <td>CoinDesk が Alameda のバランスシートを報じる</td>
+          </tr>
+          <tr>
+            <td class="mono">11/5</td>
+            <td class="price-cell">$23.82</td>
+            <td class="price-cell">$24.08</td>
+            <td>この日の終値が、記録の基準値（9日間）</td>
+          </tr>
+          <tr>
+            <td class="mono">11/6</td>
+            <td class="price-cell price-drop">$21.42</td>
+            <td class="price-cell">$22.26</td>
+            <td>Binance が保有する FTT の売却を公表</td>
+          </tr>
+          <tr>
+            <td class="mono">11/8</td>
+            <td class="price-cell price-drop">$2.51</td>
+            <td class="price-cell">$5.50</td>
+            <td>Binance と FTX の買収基本合意を発表。出金要求の急増</td>
+          </tr>
+          <tr>
+            <td class="mono">11/9</td>
+            <td class="price-cell price-drop">$2.01</td>
+            <td class="price-cell">$2.27</td>
+            <td>Binance が買収の見送りを発表し、合意が撤回される</td>
+          </tr>
+          <tr>
+            <td class="mono">11/11</td>
+            <td class="price-cell price-drop">$2.37</td>
+            <td class="price-cell">$2.60</td>
+            <td>FTX と関連会社が米国で連邦破産法11条の適用を申請。CEO が辞任</td>
+          </tr>
+          <tr>
+            <td class="mono">11/14</td>
+            <td class="price-cell price-drop">$1.23</td>
+            <td class="price-cell">$1.49</td>
+            <td>一時1ドル台前半まで下落</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      報道の「わずか9日」は、2022年11月2日の貸借対照表の報道から、11月11日の破産申請までを指す。価格の「9日で −94.9%」は、11月5日の終値から11月14日の安値までの実測である。どちらも同じ9日の間に起きた出来事だ。
+    </p>
+
+    <h2>第4章：その後（破産と、2023年の有罪評決）</h2>
+    <p>
+      2022年11月11日、FTX と関連会社は米国デラウェア州で連邦破産法11条（Chapter 11）の適用を申請した。創業者のサム・バンクマン＝フリード（SBF）氏はCEOを辞任し、顧客の資産の多くが回収困難になったとされた。被害は多くの利用者に及び、その後の清算手続きは長期にわたった。
+    </p>
+    <p>
+      刑事事件では、2022年12月にバハマで逮捕されたバンクマン＝フリード氏が、2023年11月に米国の連邦裁判所で、顧客資金の流用などの罪で有罪評決を受けた。2024年3月には懲役25年の判決が言い渡された。Alameda と FTX のあいだの資金の移動、そして自社トークン FTT への依存は、裁判で中心的な論点の一つになった。
+    </p>
+
+    <h2>第5章：歴史的な位置づけ（LUNA・TITAN との比較）</h2>
+    <p>
+      前号 LUNA・UST（2022年5月）と並べると、構造の共通点が見える。どちらも、自社発行のトークンの価格に、取引や資産の信用を依存していた。トークンの価格が下がると、それを担保や準備とする資産の評価が下がり、売りが売りを呼ぶ。LUNA が1週間で崩れたのに対し、FTX は報道から9日で破産申請に至った。
+    </p>
+    <p>
+      ステーブルコインの仕組み（LUNA）と、取引所の内部の資金移動（FTX）は、仕組みの種類は違う。ただ、どちらも「外から見えにくい信用の裏づけ」に頼っていた点は同じである。崩壊の後、取引所の準備資産の開示や、利用者資産の分別管理をめぐる議論が各国で進んだ。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（FTTUSDT・2022年10月28日〜11月15日・UTC）：本記事の価格・日付はすべてこの実測値に基づく</li>
+      <li>CoinGecko（FTT の史上最高値 $84.18・2021年9月9日、ロゴ）</li>
+      <li>報道記録（CoinDesk・Bloomberg・Reuters 等）：2022年11月2日の Alameda の貸借対照表報道、11月6日の Binance の FTT 売却発表、11月8日・9日の買収の基本合意と撤回、11月11日の破産申請</li>
+      <li>米国連邦裁判所の公判記録（2023年11月の有罪評決、2024年3月の判決）</li>
+      <li>前号記録：LUNA・UST 崩壊（Binance 日足、2022年5月）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
