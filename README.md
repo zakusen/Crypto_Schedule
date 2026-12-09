@@ -1049,3 +1049,6 @@ v390 (2026-12-08)
 v391 (2026-12-09)
 - 「暗号資産の歴史図書館」第5号 コロナショック（2020年3月12日）の読み物を追加（public/archive/covid.html・covid-hero.png）。書棚 public/archive/index.html に第5号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値のみ、ロゴは CoinGecko。
 - Worker版数を `2026-12-09-v391` に更新。
+v392 (2026-12-09)
+- 「暗号資産の歴史図書館」第6号 3AC 破綻（2022年6月）の読み物を追加（public/archive/3ac.html・3ac-hero.png）。書棚 public/archive/index.html に第6号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値のみ、ロゴは CoinGecko（BTC）。
+- Worker版数を `2026-12-09-v392` に更新。

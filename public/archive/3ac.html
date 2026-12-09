@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第6号：3AC破綻（2022年6月）| Crypto Signal Archive">
+  <meta property="og:description" content="2022年6月、3AC の資金繰りが行き詰まり、BTCは6月13日に1日で −15.4%。Binance日足の実測と報道記録から、LUNA崩壊の後の約1か月を辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/3ac.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/3ac-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第6号：3AC破綻（2022年6月）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 006 / 2022.06</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 006 &mdash; Fund Collapse &amp; Contagion</div>
+    <h1>3AC破綻：LUNA崩壊のあと、ヘッジファンドが清算へ（2022年6月）</h1>
+    <p class="lead">
+      2022年6月、シンガポールを拠点とする暗号資産のヘッジファンド Three Arrows Capital（3AC）の資金繰りが行き詰まった。同じ月、BTC は6月13日に1日で <span class="mono">−15.4%</span> 下がった。Binance の日足で実測した数字を軸に、3AC が清算に至るまでの約1か月と、その後の連鎖を辿る。<br>
+      この号の価格は Binance の日足（BTCUSDT・UTC）で実測した。報道と裁判所の判断に関わる部分は、報道ベースであることを明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="3ac-hero.png" alt="BTC/USD の2022年6月6日から22日までの日足ローソク足チャートと、6月13日に1日で約15.4%下落したことを示す数字">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第6号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">Three Arrows Capital（3AC）。シンガポール拠点の暗号資産ヘッジファンド（創業は2012年ごろ）</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2022年5月のLUNA・UST崩壊、6月12日の Celsius による出金停止、6月下旬の3AC の債務不履行と清算命令、7月1日の Voyager による出金停止</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">6月13日 始値 $26,574.53 → 終値 $22,487.41（Binance 日足・UTC）＝ −15.4%</div>
+        <div class="spec-label">この期間の安値</div>
+        <div class="spec-value">6月18日 日中安値 $17,622.00（Binance 日足・UTC）</div>
+      </div>
+    </section>
+
+    <h2>第1章：膨らんだ基金（2021年の強気相場）</h2>
+    <p>
+      3AC は、2012年ごろに設立されたとされるヘッジファンドで、暗号資産の市場が大きく伸びた2021年に運用資産を増やした。運用資産は一時100億ドルを超えたと報じられ、暗号資産の業界では「大きな資金を動かす機関」の一つとして知られるようになった。
+    </p>
+    <p>
+      一方で、3AC は、保有する資産を担保に他の取引所やレンディング事業者から資金を借りて運用する形を取っていたと報じられた。価格が上がっている間は、この仕組みは収益を増やす。価格が下がると、担保の評価額が減り、追加の担保を求められる。その構造が、後の連鎖の起点になった。
+    </p>
+
+    <h2>第2章：LUNA の後で（2022年5月から6月初め）</h2>
+    <p>
+      2022年5月、アルゴリズム型ステーブルコイン UST と、その姉妹トークン LUNA が崩壊した。この件は前の号（第2号）で扱った。3AC は LUNA 関連の大きな損失を抱えたと、その後の報道で伝えられた。
+    </p>
+    <p>
+      6月上旬、BTC は $28,000 から $31,000 台で揉み合った。6月6日の日中高値は $31,765.64、6日の終値は $31,373.10。市場の空気は、まだ大きく崩れてはいなかった。
+    </p>
+
+    <h2>第3章：市場の側の出来事（6月12日から18日）</h2>
+    <p>
+      6月12日、暗号資産の貸付サービス Celsius が、顧客の出金を一時停止すると発表した。これは、担保の評価額が減って資金繰りが苦しくなった事業者が、顧客の資金を守るための措置だったと報じられた。翌13日、BTC は1日で大きく下がった。
+    </p>
+    <p>
+      下の表は、この号で使った日付だけを Binance 日足（UTC）から抜き出したものである。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>BTC 日中安値</th>
+            <th>BTC 終値</th>
+            <th>出来事（報道ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">6/12</td>
+            <td class="price-cell price-drop">$26,560.00</td>
+            <td class="price-cell">$26,574.53</td>
+            <td>Celsius が出金の一時停止を発表（報道）。この日の終値は −6.5%</td>
+          </tr>
+          <tr>
+            <td class="mono">6/13</td>
+            <td class="price-cell price-drop">$21,925.77</td>
+            <td class="price-cell">$22,487.41</td>
+            <td>始値 $26,574.53 → 終値 −15.4%。この号の期間で最も大きい1日の下落</td>
+          </tr>
+          <tr>
+            <td class="mono">6/14</td>
+            <td class="price-cell price-drop">$20,846.00</td>
+            <td class="price-cell">$22,136.41</td>
+            <td>大きく下げた翌日も、$20,000 台で値を探る</td>
+          </tr>
+          <tr>
+            <td class="mono">6/18</td>
+            <td class="price-cell price-drop">$17,622.00</td>
+            <td class="price-cell">$18,970.79</td>
+            <td>この号の期間の最安値。終値は −7.3%</td>
+          </tr>
+          <tr>
+            <td class="mono">6/19</td>
+            <td class="price-cell">$17,960.41</td>
+            <td class="price-cell">$20,574.00</td>
+            <td>終値は前日から +8.5% の戻り</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      6月13日の −15.4% は、始値から終値までの比較である。日中の安値 <span class="mono">$21,925.77</span> は始値から約 <span class="mono">−17.5%</span> の位置にあった。この日の下落の原因を、この記録では特定しない。
+    </p>
+
+    <h2>第4章：清算へ（6月下旬から7月初め）</h2>
+    <p>
+      6月下旬、3AC は貸し手への返済が滞ったと報じられた。資金を借りていた暗号資産の貸付サービス Voyager Digital は、3AC への融資の回収を求める通知を出し、3AC の資金繰りの状況が外に出た。融資額は数億ドル規模と報じられている。
+    </p>
+    <p>
+      6月27日、英領バージン諸島の裁判所は、3AC の清算（liquidation）を命じ、清算人が任命された。同じ週、創業者の Su Zhu と Kyle Davies の所在をめぐる報道も続いた。3AC の資産の状況は、清算の過程で少しずつ明らかになるとされた。
+    </p>
+    <p>
+      7月1日、Voyager は顧客の出金を一時停止した。3AC への融資が回収できなくなったことが、その理由として報じられた。3AC の破綻は、取引所の外の、貸付サービスにまで広がったことになる。
+    </p>
+
+    <h2>第5章：その後（清算の連鎖と、残った問い）</h2>
+    <p>
+      3AC の清算手続きは、その後も長く続いた。清算人は、創業者らに対して資産の回収を求める訴えを起こしたと報じられている。この記録では、判決や配当の数字は確認できた範囲だけを書き、ここでは確定していない見通しには触れない。
+    </p>
+    <p>
+      確かなのは、2022年の5月から7月にかけて、LUNA、3AC、Celsius、Voyager という複数の事業者が、担保の評価額の下落と借入の連鎖で続けて傾いたという経過である。ひとつの事業者の資金繰りの悪化が取引先へ移り、最後は利用者の出金を止める事業者が続いた。
+    </p>
+
+    <h2>第6章：歴史的な位置づけ（前号 LUNA との関係）</h2>
+    <p>
+      前号の LUNA・UST 崩壊（2022年5月）は、ステーブルコインの仕組みそのものが崩れた出来事だった。3AC は、その崩壊の影響を受けた側の一つである。LUNA が1週間で消え、その損失が貸付と借入の網を通って広がったことが、この号の背景になる。
+    </p>
+    <p>
+      この記録は、3AC の内情を評価しない。報道と裁判所の判断で確認できた事実と、Binance の日足の数字を並べることに限る。その上で、この号で確かめたのは、ひとつの運用者の問題が、貸付と借入の取引先へ順に広がったという経過である。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道記録：3AC の運用資産と借入の構造、Celsius の出金一時停止（2022年6月12日）、Voyager の融資回収と出金停止（2022年6月下旬〜7月1日）</li>
+      <li>裁判所の判断：英領バージン諸島の裁判所による清算命令（2022年6月27日）</li>
+      <li>前号記録：LUNA・UST 崩壊（2022年5月、Binance 日足）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
