@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第5号：コロナショック（2020年3月）| Crypto Signal Archive">
+  <meta property="og:description" content="2020年3月12日、米国株の急落と同じ日に BTC は1日で −39.5%。Binance日足の実測と報道記録から、その3日間と1年後を辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/covid.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/covid-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第5号：コロナショック（2020年3月）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .chart-card {
+      margin: 36px 0;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: #fcfcfd;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 005 / 2020.03</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 005 &mdash; Market Crash &amp; Macro Shock</div>
+    <h1>コロナショック：米国株の急落と同じ日に −39.5%（2020年3月）</h1>
+    <p class="lead">
+      2020年3月12日、新型コロナウイルスの世界的な拡大を受けて米国株が急落した。同じ日、ビットコインは始値 <span class="mono">$7,934.58</span> から終値 <span class="mono">$4,800.00</span> まで、1日で <span class="mono">−39.5%</span> 下がった。Binance の日足（2017年以降）で、1日の下落としては最大の記録である。<br>
+      この号の価格は Binance の日足（BTCUSDT・UTC）で実測した。その3日間と、1年後の数字を、報道と公的な記録から辿る。
+    </p>
+    <figure class="hero-figure">
+      <img src="covid-hero.png" alt="BTC/USD の2020年2月24日から3月20日までの日足ローソク足チャートと、3月12日に1日で約39.5%下落したことを示す数字">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第5号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）と、同じ時期の米国株式市場</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2020年3月9日の米国株の急落、3月11日の WHO によるパンデミック宣言、3月12日の米国株の再急落</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">3月12日 始値 $7,934.58 → 終値 $4,800.00（Binance 日足・UTC）＝ −39.5%</div>
+        <div class="spec-label">日中安値</div>
+        <div class="spec-value">3月12日 $4,410.00、3月13日 $3,782.13（Binance 日足・UTC）</div>
+        <div class="spec-label">1年後</div>
+        <div class="spec-value">2021年3月12日 終値 $57,221.72（Binance 日足・UTC）</div>
+      </div>
+    </section>
+
+    <h2>第1章：下落の前（3月に入ってから、株安の週へ）</h2>
+    <p>
+      2020年2月、新型コロナウイルスの感染は中国から世界各地へ広がり始めた。ビットコインは2月下旬から3月上旬まで、2月24日から3月5日までの Binance 日足では、日中安値の最も低い値が $8,411、高値は最も高い値が $9,990 だった。世界の株式市場が注目を集め始めたのは、この時期である。
+    </p>
+    <p>
+      3月9日、米国株は大きく下げ、株価指数の取引が開始直後に一時停止（サーキットブレーカー）された。ビットコインも同じ日の日中に <span class="mono">$7,632.01</span> まで下げたが、終値は <span class="mono">$7,929.87</span> で、この時点ではまだ株式ほどの崩れ方ではなかった。
+    </p>
+    <p>
+      3月11日、WHO（世界保健機関）は新型コロナウイルス感染症のパンデミック（世界的な大流行）を宣言した。翌12日、市場は、この宣言を受けた売りをさらに強めることになる。
+    </p>
+
+    <h2>第2章：市場の側の出来事（3月12日、強制決済の連鎖）</h2>
+    <p>
+      3月12日、米国株は再び大きく下落した。取引の開始直後、株価指数の先物も下限まで下がり、取引が一時停止された。
+    </p>
+    <p>
+      暗号資産市場でも、借入を使って買っていた参加者の強制決済（ロスカット）が連鎖したと報じられた。価格が下がると担保が足りなくなった取引が自動で決済され、その売りがさらに価格を押し下げる。一部の取引所では、接続の遅延や注文の遅れも報じられた。
+    </p>
+    <p>
+      分散型金融（DeFi）の仕組みでも、影響が出た。代表的な貸付プロトコルの一つ MakerDAO では、担保の清算オークションにほとんど入札が入らず、一部の担保が 0 DAI で落札される事態が起きたと報じられた。損失は数百万ドル規模とされ、この日は「Black Thursday（暗黒の木曜日）」と呼ばれた。
+    </p>
+
+    <h2>第3章：ユーザー側の視点（日足が刻んだ、3日間）</h2>
+    <p>
+      Binance の日足（UTC）で3月8日から14日を追うと、下落と戻りの幅が分かる。下の表は、この号の記録に使った日付だけを抜き出したものである。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>BTC 日中安値</th>
+            <th>BTC 終値</th>
+            <th>出来事（報道・公的記録ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">3/8</td>
+            <td class="price-cell price-drop">$8,000.00</td>
+            <td class="price-cell">$8,033.31</td>
+            <td>3月上旬の株安の中で、日中安値が $8,000 まで下がる</td>
+          </tr>
+          <tr>
+            <td class="mono">3/9</td>
+            <td class="price-cell price-drop">$7,632.01</td>
+            <td class="price-cell">$7,929.87</td>
+            <td>米国株の急落。株価指数の取引が一時停止（サーキットブレーカー）</td>
+          </tr>
+          <tr>
+            <td class="mono">3/12</td>
+            <td class="price-cell price-drop">$4,410.00</td>
+            <td class="price-cell">$4,800.00</td>
+            <td>米国株の再急落。強制決済の連鎖が報じられる。始値 $7,934.58 → 終値 −39.5%</td>
+          </tr>
+          <tr>
+            <td class="mono">3/13</td>
+            <td class="price-cell price-drop">$3,782.13</td>
+            <td class="price-cell">$5,578.60</td>
+            <td>この号の期間で最も低い日中安値。終値は前日から約16%戻した</td>
+          </tr>
+          <tr>
+            <td class="mono">3/14</td>
+            <td class="price-cell">$5,055.13</td>
+            <td class="price-cell">$5,172.06</td>
+            <td>戻りの後、$5,000 台で値動きが落ち着く</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      3月12日の「−39.5%」は、始値から終値までの比較である。日中の最安値 <span class="mono">$4,410.00</span> は始値から見ると約 <span class="mono">−44.4%</span> の位置にあった。ただし、日足の終値で比べると、この日の下落率は <span class="mono">−39.5%</span> になる。
+    </p>
+    <p>
+      翌3月13日の日中安値 <span class="mono">$3,782.13</span> は、この号の期間でもっとも低い値である。同日の終値は <span class="mono">$5,578.60</span> で、前日の終値 <span class="mono">$4,800.00</span> から約16%戻した。一日の中で大きく振れ、その後に戻ったことも、この日の記録の一部である。
+    </p>
+
+    <h2>第4章：その後（1年後の数字と、その後の市場）</h2>
+    <p>
+      1年後の2021年3月12日の終値は <span class="mono">$57,221.72</span>（Binance 日足）だった。2020年3月12日の終値 <span class="mono">$4,800.00</span> と比べると、約11.9倍である。
+    </p>
+    <p>
+      この間には、2020年5月のビットコインの半減期、各国の金融緩和、機関投資家による資金の流入などの要因が重なったと報じられている。どの要因がどれだけ効いたかは、この記録では判定しない。確かなのは、3月12日の終値が、その後の1年の出発点だったという事実である。
+    </p>
+
+    <h2>第5章：歴史的な位置づけ（前号 Mt.Gox とのあいだ）</h2>
+    <p>
+      前号の Mt.Gox（2014年）は、取引所そのものの信用が崩れた出来事だった。コロナショックは、取引所も暗号資産の仕組みも壊れていない中で、世界の株式市場と同じ方向へ大きく動いた出来事である。ビットコインが株と同じように売られた局面として、多くの人が初めて意識したと言われる。
+    </p>
+    <p>
+      「1日の下落で最大」という数字は、値動きの大きさを一つの記録にまとめたものである。ただ、それは同時に、この時期の複雑な出来事を一つの数字で要約するという限界も持つ。この記録では、数字の取得元と期間をそのまま示し、評価や予想は加えない。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・2017年8月以降・UTC）：本記事の価格・日付はすべてこの実測値に基づく</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道記録：WHO のパンデミック宣言（2020年3月11日）、米国株の急落と取引の一時停止（3月9日・3月12日）、暗号資産市場の強制決済の連鎖、MakerDAO の清算オークション（「Black Thursday」）</li>
+      <li>前号記録：Mt.Gox 破綻（Bitstamp 日足、2014年2月）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>

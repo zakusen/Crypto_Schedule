@@ -1046,3 +1046,6 @@ v389 (2026-12-08)
 v390 (2026-12-08)
 - 「暗号資産の歴史図書館」第4号 Mt.Gox 破綻（2014年2月）の読み物を追加（public/archive/mtgox.html・mtgox-hero.png）。書棚 public/archive/index.html に第4号を追加。価格・日付は Bitstamp 日足（BTCUSD・UTC）の実測値のみ（2014年はBinance日足なし）、ロゴは Wikimedia Commons。
 - Worker版数を `2026-12-08-v390` に更新。
+v391 (2026-12-09)
+- 「暗号資産の歴史図書館」第5号 コロナショック（2020年3月12日）の読み物を追加（public/archive/covid.html・covid-hero.png）。書棚 public/archive/index.html に第5号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値のみ、ロゴは CoinGecko。
+- Worker版数を `2026-12-09-v391` に更新。
