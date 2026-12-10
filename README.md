@@ -1055,3 +1055,6 @@ v392 (2026-12-09)
 v393 (2026-12-10)
 - 「暗号資産の歴史図書館」第7号 中国マイニング禁止（2021年4月〜6月）の読み物を追加（public/archive/china.html・china-hero.png）。書棚 public/archive/index.html に第7号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値、推定ハッシュレートは mempool.space の日次データ（7日平均）、ロゴは CoinGecko（BTC）。
 - Worker版数を `2026-12-10-v393` に更新。
+v394 (2026-12-10)
+- 「暗号資産の歴史図書館」第8号 The DAO ハッキング（2016年6月）の読み物を追加（public/archive/dao.html・dao-hero.png）。書棚 public/archive/index.html に第8号を追加。価格・日付は Bitfinex 日足（ETHUSD・UTC）の実測値、ロゴは CoinGecko（ETH）。攻撃の経緯・約360万ETHの流出量・ハードフォークは報道・公開情報ベース（本文で明記）。
+- Worker版数を `2026-12-10-v394` に更新。

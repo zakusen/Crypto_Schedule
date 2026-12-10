@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第8号：The DAO ハッキング（2016年）| Crypto Signal Archive">
+  <meta property="og:description" content="2016年6月、分散型の投資組織 The DAO から約360万ETHが流出し、ETHは6月16日の終値 $20.697 から6月18日の安値 $10.133 まで −51.0%。Bitfinex日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/dao.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/dao-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第8号：The DAO ハッキング（2016年）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 008 / 2016.06</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 008 &mdash; Smart Contract Exploit &amp; Chain Split</div>
+    <h1>The DAO ハッキング：約360万ETHが流出し、ETHは2日で半分になった（2016年）</h1>
+    <p class="lead">
+      2016年6月17日、分散型の投資組織 The DAO のスマートコントラクトの欠陥を突かれ、約360万ETHが別の口座へ移された（報道ベース）。Bitfinex の日足では、6月16日の終値 <span class="mono">$20.697</span> から6月18日の日中安値 <span class="mono">$10.133</span> まで <span class="mono">−51.0%</span> 下がった。この号は、攻撃の前後の値動きと、その後のハードフォークまでを辿る。<br>
+      価格は Bitfinex の日足（ETHUSD・UTC）で実測した。2016年の Bitfinex は取引量が少なく、他の取引所とは価格に差があり得る。攻撃の経緯と処理の中身は報道ベースで、それぞれの本文で明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="dao-hero.png" alt="ETH/USD の2016年6月1日から30日までの日足ローソク足チャートと、6月16日の終値から6月18日の安値までの下落率 −51.0% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第8号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">イーサリアム（ETH）と、その上で動いた分散型の投資組織 The DAO</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2016年6月17日の不正な資金移動、6月下旬の価格の続落、7月20日前後のハードフォーク（報道・公開情報ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">6月16日 終値 $20.697 → 6月18日 日中安値 $10.133（Bitfinex 日足・UTC）＝ −51.0%</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">6月1日〜7月31日の日足。期間中の最安は7月5日の日中安値 $9.353（6月16日終値比 −54.8%）</div>
+      </div>
+    </section>
+
+    <h2>第1章：The DAO とは（2016年4〜5月）</h2>
+    <p>
+      The DAO は、イーサリアムのスマートコントラクトで動く投資の仕組みだった。管理者を置かず、出資者の投票で投資先を決めるという設計が特徴として語られた。2016年4月末から5月にかけて、出資者はETHを送金して参加した。報道では、集まった資金は1,000万ETHを超え、当時の金額で約1億5,000万ドル規模と伝えられた。
+    </p>
+    <p>
+      この仕組みの中心は、スマートコントラクトのコードだった。一度書き込まれたコードは、設計どおりに自動で動く。その一方で、コードに欠陥があれば、資金もそのまま動いてしまう。The DAO はこの両面を、初めて大きく試された例とされている。
+    </p>
+
+    <h2>第2章：6月の上昇（6月1日〜16日）</h2>
+    <p>
+      攻撃の前、ETH は上がっていた。Bitfinex の日足で見ると、6月1日の始値は <span class="mono">$14.131</span>、6月14日には日中高値 <span class="mono">$19.41</span>、6月16日の終値は <span class="mono">$20.697</span> だった。1日の始値から6月16日の終値までは、およそ +46.5% の上昇になる。
+    </p>
+    <p>
+      この上昇の理由は、この記録では特定しない。The DAO への資金の集中が、この期間の価格に影響したという見方は報じられたが、因果は確認できていない。確かめられるのは、6月16日までに ETH が高い水準にあったという事実である。
+    </p>
+
+    <h2>第3章：6月17日（攻撃と −25.6%）</h2>
+    <p>
+      6月17日、The DAO のコードの欠陥が悪用された。報道では、資金を別の口座へ分ける処理を繰り返し呼び出す形で、約360万ETHが攻撃者が管理する子の組織へ移されたとされる。これは当時の The DAO の預かり資産の約3分の1にあたる（報道ベース）。
+    </p>
+    <p>
+      同じ日の Bitfinex の日足は、始値 <span class="mono">$20.747</span> から終値 <span class="mono">$15.429</span> まで、1日で <span class="mono">−25.6%</span> 下がった。日中安値は <span class="mono">$11.51</span>、日中高値は <span class="mono">$21.69</span> で、同じ日のなかで大きく振れた。出来高は、この期間で最も大きかった。
+    </p>
+
+    <h2>第4章：6月18日〜7月（続落と、ハードフォーク）</h2>
+    <p>
+      6月18日、ETH は始値 <span class="mono">$15.43</span> から終値 <span class="mono">$11.30</span> まで下げ、日中安値 <span class="mono">$10.133</span> を付けた。ここまでの2日間で、6月16日の終値から半分以下になった。この号の主な数字は、この2日間の下落である。
+    </p>
+    <p>
+      その後も値動きは荒かった。6月28日には始値 <span class="mono">$14.043</span> から終値 <span class="mono">$12.114</span>（−13.7%）へ下げた。7月5日には日中安値 <span class="mono">$9.353</span> を付け、この号で確かめた期間の最安値になった。6月16日の終値からは −54.8% である。
+    </p>
+    <p>
+      The DAO の資金の扱いは、コミュニティの投票で決まった。資金を取り戻すために、チェーンの履歴を過去の時点に戻すハードフォークが提案され、2016年7月20日前後に実行された（報道・公開情報ベース）。このとき、履歴の書き換えに賛成したチェーンが Ethereum（ETH）として続き、変更に従わずに元のチェーンを続けた側は Ethereum Classic（ETC）として残った。7月20日の Bitfinex の日足は、始値 <span class="mono">$11.615</span> から終値 <span class="mono">$12.451</span> だった。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>出来事（報道・公開情報）</th>
+            <th>ETH 価格（Bitfinex 日足）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">6/16</td>
+            <td>攻撃の前日。この号の基準となる終値</td>
+            <td class="price-cell">終値 $20.697（日中高値 $21.10）</td>
+          </tr>
+          <tr>
+            <td class="mono">6/17</td>
+            <td>資金の不正な移動が起きた日</td>
+            <td class="price-cell price-drop">始値 $20.747 → 終値 $15.429（−25.6%）、安値 $11.51</td>
+          </tr>
+          <tr>
+            <td class="mono">6/18</td>
+            <td>2日間の安値を付けた日</td>
+            <td class="price-cell price-drop">終値 $11.30、安値 $10.133（6/16終値比 −51.0%）</td>
+          </tr>
+          <tr>
+            <td class="mono">6/28</td>
+            <td>一日で −13.7% の下落</td>
+            <td class="price-cell">始値 $14.043 → 終値 $12.114</td>
+          </tr>
+          <tr>
+            <td class="mono">7/5</td>
+            <td>この号の期間の最安値</td>
+            <td class="price-cell price-drop">安値 $9.353（6/16終値比 −54.8%）</td>
+          </tr>
+          <tr>
+            <td class="mono">7/20</td>
+            <td>ハードフォークの実行（前後）</td>
+            <td class="price-cell">始値 $11.615 → 終値 $12.451</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第5章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Bitfinex の日足の数字である。6月16日の終値 $20.697 から6月18日の安値 $10.133 までの −51.0%、6月17日の −25.6%、そして7月5日の安値 $9.353 である。2016年当時の Bitfinex の板は薄く、他の取引所の価格とは差がある。ほかの取引所の日足で同じ数字を確かめた場合、結果は変わり得る。
+    </p>
+    <p>
+      一方、攻撃の手口、盗まれた量（約360万ETH）、ハードフォークの実行日などは報道と公開情報に基づく。この記録では、それぞれを独立した一次資料で照合したとは言えないため、本文の中で報道ベースと区別して書いた。
+    </p>
+
+    <h2>第6章：歴史的な位置づけ（前後の号との関係）</h2>
+    <p>
+      前の号（第7号）の中国マイニング禁止は、市場の外側にある政策が価格を動かした例だった。この号の The DAO は、ほとんど逆の性質を持つ。市場の外ではなく、仕組みの内側にあった欠陥が、資金と価格を動かした例である。
+    </p>
+    <p>
+      The DAO の出来事は、後の時代の「スマートコントラクトの監査」や「コードは法であるのか」という議論の出発点としてしばしば挙げられる。ただし、その評価は立場によって分かれる。この記録は、評価を下さず、起きたことと数字を並べることに限る。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Bitfinex 日足データ（ETHUSD・UTC）：本記事の価格・日付はすべてこの実測値に基づく。2016年の板は薄く、取引所間で差がありうる</li>
+      <li>CoinGecko（Ethereum のロゴ）</li>
+      <li>報道・公開情報：The DAO の資金集め（2016年4〜5月）、2016年6月17日の不正な資金移動（約360万ETH、報道ベース）、2016年7月20日前後のハードフォーク（ETH と ETC の分岐）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
