@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第7号：中国マイニング禁止（2021年）| Crypto Signal Archive">
+  <meta property="og:description" content="2021年5月〜6月、中国が採掘と取引の取り締まりを強め、BTCは4月14日の高値 $64,854 から6月22日の安値 $28,805 まで −55.6%。Binance日足と推定ハッシュレートで辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/china.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/china-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第7号：中国マイニング禁止（2021年）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 007 / 2021.06</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 007 &mdash; Mining Crackdown &amp; Market Shock</div>
+    <h1>中国マイニング禁止：採掘と取引の取り締まりの中で、BTCは半分になった（2021年）</h1>
+    <p class="lead">
+      2021年5月、中国の当局が暗号資産のマイニング（採掘）と取引の取り締まりを強める方針を示した。BTC は4月14日の日中高値 <span class="mono">$64,854</span> から、6月22日の日中安値 <span class="mono">$28,805</span> まで <span class="mono">−55.6%</span> 下がった。Binance の日足で実測した数字を軸に、その間の出来事と、推定されたハッシュレートの動きを辿る。<br>
+      この号の価格は Binance の日足（BTCUSDT・UTC）で実測した。取り締まりの中身や各地の措置は報道ベースであり、それぞれの本文で明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="china-hero.png" alt="BTC/USD の2021年4月14日から6月30日までの日足ローソク足チャートと、4月14日の高値から6月22日の安値までの下落率 −55.6% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第7号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）と、そのマイニング（採掘）の基盤</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2021年5月12日のテスラによる支払い停止の発表、5月21日の中国当局の取り締まり方針、6月の地方でのマイニング停止の相次ぎ</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">4月14日 日中高値 $64,854 → 6月22日 日中安値 $28,805（Binance 日足・UTC）＝ −55.6%</div>
+        <div class="spec-label">推定ハッシュレート</div>
+        <div class="spec-value">7日平均で 5月3日〜9日 約177.6 EH/s → 6月21日〜27日 約100.0 EH/s（mempool.space 推定値）＝ −43.7%</div>
+      </div>
+    </section>
+
+    <h2>第1章：採掘の集中（2021年春）</h2>
+    <p>
+      ビットコインは、膨大な計算を競うマイニングによって取引を確定させる。この計算を担う機器（マイナー）が多く集まっていたのが、中国の一部の地域だった。水力発電などの安い電力が使えたことが理由として報じられていた。
+    </p>
+    <p>
+      2021年の春、BTC は $60,000 を超える水準まで上がった。4月14日、Binance の日足では日中高値 $64,854 を付けた。その後も相場は揉み合い、ネットワーク全体の計算能力（ハッシュレート）は4月初めの7日平均で約165 EH/s、5月初めには約174 EH/s の水準にあった。
+    </p>
+
+    <h2>第2章：5月12日（テスラの発表と −12.4%）</h2>
+    <p>
+      5月12日、米テスラのイーロン・マスク氏は、環境負荷への懸念を理由に、ビットコインでの車両の購入を受け付けないと発表した。この発表は報道された。同じ日、BTC は始値 <span class="mono">$56,670.02</span> から終値 <span class="mono">$49,631.32</span> まで、1日で <span class="mono">−12.4%</span> 下がった。
+    </p>
+    <p>
+      5月19日には、日中安値 <span class="mono">$30,000.00</span> まで下げた。始値 $42,849.78、終値 $36,690.09（−14.4%）。大きな強制決済が重なったと報じられたが、この記録では原因を一つに特定しない。
+    </p>
+
+    <h2>第3章：5月21日（取り締まりの方針）</h2>
+    <p>
+      5月21日、中国の国務院の金融安定発展委員会は、ビットコインのマイニングと取引の取り締まりを強める方針を示した。当局の声明として報じられた。同じ日の Binance の日足は、始値 <span class="mono">$40,525.39</span> から終値 <span class="mono">$37,252.01</span>（−8.1%）だった。
+    </p>
+    <p>
+      その後も BTC は戻りきらず、5月23日には日中安値 <span class="mono">$31,111.01</span> を付けた。中国の金融機関が暗号資産の関連サービスを控えるよう求められたと、その前後に報じられている。
+    </p>
+
+    <h2>第4章：6月（地方でのマイニング停止）</h2>
+    <p>
+      6月に入ると、四川省や内モンゴル自治区など、マイニングが多く行われていた地域で、施設の停止や電力供給の制限が相次いだと報じられた。これも報道ベースであり、各地の詳しい措置は、この記録では確認できた範囲に限る。
+    </p>
+    <p>
+      6月21日、BTC は始値 <span class="mono">$35,600.17</span> から終値 <span class="mono">$31,608.93</span>（−11.2%）へ下げた。翌22日、日中安値 <span class="mono">$28,805.00</span> を付け、この号の期間の最安値になった。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>期間（UTC）</th>
+            <th>BTC 価格（Binance 日足）</th>
+            <th>推定ハッシュレート（7日平均）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">4/1〜4/7</td>
+            <td class="price-cell">4月14日の高値 $64,854 の前の週</td>
+            <td class="price-cell">約164.7 EH/s</td>
+          </tr>
+          <tr>
+            <td class="mono">5/3〜5/9</td>
+            <td class="price-cell">5/12 の −12.4% の直前</td>
+            <td class="price-cell">約177.6 EH/s</td>
+          </tr>
+          <tr>
+            <td class="mono">6/1〜6/7</td>
+            <td class="price-cell">6/1 始値 $37,253.82</td>
+            <td class="price-cell">約150.6 EH/s</td>
+          </tr>
+          <tr>
+            <td class="mono">6/21〜6/27</td>
+            <td class="price-cell price-drop">6/22 日中安値 $28,805.00</td>
+            <td class="price-cell price-drop">約100.0 EH/s（5月初めより −43.7%）</td>
+          </tr>
+          <tr>
+            <td class="mono">7/1〜7/7</td>
+            <td class="price-cell">この表では価格を集計していない</td>
+            <td class="price-cell">約92.5 EH/s</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      ハッシュレートは日ごとに振れるため、この表では7日平均で比べた。推定値は mempool.space の日次データから計算したもので、各社の推計とは違いが出る場合がある。ハッシュレートの下落が価格の下落と同じ時期に起きたことは確認できるが、どちらが原因かは、この記録では断定しない。
+    </p>
+
+    <h2>第5章：その後（9月の全面禁止と、この記録の範囲）</h2>
+    <p>
+      2021年9月、中国人民銀行などは、暗号資産の取引とそれに関わるサービスを全面的に違法とする方針を発表したと報じられた。この記録では、2021年9月以降の価格や計算能力の数字は確認していないため、本文では扱わない。
+    </p>
+    <p>
+      この号で確かめたのは、2021年4月から7月初めまでの価格とハッシュレートの推移である。取り締まりの発表と、地方での停止の報道が続いた時期に、BTC は高値から半分以下になり、計算能力の見積もりは約4割減った。
+    </p>
+
+    <h2>第6章：歴史的な位置づけ（前後の号との関係）</h2>
+    <p>
+      前の号（第6号）の 3AC 破綻は、2022年6月の出来事である。この号は、それより1年前、同じ「崩壊・暴落」の系譜の中で、暗号資産の供給側（採掘）に政策の力が及んだ時期を扱う。2つの号は、市場の外側の事情が価格を大きく動かした例として並べて読める。
+    </p>
+    <p>
+      ただし、この記録は政策の是非を評価しない。報道と、Binance の日足・推定ハッシュレートで確認できた数字を並べることに限る。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく</li>
+      <li>mempool.space の推定ハッシュレート（日次データ・7日平均で計算）</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道記録：テスラのビットコイン決済停止の発表（2021年5月12日）、中国国務院の金融安定発展委員会による取り締まり方針（2021年5月21日）、地方でのマイニング停止の相次ぎ（2021年6月）、中国人民銀行などの全面禁止の方針（2021年9月）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>

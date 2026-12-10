@@ -1052,3 +1052,6 @@ v391 (2026-12-09)
 v392 (2026-12-09)
 - 「暗号資産の歴史図書館」第6号 3AC 破綻（2022年6月）の読み物を追加（public/archive/3ac.html・3ac-hero.png）。書棚 public/archive/index.html に第6号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値のみ、ロゴは CoinGecko（BTC）。
 - Worker版数を `2026-12-09-v392` に更新。
+v393 (2026-12-10)
+- 「暗号資産の歴史図書館」第7号 中国マイニング禁止（2021年4月〜6月）の読み物を追加（public/archive/china.html・china-hero.png）。書棚 public/archive/index.html に第7号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値、推定ハッシュレートは mempool.space の日次データ（7日平均）、ロゴは CoinGecko（BTC）。
+- Worker版数を `2026-12-10-v393` に更新。
