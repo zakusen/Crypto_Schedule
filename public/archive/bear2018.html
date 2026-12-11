@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第9号：2018年の暴落（2017〜2018年）| Crypto Signal Archive">
+  <meta property="og:description" content="2017年12月17日の高値 $19,798.68 から、2018年12月15日の安値 $3,156.26 まで −84.1%。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/bear2018.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/bear2018-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第9号：2018年の暴落（2017〜2018年）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 009 / 2017.12〜2018.12</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 009 &mdash; Bear Market &amp; One-Year Decline</div>
+    <h1>2018年の暴落：BTCは高値から1年で −84.1%（2017〜2018年）</h1>
+    <p class="lead">
+      2017年12月17日、BTC は Binance の日足で高値 <span class="mono">$19,798.68</span> を付けた。1年後の2018年12月15日、安値は <span class="mono">$3,156.26</span> だった。その差は <span class="mono">−84.1%</span>。この号は、1日単位で見れば大きく振れた下落が、1年の長い下落としてどう続いたかを日足で辿る。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道ベースの出来事は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="bear2018-hero.png" alt="BTC/USD の2017年12月から2018年12月までの日足ローソク足チャートと、12月17日の高値 $19,798.68 から12月15日の安値 $3,156.26 までの −84.1% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第9号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2017年12月の高値から、2018年12月の安値まで</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2017年12月の先物取引の開始と高値、2018年1月の大きな下落、2018年11〜12月の安値への下落（報道・公開情報ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2017年12月17日 高値 $19,798.68 → 2018年12月15日 安値 $3,156.26（Binance 日足・UTC）＝ −84.1%</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">2017年12月1日〜2018年12月28日の日足。この期間の1日の最大の下落は、2018年1月16日の −19.3%（始値 $13,500.00 → 終値 $10,900.00）</div>
+      </div>
+    </section>
+
+    <h2>第1章：2017年12月の高値（12月1日〜17日）</h2>
+    <p>
+      2017年12月の初めの BTC は、$10,000 前後で推移していた。Binance の日足で見ると、12月1日の始値は <span class="mono">$9,837.00</span> だった。12月7日には1日で <span class="mono">+22.6%</span>（始値 $13,541.01 → 終値 $16,599.00）上がり、12月17日には日中高値 <span class="mono">$19,798.68</span> を付けた。この号の起点は、この高値である。
+    </p>
+    <p>
+      この時期、米国の取引所で BTC の先物取引が始まった。Cboe が12月10日、CME が12月18日に先物の取引を開始したと報じられた（報道ベース）。この号は、先物の開始が価格を押し上げたかどうかを断定しない。確かめられるのは、高値の後に価格が下がり始めたという日足の並びである。12月19日の終値は $17,295.20 で、1日の下落は <span class="mono">−8.3%</span> だった。
+    </p>
+
+    <h2>第2章：2018年1月（1日で −19.3%）</h2>
+    <p>
+      2018年1月16日、BTC の日足は始値 <span class="mono">$13,500.00</span> から終値 <span class="mono">$10,900.00</span> まで、1日で <span class="mono">−19.3%</span> 下がった。日中安値は <span class="mono">$9,035.00</span> で、始値からは <span class="mono">−33.1%</span> になる。この期間で最も大きな1日の下落である。
+    </p>
+    <p>
+      1月の前半から中旬にかけては、韓国での取引規制を巡る報道が相次いだとされる（報道ベース）。日足では、1月8日に −8.1%、11日に −11.4%（始値 $14,940.00 → 終値 $13,238.78）と下がり、16日の −19.3% へ続いた。ただし、1月16日の下落の原因を一つに特定できる根拠は、この記録にはない。確かめられるのは、9日間に大きな下落が3度重なったという数字である。
+    </p>
+
+    <h2>第3章：2月〜3月（戻りと、再びの下落）</h2>
+    <p>
+      2月5日、BTC は始値 <span class="mono">$8,179.99</span> から終値 <span class="mono">$6,939.99</span> まで <span class="mono">−15.2%</span> 下がり、日中安値 <span class="mono">$6,625.00</span> を付けた。その後、2月17日には終値 $11,039.55、20日には終値 $11,200.99 まで戻した。しかし22日には終値 $9,811.04（1日で −6.0%）へ下がり、戻りは続かなかった。
+    </p>
+    <p>
+      3月に入っても下落は続いた。3月5日の終値は $11,454.00 だったが、3月8日の終値は $9,271.64 で、3日間で約 <span class="mono">−19.1%</span> である。3月中旬から末にかけて、日足の終値は $6,840〜$8,910 の間で動いた。
+    </p>
+
+    <h2>第4章：2018年4〜10月（$6,000 台から $10,000 近辺の値動き）</h2>
+    <p>
+      4月から10月にかけて、BTC はおおむね $6,000〜$10,000 の幅で動いた。4月12日には <span class="mono">+13.9%</span>（始値 $6,953.78 → 終値 $7,923.00）と大きく上がった。一方で、6月10日には <span class="mono">−9.7%</span>、6月22日には <span class="mono">−10.0%</span>（始値 $6,717.69 → 終値 $6,045.00）と下がった。
+    </p>
+    <p>
+      10月15日には日中高値 $7,680.00 を付けたが、終値は $6,752.50 だった。この記録では、相場の見通しには踏み込まない。
+    </p>
+
+    <h2>第5章：2018年11〜12月（安値へ）</h2>
+    <p>
+      11月14日には <span class="mono">−8.3%</span>（始値 $6,458.98 → 終値 $5,922.41）、11月19日には <span class="mono">−13.3%</span>（始値 $5,661.94 → 終値 $4,910.03）、11月24日には <span class="mono">−10.9%</span>（始値 $4,415.63 → 終値 $3,932.44）と、大きな下落が続いた。11月24日の終値で、BTC は $4,000 を割った。
+    </p>
+    <p>
+      12月15日、日中安値 <span class="mono">$3,156.26</span> を付けた。これは2017年12月17日の高値 $19,798.68 から <span class="mono">−84.1%</span> の位置である。12月20日には1日で <span class="mono">+10.6%</span> 戻したが、12月28日の終値は $3,839.26 で、この記録の期間の最後の値となった。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>出来事（報道・公開情報）</th>
+            <th>BTC 価格（Binance 日足）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2017/12/7</td>
+            <td>1日で大きく上がった日</td>
+            <td class="price-cell">始値 $13,541.01 → 終値 $16,599.00（+22.6%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2017/12/17</td>
+            <td>この号の起点（高値）</td>
+            <td class="price-cell">日中高値 $19,798.68</td>
+          </tr>
+          <tr>
+            <td class="mono">2018/1/16</td>
+            <td>この期間で最も大きな1日の下落</td>
+            <td class="price-cell price-drop">始値 $13,500.00 → 終値 $10,900.00（−19.3%）、安値 $9,035.00</td>
+          </tr>
+          <tr>
+            <td class="mono">2018/2/5</td>
+            <td>2月の大きな下落</td>
+            <td class="price-cell price-drop">始値 $8,179.99 → 終値 $6,939.99（−15.2%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2018/11/19</td>
+            <td>11月の大きな下落</td>
+            <td class="price-cell price-drop">始値 $5,661.94 → 終値 $4,910.03（−13.3%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2018/12/15</td>
+            <td>この号の終点（安値）</td>
+            <td class="price-cell price-drop">日中安値 $3,156.26（高値比 −84.1%）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第6章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。2017年12月17日の高値 $19,798.68 から2018年12月15日の安値 $3,156.26 までの −84.1%、2018年1月16日の −19.3%、2018年2月5日の −15.2%、そして2018年11月19日の −13.3% である。すべて UTC の日足で、取引所の集計方法に基づく。
+    </p>
+    <p>
+      一方、先物の開始日（Cboe の12月10日、CME の12月18日）や、1月の韓国の規制を巡る報道は、報道と公開情報に基づく。下落の原因を一つに決めることはこの記録ではしない。1日の下落と、先物の開始や規制の報道との関係は、確かめていない。
+    </p>
+
+    <h2>第7章：歴史的な位置づけ（前後の号との関係）</h2>
+    <p>
+      第5号のコロナショックは、1日の −39.5% という一撃の下落だった。第7号の中国マイニング禁止は、政策の発表が続く中で価格が半分になった例である。この号は、そのどちらとも違う。1日で見れば −19.3% が最大だが、高値から安値までの1年では −84.1% に積み重なった。一撃ではなく、長く続いた下落の例として読める。
+    </p>
+    <p>
+      この時期の下落は、「暗号資産の冬」と呼ばれることがある。ただし、呼び名は後から付けられたもので、この記録は呼び名の評価をしない。読むべきは、日足の並びと数字である。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく。2017年12月1日〜2018年12月28日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道・公開情報：Cboe（2017年12月10日）と CME（2017年12月18日）の BTC 先物の取引開始、2018年1月の韓国の取引規制を巡る報道（いずれも報道ベース）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>

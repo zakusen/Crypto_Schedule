@@ -1058,3 +1058,6 @@ v393 (2026-12-10)
 v394 (2026-12-10)
 - 「暗号資産の歴史図書館」第8号 The DAO ハッキング（2016年6月）の読み物を追加（public/archive/dao.html・dao-hero.png）。書棚 public/archive/index.html に第8号を追加。価格・日付は Bitfinex 日足（ETHUSD・UTC）の実測値、ロゴは CoinGecko（ETH）。攻撃の経緯・約360万ETHの流出量・ハードフォークは報道・公開情報ベース（本文で明記）。
 - Worker版数を `2026-12-10-v394` に更新。
+v395 (2026-12-11)
+- 「暗号資産の歴史図書館」第9号 2018年の暴落（2017年12月〜2018年12月）の読み物を追加（public/archive/bear2018.html・bear2018-hero.png）。書棚 public/archive/index.html に第9号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値、ロゴは CoinGecko（BTC）。先物の開始（Cboe・CME）と韓国の規制報道は報道ベース（本文で明記）。
+- Worker版数を `2026-12-11-v395` に更新。
