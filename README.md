@@ -1061,3 +1061,6 @@ v394 (2026-12-10)
 v395 (2026-12-11)
 - 「暗号資産の歴史図書館」第9号 2018年の暴落（2017年12月〜2018年12月）の読み物を追加（public/archive/bear2018.html・bear2018-hero.png）。書棚 public/archive/index.html に第9号を追加。価格・日付は Binance 日足（BTCUSDT・UTC）の実測値、ロゴは CoinGecko（BTC）。先物の開始（Cboe・CME）と韓国の規制報道は報道ベース（本文で明記）。
 - Worker版数を `2026-12-11-v395` に更新。
+v396 (2026-12-11)
+- 「暗号資産の歴史図書館」第10号 USDC デペッグ（2023年3月）の読み物を追加（public/archive/usdc.html・usdc-hero.png）。書棚 public/archive/index.html に第10号を追加。価格・日付は Binance 日足（USDCUSDT・UTC）の実測値（記録は2023年3月11日から）、ロゴは CoinGecko（USDC）。SVB の預金・Circle の公表・政府の発表・ペグ回復は報道・公開情報ベース（本文で明記）。
+- Worker版数を `2026-12-11-v396` に更新。

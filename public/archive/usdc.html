@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第10号：USDC デペッグ（2023年3月）| Crypto Signal Archive">
+  <meta property="og:description" content="2023年3月11日、USDC は Binance の日足で一時 $0.882 まで下落（始値 $1.000 から −11.8%）。SVB 破綻の週末の記録。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/usdc.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/usdc-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第10号：USDC デペッグ（2023年3月）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 010 / 2023.03</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 010 &mdash; Stablecoin Peg Break</div>
+    <h1>USDC デペッグ：SVB 破綻の週末、1ドルの裏付けが揺らいだ（2023年3月）</h1>
+    <p class="lead">
+      2023年3月11日（土）、1ドルに連動するはずのステーブルコイン USDC が、Binance の日足で一時 <span class="mono">$0.882</span> まで下がった。始値 <span class="mono">$1.000</span> からの下落は <span class="mono">−11.8%</span>。原因は、発行元の準備金の一部が破綻した銀行に預けられていたことだった。この号は、週末の3日間に何が起き、月曜にどう戻ったかを一次の数字と報道で辿る。<br>
+      価格は Binance の日足（USDCUSDT・UTC）で実測した。報道ベースの出来事は本文で明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="usdc-hero.png" alt="USDC/USDT の2023年3月11日から5月1日までの日足ローソク足と、3月11日の始値 $1.000 から安値 $0.882 までの −11.8% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第10号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">USD Coin（USDC）。米ドルと1対1で交換できると発行元が説明していたステーブルコイン</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2023年3月10日（金）の準備金の預け先の銀行の破綻、3月11日（土）の価格の下落、3月12日（日）の米当局の発表、3月13日（月）のペグの回復（報道ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2023年3月11日 始値 $1.000 → 日中安値 $0.882（Binance 日足・UTC）＝ −11.8%</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">Binance の USDCUSDT の日足は2023年3月11日から記録がある。それ以前の価格は、この記録では確かめられない（報道では3月10日までは1ドル近辺だったとされる）</div>
+      </div>
+    </section>
+
+    <h2>第1章：3月10日（金）、準備金の一部が銀行に預けられていた</h2>
+    <p>
+      USDC は、発行元 Circle が米ドルや米国債などを準備金として持ち、利用者が1枚あたり1ドルで引き換えられることを売りにしていた。その準備金の一部は、シリコンバレー銀行（SVB）に預けられていた。
+    </p>
+    <p>
+      3月10日、米当局が SVB を閉鎖した。同じ日、Circle は約33億ドルの USDC の準備金が SVB に残っていることを公表した。Circle の説明では、これは USDC の準備金全体の約8%にあたる。報道では、この公表のあと USDC の取引価格が1ドルから離れ始めたとされる。
+    </p>
+
+    <h2>第2章：3月11日（土）、Binance 日足で $0.882 まで下落</h2>
+    <p>
+      Binance の USDCUSDT の日足では、3月11日の始値は <span class="mono">$1.000</span>、日中安値は <span class="mono">$0.882</span>、終値は <span class="mono">$0.959</span> だった。始値から安値までは <span class="mono">−11.8%</span>、始値から終値までは <span class="mono">−4.1%</span> である。
+    </p>
+    <p>
+      安値の水準は取引所によって違っていた。報道では、同じ週末に「86セント」まで下がったとする記事もある（報道ベース）。この号では、取得できた Binance の日足の数字だけを使う。
+    </p>
+    <p>
+      同じ日、Circle は SVB に預けられた資金を取り戻せるかどうかが分からないと説明した。土曜は米国の銀行が休みで、USDC の米ドルへの交換も止まっていた。報道と Fed の分析では、この週末に新規の引き換えが止まったことが、売りの圧力を強めたとされる（報道・公開情報ベース）。
+    </p>
+
+    <h2>第3章：3月12日（日）、政府が預金の全額保護を発表</h2>
+    <p>
+      3月12日、米財務省、連邦準備制度理事会（Fed）、連邦預金保険公社（FDIC）が共同声明を出し、SVB の預金者は全員を保護すると発表した（報道ベース）。Circle は、SVB に預けられた資金が保護の対象になると説明した。この日の午後から、USDC の価格は持ち直し始めたと報じられている。
+    </p>
+
+    <h2>第4章：3月13日（月）、1ドルに戻る</h2>
+    <p>
+      3月13日、Circle は、SVB に預けられていた約33億ドルのリスクが取り除かれ、ドルへの連動が回復したと公表した（報道ベース）。報道では、USDC は月曜に1ドルを取り戻し、その後はほぼ1ドル近辺で推移した。Coinbase も USDC と米ドルの交換を再開した。
+    </p>
+    <p>
+      ただし、ペグが戻ったあとも、数日間は引き換えの申し込みが続いたと報じられている（報道ベース）。この号では、回復の速さと、その後も残った影響の両方を記録する。
+    </p>
+
+    <h2>第5章：この号で確かめたこと</h2>
+    <p>
+      この週末の下落は、ステーブルコインが「1ドル」であり続けるための裏付けが、どこに預けられているかに依存していたことを示す記録である。Binance の日足では、3月11日の安値 <span class="mono">$0.882</span> が、数字として確かめられる最も低い水準だった。
+    </p>
+    <p>
+      これは価格の予想ではない。3月13日以降の数字も、この号では扱わない。USDC の将来の価格についても、この記録から言えることはない。
+    </p>
+
+    <section class="sources">
+      <h2>出典一覧</h2>
+      <ul class="sources-list">
+        <li>Binance 日足データ（USDCUSDT・UTC）：本記事の価格・日付は、2023年3月11日から5月1日までの実測値に基づく。3月10日以前の記録はこの取得元にはない</li>
+        <li>CoinGecko（USDC のロゴ）</li>
+        <li>報道・公開情報：Fortune（2023年3月10日）・CoinDesk（2023年3月11日）による Circle の SVB 預金の公表、Circle（2023年3月13日）の声明「3.3 billion of USDC reserve risk removed, dollar de-peg closes」、米財務省・Fed・FDIC の共同声明（2023年3月12日）、Fed の分析ノート（2025年12月）の週末の引き換え停止に関する記述。いずれも報道・公開情報ベース</li>
+      </ul>
+    </section>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
