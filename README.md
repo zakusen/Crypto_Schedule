@@ -1064,3 +1064,6 @@ v395 (2026-12-11)
 v396 (2026-12-11)
 - 「暗号資産の歴史図書館」第10号 USDC デペッグ（2023年3月）の読み物を追加（public/archive/usdc.html・usdc-hero.png）。書棚 public/archive/index.html に第10号を追加。価格・日付は Binance 日足（USDCUSDT・UTC）の実測値（記録は2023年3月11日から）、ロゴは CoinGecko（USDC）。SVB の預金・Circle の公表・政府の発表・ペグ回復は報道・公開情報ベース（本文で明記）。
 - Worker版数を `2026-12-11-v396` に更新。
+v397 (2026-12-13)
+- トップ（PC版 public/index.html・スマホ版 public/classic.html）の上部に、書棚 `/archive/` への入口「暗号資産の歴史図書館」を1つ追加。ほかの表示は変更なし。
+- Worker版数を `2026-12-13-v397` に更新。
