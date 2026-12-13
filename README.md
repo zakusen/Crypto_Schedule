@@ -1067,3 +1067,6 @@ v396 (2026-12-11)
 v397 (2026-12-13)
 - トップ（PC版 public/index.html・スマホ版 public/classic.html）の上部に、書棚 `/archive/` への入口「暗号資産の歴史図書館」を1つ追加。ほかの表示は変更なし。
 - Worker版数を `2026-12-13-v397` に更新。
+v398 (2026-12-13)
+- `onthisday`（「同じ日・過去のBTC」自動投稿）の本文末尾に、プロフィールリンクから書棚・読み物へ案内する1行（形B：日本語「過去の暴落の読み物はプロフィールのリンクから。」／英語「Crypto crash archive in bio link.」）を追加し、`ensureBtcTags` 適用後も全3年分・タグ込みで `xlen <= 280` に収まるよう整理（`public/xpost-lib.js`・`tools/test_onthisday.mjs`）。
+- Worker版数を `2026-12-13-v398` に更新。

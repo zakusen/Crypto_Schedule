@@ -1391,7 +1391,7 @@ export function voice(P, lg, tags = '$BTC') {
   for (let nb = b.length; nb >= 0; nb--) { const x = mk(nb, 0); if (xlen(x) <= 280) return x; }
   return P.h;
 }
-// ---- v381: 同じ日の過去のBTC（onthisday）。2〜3年前の同じ月日の終値をいまと比べる。事実だけ。データが無い年は飛ばす ----
+// ---- v381→v398: 同じ日の過去のBTC（onthisday）。2〜3年前の同じ月日の終値をいまと比べる。事実だけ。末尾に書棚への案内1行（形B）を添える ----
 // yrs = [{y,px}](過去の同じ日の終値)、nowPx = 現在値。件数は yrs に合わせる(最大3)。返り値 null 時はデータ不足で出さない。
 export function onthisdayPost(yrs, nowPx, target = Date.now()) {
   const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
@@ -1399,19 +1399,29 @@ export function onthisdayPost(yrs, nowPx, target = Date.now()) {
   const build = (lang) => {
     const en = lang === 'en';
     const arrow = ' → ', nowWord = en ? 'now' : 'いま';
-    const same = en ? '(same date:' : '（同じ日付で';
+    const open = en ? ' (' : '（';
     const close = en ? '%)' : '％）';
-    const plus = en ? '+' : '＋', minus = en ? '−' : '−', pm = '±';
+    const plus = en ? '+' : '＋', minus = '−', pm = '±';
     const lines = [];
     for (const y of (yrs || [])) {
       if (!y || y.px == null || !(nowPx > 0)) continue;
       const p = pct(y.px, nowPx), d = p > 0 ? plus : p < 0 ? minus : pm;
       const age = en ? `${y.y} year${y.y === 1 ? '' : 's'} ago today` : `${y.y}年前の今日`;
-      lines.push(`・${age}: BTC ${usd(y.px)}${arrow}${nowWord} ${usd(nowPx)} ${same} ${d}${Math.abs(p).toFixed(2)}${close}`);
+      lines.push(`・${age}: BTC ${usd(y.px)}${arrow}${nowWord} ${usd(nowPx)}${open}${d}${Math.abs(p).toFixed(2)}${close}`);
     }
     if (!lines.length) return null;
-    const h = en ? `BTC on Dec ${day} vs the same date in past years.` : `BTC、${month}/${day}と同じ日付の過去比較。`;
-    return voice({ h, b: lines.slice(0, 3) }, lang, en ? '$BTC #Bitcoin #BTC' : '$BTC #ビットコイン #BTC');
+    const h = en ? `BTC on ${ME[month - 1]} ${day} vs the same date in past years.` : `BTC、${month}/${day}と同じ日付の過去比較。`;
+    const body = lines.slice(0, 3);
+    const tagLine = en ? '$BTC #Bitcoin #BTC' : '$BTC #ビットコイン #BTC';
+    const notes = en
+      ? ['Crypto crash archive in bio link.', 'Crash archive in bio link.']
+      : ['過去の暴落の読み物はプロフィールのリンクから。', '読み物はプロフィールのリンクから。'];
+    let note = notes[notes.length - 1];
+    for (const cand of notes) {
+      const probe = [h, '', ...body.map((x) => x.replace(/^\s*・\s*/, '')), '', cand, '', tagLine].join('\n');
+      if (xlen(probe) <= 280) { note = cand; break; }
+    }
+    return voice({ h, b: body, fact: note, tags: tagLine, minB: body.length }, lang, tagLine);
   };
   const ja = build('ja'), en = build('en');
   if (!ja || !en) return null;
