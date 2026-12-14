@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第11号：2021〜2022年の暴落（2021〜2022年）| Crypto Signal Archive">
+  <meta property="og:description" content="2021年11月10日の高値 $69,000 から、2022年11月21日の安値 $15,476 まで −77.6%。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/bear2022.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/bear2022-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第11号：2021〜2022年の暴落（2021〜2022年）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 011 / 2021.10〜2022.12</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 011 &mdash; Bear Market &amp; One-Year Decline</div>
+    <h1>2021〜2022年の暴落：BTCは高値から1年で −77.6%</h1>
+    <p class="lead">
+      2021年11月10日、BTC は Binance の日足で高値 <span class="mono">$69,000</span> を付けた。1年後の2022年11月21日、安値は <span class="mono">$15,476</span> だった。その差は <span class="mono">−77.6%</span>。この号は、1日の大きな下落が重なりながら、1年かけて価格がどう下がっていったかを日足で辿る。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道ベースの出来事は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="bear2022-hero.png" alt="BTC/USD の2021年10月から2022年12月までの日足ローソク足チャートと、11月10日の高値 $69,000 から11月21日の安値 $15,476 までの −77.6% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第11号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2021年11月の高値から、2022年11月の安値まで</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">2022年の米国の利上げ、5月の Luna・UST 崩壊、6月の 3AC・Celsius の問題、11月の FTX 破綻（報道・公開情報ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2021年11月10日 高値 $69,000 → 2022年11月21日 安値 $15,476（Binance 日足・UTC）＝ −77.6%</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">2021年10月1日〜2022年12月31日の日足。この期間の1日の最大の下落は、2022年6月13日の −15.4%（始値 $26,574.53 → 終値 $22,487.41）</div>
+      </div>
+    </section>
+
+    <h2>第1章：2021年11月の高値</h2>
+    <p>
+      2021年11月に入ると、BTC の終値は $60,900 台から $67,500 台の間で動いていた。Binance の日足で見ると、11月10日の日中高値 <span class="mono">$69,000</span> は、この記録の起点である。11月10日の始値は <span class="mono">$66,947.67</span>、終値は <span class="mono">$64,882.43</span> だった。高値を付けた後の価格は、日中安値 <span class="mono">$62,822.90</span> まで下がった。
+    </p>
+    <p>
+      高値から、価格は少しずつ下がり始める。ただし、この時点の下落は1日 −3% 前後の穏やかなものだった。大きな1日の下落は、まだ現れていない。
+    </p>
+
+    <h2>第2章：2022年1月〜5月（下落の始まりと、Luna の週）</h2>
+    <p>
+      2022年の年明けは、一時的な戻しと下落が交互に続いた。1月21日は始値 <span class="mono">$40,680.92</span> から終値 <span class="mono">$36,445.31</span> まで <span class="mono">−10.4%</span> 下がった。この日は、この号の期間で初めて1日 −10% を超えた日である。
+    </p>
+    <p>
+      3月、米国の中央銀行が利上げを始めたことが報じられた（報道ベース）。金利が上がる局面で、暗号資産を含むリスク資産が売られやすくなるという見方は、当時も広く語られた。この記録は、因果を断定しない。確かめられるのは、日足の数字である。
+    </p>
+    <p>
+      5月に入ると、Luna・UST の崩壊（前の号：<a href="/archive/luna">第2号</a>）が起きた。5月9日は始値 <span class="mono">$34,038.39</span> から終値 <span class="mono">$30,076.31</span> まで <span class="mono">−11.6%</span> 下がった。5月12日の日中安値は <span class="mono">$26,700.00</span> で、この週の下落は、高値からの下げ幅を一段広げた。
+    </p>
+
+    <h2>第3章：2022年6月（1日で −15.4%）</h2>
+    <p>
+      6月13日、BTC は始値 <span class="mono">$26,574.53</span> から終値 <span class="mono">$22,487.41</span> まで、1日で <span class="mono">−15.4%</span> 下がった。日中安値は <span class="mono">$21,925.77</span> である。この号の期間で、最も大きな1日の下落である。
+    </p>
+    <p>
+      この前後には、3AC（前の号：<a href="/archive/3ac">第6号</a>）の清算と、Celsius の出金停止が報じられた（報道ベース）。6月18日には日中安値 <span class="mono">$17,622.00</span> を付け、この時点で高値からの下落は <span class="mono">−74.5%</span> に達した。ただし、翌6月19日は <span class="mono">+8.5%</span>（終値 $20,574.00）と戻している。1日の下落の後に戻りが来ることは、この記録の数字でも確かめられる。
+    </p>
+
+    <h2>第4章：2022年7〜10月（戻りと、再びの下落）</h2>
+    <p>
+      7月と8月は、日中安値 $18,781 から日中高値 $25,211 の範囲で動いた。8月19日には <span class="mono">−10.2%</span>（始値 $23,191.45 → 終値 $20,834.39）と、再び大きく下がった。9月13日にも <span class="mono">−9.9%</span> の下落があり、9月と10月は、日中安値 $18,126 から日中高値 $22,799 の範囲で動いた。
+    </p>
+    <p>
+      この時期は、1日の大きな下落と小さな戻しが繰り返された。1つの日を見れば、相場の勢いは一方向ではない。この記録では、そこから先の見通しには踏み込まない。
+    </p>
+
+    <h2>第5章：2022年11月（FTX と、安値への下落）</h2>
+    <p>
+      11月8日、BTC は始値 <span class="mono">$20,590.67</span> から終値 <span class="mono">$18,547.23</span> まで <span class="mono">−9.9%</span> 下がった。翌11月9日は、始値 <span class="mono">$18,545.38</span> から終値 <span class="mono">$15,922.81</span> まで <span class="mono">−14.1%</span> と、さらに下がった。日中安値は <span class="mono">$15,588.00</span> である。2日間で見れば、11月8日の始値から11月9日の終値まで <span class="mono">−22.7%</span> になる。
+    </p>
+    <p>
+      この2日は、FTX の資金繰りを巡る報道と、その後の破綻（前の号：<a href="/archive/ftx">第3号</a>）の時期と重なる。報道ベースの出来事と、日足の数字は別々に記録する。この記録は、2日の下落の原因を一つに決めない。
+    </p>
+    <p>
+      11月21日、BTC は日中安値 <span class="mono">$15,476.00</span> を付けた。この日の始値は <span class="mono">$16,279.50</span>、終値は <span class="mono">$15,781.29</span> だった。この安値が、この記録の終点である。高値 $69,000 からは <span class="mono">−77.6%</span> の位置にある。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>出来事（報道・公開情報）</th>
+            <th>BTC 価格（Binance 日足）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2021/11/10</td>
+            <td>この号の起点（高値）</td>
+            <td class="price-cell">日中高値 $69,000.00</td>
+          </tr>
+          <tr>
+            <td class="mono">2022/1/21</td>
+            <td>年明けの大きな下落</td>
+            <td class="price-cell price-drop">始値 $40,680.92 → 終値 $36,445.31（−10.4%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2022/5/9</td>
+            <td>Luna・UST 崩壊の週</td>
+            <td class="price-cell price-drop">始値 $34,038.39 → 終値 $30,076.31（−11.6%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2022/6/13</td>
+            <td>3AC・Celsius の問題の時期（この期間の最大の1日下落）</td>
+            <td class="price-cell price-drop">始値 $26,574.53 → 終値 $22,487.41（−15.4%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2022/11/9</td>
+            <td>FTX 破綻の報道の時期</td>
+            <td class="price-cell price-drop">始値 $18,545.38 → 終値 $15,922.81（−14.1%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2022/11/21</td>
+            <td>この号の終点（安値）</td>
+            <td class="price-cell price-drop">日中安値 $15,476.00（高値比 −77.6%）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第6章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。2021年11月10日の高値 $69,000 から2022年11月21日の安値 $15,476 までの −77.6%、2022年6月13日の −15.4%、2022年11月9日の −14.1%、そして2022年5月9日の −11.6% である。すべて UTC の日足で、取引所の集計方法に基づく。
+    </p>
+    <p>
+      一方、利上げの開始、Luna・UST、3AC・Celsius、FTX の出来事は、報道と公開情報に基づく。これらの出来事と日足の下落の関係を、この記録は断定しない。1日の下落の原因を一つに決めることも、この記録ではしない。
+    </p>
+
+    <h2>第7章：歴史的な位置づけ（前後の号との関係）</h2>
+    <p>
+      第9号の2018年の暴落は、高値から1年で −84.1% だった。この号は −77.6% で、数字は近い。しかし、下落の中身は違う。2018年は年の前半の大きな一撃から始まり、この号は年の途中で、取引所や発行体の破綻が相次いだ。日足の並びとしては、1日の下落が積み重なる形である。
+    </p>
+    <p>
+      この号の下落は、個々の出来事が1つずつ別々に起きたものではない。Luna、3AC、Celsius、FTX と、前の号で別々に記録した出来事が、同じ1年に重なっている。その重なりを、1枚の日足で見られるようにしたのがこの号である。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく。2021年10月1日〜2022年12月31日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道・公開情報：2022年の米国の利上げ開始、Luna・UST 崩壊（2022年5月）、3AC・Celsius の問題（2022年6月）、FTX の資金繰りの報道と破綻（2022年11月）。いずれも報道ベースで、本文に明記した</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
