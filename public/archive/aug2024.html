@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第12号：2024年8月5日の暴落（1日で −15.8%）| Crypto Signal Archive">
+  <meta property="og:description" content="2024年8月5日、BTCは始値 $58,161 から安値 $49,000 まで −15.8%。同じ日、日経平均も過去最大の下げ幅。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/aug2024.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/aug2024-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第12号：2024年8月5日の暴落（1日で −15.8%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 012 / 2024.07〜2024.08</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 012 &mdash; One-Day Crash</div>
+    <h1>2024年8月5日の暴落：BTCは1日で −15.8%、同じ日に日経平均も過去最大の下げ幅</h1>
+    <p class="lead">
+      2024年8月5日、BTC は Binance の日足で始値 <span class="mono">$58,161</span> から安値 <span class="mono">$49,000</span> まで下がった。下落率は <span class="mono">−15.8%</span>。同じ日、東京の日経平均株価は <span class="mono">4,451円</span>（<span class="mono">−12.4%</span>）下がり、下げ幅は過去最大を記録した。この号は、2つの市場が同時に揺れた1日を日足で記録する。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道ベースの出来事は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="aug2024-hero.png" alt="BTC/USD の2024年7月から8月までの日足ローソク足チャートと、8月5日の始値 $58,161 から安値 $49,000 までの −15.8% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第12号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2024年8月5日の1日</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">7月31日の日本銀行の追加利上げ、8月初めの米国の雇用統計の弱さ、円高・ドル安の急進（報道・公開情報ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2024年8月5日 始値 $58,161.00 → 安値 $49,000.00（−15.8%）。終値 $54,018.81（−7.1%）</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">2024年7月1日〜8月31日の日足。この期間で最も大きな1日の下落は、8月5日である</div>
+      </div>
+    </section>
+
+    <h2>第1章：7月の高値と、日銀の利上げ</h2>
+    <p>
+      7月29日、BTC は日中高値 <span class="mono">$70,079.99</span> を付けた。この期間の高値である。7月1日の始値 <span class="mono">$62,772.01</span> と比べると、高値はおよそ <span class="mono">+11.6%</span> 高い位置にあった。7月31日の終値は <span class="mono">$64,628.00</span> だった。同じ7月31日、日本銀行は追加の利上げを決めた（報道ベース）。
+    </p>
+
+    <h2>第2章：8月1日〜4日（下落の続き）</h2>
+    <p>
+      8月1日の終値は <span class="mono">$65,354.02</span>（<span class="mono">+1.1%</span>）と持ち直した。8月2日は終値 <span class="mono">$61,498.33</span>（<span class="mono">−5.9%</span>）と下がった。米国の雇用統計が弱かったことで米国株も売られた、と報じられた（報道ベース）。8月3日は終値 <span class="mono">$60,697.99</span>（<span class="mono">−1.3%</span>）、8月4日は終値 <span class="mono">$58,161.00</span>（<span class="mono">−4.2%</span>）だった。
+    </p>
+
+    <h2>第3章：8月5日（1日で −15.8%）</h2>
+    <p>
+      8月5日、BTC は始値 <span class="mono">$58,161.00</span> から日中安値 <span class="mono">$49,000.00</span> まで下がった。下落率は <span class="mono">−15.8%</span> である。終値は <span class="mono">$54,018.81</span>（<span class="mono">−7.1%</span>）。この号の期間で、最も大きな1日の下落である。
+    </p>
+    <p>
+      報道では、円で資金を借りて他の資産に投資する取引（円キャリー取引）の巻き戻しと、急速な円高が重なったとされる（報道ベース）。この記録は、原因を一つに決めない。確かめられるのは、日足の数字である。
+    </p>
+    <p>
+      同じ日、東京の日経平均株価は <span class="mono">4,451円28銭</span>（<span class="mono">−12.4%</span>）下がった。下げ幅は過去最大である。下落率は、1987年のブラックマンデーの14.9%に次ぐ2位と報じられた（報道ベース）。市場の名前は違うが、同じ1日に2つの市場が大きく揺れた。ただし、両者の値動きが同じ原因から来たかどうかは、この記録では判断しない。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付（UTC）</th>
+            <th>出来事（報道・公開情報）</th>
+            <th>BTC 価格（Binance 日足）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2024/7/29</td>
+            <td>この期間の高値</td>
+            <td class="price-cell">日中高値 $70,079.99</td>
+          </tr>
+          <tr>
+            <td class="mono">2024/7/31</td>
+            <td>日本銀行の追加利上げ</td>
+            <td class="price-cell">終値 $64,628.00</td>
+          </tr>
+          <tr>
+            <td class="mono">2024/8/2</td>
+            <td>米国の雇用統計の弱さが報じられた日</td>
+            <td class="price-cell price-drop">終値 $61,498.33（−5.9%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2024/8/5</td>
+            <td>円キャリー取引の巻き戻しと円高の急進（報道）。日経平均 −12.4%</td>
+            <td class="price-cell price-drop">始値 $58,161.00 → 安値 $49,000.00（−15.8%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2024/8/6</td>
+            <td>日経平均が歴史的な急騰（報道）</td>
+            <td class="price-cell">終値 $56,022.01（+3.7%）</td>
+          </tr>
+          <tr>
+            <td class="mono">2024/8/8</td>
+            <td>戻しの日</td>
+            <td class="price-cell">終値 $61,685.99（前日比 +11.9%）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第4章：8月6日〜8日（戻し）</h2>
+    <p>
+      8月6日、日経平均は歴史的な急騰となった（報道ベース）。BTC の終値は <span class="mono">$56,022.01</span>（<span class="mono">+3.7%</span>）で、前日の急落から持ち直した。8月8日には終値 <span class="mono">$61,685.99</span> まで戻した。8月7日の終値 <span class="mono">$55,134.16</span> からは <span class="mono">+11.9%</span> である。
+    </p>
+    <p>
+      ただし、7月29日の高値 <span class="mono">$70,079.99</span> から8月5日の安値までは <span class="mono">−30.1%</span> の位置にある。1日の戻しは、この下落を取り戻すものではなかった。
+    </p>
+
+    <h2>第5章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。8月5日の始値 $58,161 から安値 $49,000 までの −15.8%、終値 $54,018.81 の −7.1%、8月2日の −5.9%、そして8月8日の +11.9% である。すべて UTC の日足で、取引所の約定に基づく。Binance 以外の取引所では安値が異なる可能性がある。
+    </p>
+    <p>
+      一方、日銀の利上げ、米国の雇用統計、円キャリー取引の巻き戻し、日経平均の下落と急騰は、報道と公開情報に基づく。これらの出来事と BTC の下落の関係を、この記録は断定しない。
+    </p>
+
+    <h2>第6章：前後の号との関係</h2>
+    <p>
+      前の号（第11号）は、2021〜2022年の1年の下落だった。この号は、1日の下落に絞った。第5号のコロナショック（2020年3月12日）も1日の大きな下落を扱ったが、数字の取り方が違う。第5号は始値から終値で −39.5% である。この号は、始値から安値で −15.8%、始値から終値で −7.1% である。並べて比べる時は、どの数字かを確かめる必要がある。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく。2024年7月1日〜8月31日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道・公開情報：2024年7月31日の日本銀行の追加利上げ、8月2日の米国の雇用統計、8月5日の円キャリー取引の巻き戻しと円高、日経平均株価の下落（4,451円・−12.4%、下げ幅は過去最大）と8月6日の急騰。いずれも報道ベースで、本文に明記した</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
