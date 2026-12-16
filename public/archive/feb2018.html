@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第15号：2018年2月5日の急落（1日で −19.0%）| Crypto Signal Archive">
+  <meta property="og:description" content="2018年2月5日、BTCは始値 $8,180 から安値 $6,625 まで −19.0%。株式市場も大きく下げた日。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/feb2018.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/feb2018-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第15号：2018年2月5日の急落（1日で −19.0%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 015 / 2018.01〜2018.02</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 015 &mdash; One-Day Crash</div>
+    <h1>2018年2月5日の急落：BTCは1日で −19.0%、$6,625 まで下げた日</h1>
+    <p class="lead">
+      2018年2月5日、BTC は Binance の日足で始値 <span class="mono">$8,179.99</span> から安値 <span class="mono">$6,625.00</span> まで下がった。始値からの下落率は <span class="mono">−19.0%</span>。終値は <span class="mono">$6,939.99</span>（始値比 <span class="mono">−15.2%</span>）。1月中旬に $13,000 台だったBTCは、2月4日の終値 <span class="mono">$8,184.81</span> まで下がっていた。この日は株式市場も大きく下げた。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道ベースの出来事は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="feb2018-hero.png" alt="BTC/USD の2018年1月15日から2月28日までの日足ローソク足チャートと、2月5日の始値 $8,180 から安値 $6,625 までの −19.0% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第15号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2018年2月5日の1日</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">株式市場の大きな下落と同じ日の暗号資産の急落。当時の報道は、この日の下落に明確な単一の原因を挙げていない。前週からは韓国の取引規制強化、米国・各国の規制強化への懸念、銀行によるカード決済での暗号資産購入の停止が報じられていた（報道ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2018年2月5日 始値 $8,179.99 → 安値 $6,625.00（−19.0%）。終値 $6,939.99（−15.2%）</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">2018年1月15日〜2月28日の日足。この期間の最高値は1月16日の日中高値 $13,542.93 で、2月6日の日中安値 $6,000.01 が期間の最安値である</div>
+      </div>
+    </section>
+
+    <h2>第1章：1月中旬から2月4日まで</h2>
+    <p>
+      1月16日、BTC は日中高値 <span class="mono">$13,542.93</span> を付けた後、1月の終わりまでは <span class="mono">$10,000</span> 台を中心に動いた。1月30日には終値 <span class="mono">$10,237.51</span>（前日比 −9.0%）まで下げ、2月1日には <span class="mono">$9,224.52</span> まで下がった。2月2日の終値は <span class="mono">$8,873.03</span>、2月3日は <span class="mono">$9,199.96</span> と一度持ち直したが、2月4日の終値は <span class="mono">$8,184.81</span> だった。
+    </p>
+    <p>
+      この時期の報道では、韓国の暗号資産の取引規制の強化が、前週からの下落の一因として挙げられていた（報道ベース）。BTCは年初の高値から、規制と価格の調整が重なる局面に入っていた。
+    </p>
+
+    <h2>第2章：2月5日の値動きと、同じ日の報道</h2>
+    <p>
+      2月5日、BTC は始値 <span class="mono">$8,179.99</span> から下がり続けた。Binance の日足では、日中安値は <span class="mono">$6,625.00</span> で、始値比は <span class="mono">−19.0%</span> である。日中高値は <span class="mono">$8,382.80</span> で、始値をわずかに上回った程度にとどまった。終値は <span class="mono">$6,939.99</span> で、前日終値比は <span class="mono">−15.2%</span> だった。出来高は <span class="mono">63,403 BTC</span>（前日は 32,014 BTC）である。
+    </p>
+    <p>
+      この日、株式市場も大きく下げた。報道では、ダウ平均は一時1,100ドルを超えて下がり、1日の下げ幅としては2011年以来の大きさだったと伝えられた。当時の報道は、この日の株式の下落に明確な原因を挙げていなかった（報道ベース）。BTCも同じ日に $7,000 を割り込み、11月以来の安値を付けたと報じられた。
+    </p>
+    <p>
+      一方、暗号資産の側では、銀行がカード決済での暗号資産の購入を止めたと報じられた。AFP は、これを市場にとっての新しい打撃として伝えた（報道ベース）。Fortune は翌日の記事で、米国の当局や、ほかの国の中央銀行による規制の強化への懸念が、下落の背景にあると書いた（報道ベース）。どれも報道の時点の見立てで、この記録では、一つの原因に断定はしない。
+    </p>
+
+    <h2>第3章：数字の表（Binance 日足・UTC）</h2>
+    <p>
+      2月3日から2月7日までの日足を並べた。終値の変化は前日の終値との比較である。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>始値 → 終値</th>
+            <th>日中安値（始値比）</th>
+            <th>出来事（報道ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">2/3</td>
+            <td class="price-cell">$8,873.03 → $9,199.96（+3.7%）</td>
+            <td class="mono">$8,229.00（−7.2%）</td>
+            <td>一時持ち直す</td>
+          </tr>
+          <tr>
+            <td class="mono">2/4</td>
+            <td class="price-cell">$9,199.96 → $8,184.81（−11.0%）</td>
+            <td class="mono">$7,930.00（−13.8%）</td>
+            <td>下落が続く</td>
+          </tr>
+          <tr>
+            <td class="mono">2/5</td>
+            <td class="price-cell">$8,179.99 → $6,939.99（−15.2%）</td>
+            <td class="mono">$6,625.00（−19.0%）</td>
+            <td>株式市場も大きく下落。銀行のカード決済停止が報じられた</td>
+          </tr>
+          <tr>
+            <td class="mono">2/6</td>
+            <td class="price-cell">$6,939.63 → $7,652.14（+10.3%）</td>
+            <td class="mono">$6,000.01（−13.5%）</td>
+            <td>$6,000 を下回った、と報じられた日。その後は戻す</td>
+          </tr>
+          <tr>
+            <td class="mono">2/7</td>
+            <td class="price-cell">$7,655.02 → $7,599.00（−0.7%）</td>
+            <td class="mono">$7,150.01（−6.6%）</td>
+            <td>もみ合い</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第4章：2月6日、$6,000 を割った日</h2>
+    <p>
+      2月6日、BTC は始値 <span class="mono">$6,939.63</span> から日中安値 <span class="mono">$6,000.01</span> まで下げた。Binance の日足では、この値が1月15日から2月28日までの期間の最安値である。報道では、この日に BTC が $6,000 を下回ったのは3か月ぶりのことだと伝えられた（報道ベース）。
+    </p>
+    <p>
+      ただし、この日の終値は <span class="mono">$7,652.14</span>（前日終値比 <span class="mono">+10.3%</span>）で、大きく戻して終えた。2月5日の安値から見ると、一日の中で下げと戻しが両方起きた日である。安値だけを見ると「底が抜けた」ように見えるが、終値では違う姿になる。この記録では、どちらの数字も並べて書く。
+    </p>
+
+    <h2>第5章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。2月5日の始値 $8,179.99 から安値 $6,625.00 までの −19.0%、終値 $6,939.99 の −15.2%、2月4日の終値からの −15.2%（同じ値）、2月6日の安値 $6,000.01 である。すべて UTC の日足で、Binance の約定に基づく。
+    </p>
+    <p>
+      2018年の Binance の日足は、2017年8月の取引開始以降のデータで確かめられる。ただし、取引所ごとに価格は少しずつ違い、同じ日でも安値・高値は変わる。他の取引所の数字を使う場合は、取引所名を明記する。
+    </p>
+    <p>
+      原因については、この記録は断定しない。株式市場の同日の下落、韓国の規制、各国の規制強化への懸念、銀行のカード決済の停止は、いずれも当時の報道に現れた事柄である。どれが下落の主因だったかを、一次資料で示すことはできなかった。
+    </p>
+
+    <h2>第6章：前後の号との関係</h2>
+    <p>
+      前の号（第14号）は、2021年5月19日の急落で、始値から安値 −30.0%、始値から終値 −14.4% だった。この号は、始値から安値 −19.0%、始値から終値 −15.2% である。第9号（2018年の暴落）と同じ年の出来事で、この号はその年の中の1日を切り出した記録になる。
+    </p>
+    <p>
+      数字の取り方に注意してほしい。第5号（2020年3月12日、−39.5%）は終値で測った数字、第12号（2024年8月5日、−15.8%）と第14号（2021年5月19日、−30.0%）は始値から安値で測った数字である。この号は始値から安値で測った −19.0% を見出しに置き、終値の −15.2% を本文に分けて書いた。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2018年1月15日〜2月28日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道・公開情報（報道ベース、本文に明記）：2018年2月5日のダウ平均の大幅下落（Cointelegraph の記事）、2月5日〜6日の暗号資産の下落と規制への懸念（Fortune）、2月5日の銀行によるカード決済の停止（AFP）、2月6日の $6,000 割れの報道（Fortune・Daily Maverick）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
