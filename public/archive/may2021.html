@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第14号：2021年5月19日の急落（1日で −30.0%）| Crypto Signal Archive">
+  <meta property="og:description" content="2021年5月19日、BTCは始値 $42,850 から安値 $30,000 まで −30.0%。中国の規制強化が報じられた日。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/may2021.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/may2021-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第14号：2021年5月19日の急落（1日で −30.0%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 014 / 2021.04〜2021.06</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 014 &mdash; One-Day Crash</div>
+    <h1>2021年5月19日の急落：BTCは1日で −30.0%、中国の規制強化が報じられた日</h1>
+    <p class="lead">
+      2021年5月19日、BTC は Binance の日足で始値 <span class="mono">$42,849.78</span> から安値 <span class="mono">$30,000.00</span> まで下がった。始値からの下落率は <span class="mono">−30.0%</span>。終値は <span class="mono">$36,690.09</span>（<span class="mono">−14.4%</span>）。前日の5月18日、中国の金融当局と業界団体が、金融機関や決済企業に暗号資産の取引や関連サービスを控えるよう求めたと報じられた。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道ベースの出来事は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="may2021-hero.png" alt="BTC/USD の2021年4月から6月までの日足ローソク足チャートと、5月19日の始値 $42,850 から安値 $30,000 までの −30.0% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第14号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2021年5月19日の1日</div>
+        <div class="spec-label">主な出来事</div>
+        <div class="spec-value">中国の金融当局と業界団体による、暗号資産の取引・関連サービスの規制強化（5月18日の報道）。同じ週に続いた、テスラの支払い停止発表、テザーの準備金への批判、バイナンスのマネーロンダリング疑惑の報道（報道ベース）</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">2021年5月19日 始値 $42,849.78 → 安値 $30,000.00（−30.0%）。終値 $36,690.09（−14.4%）</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">2021年4月1日〜6月30日の日足。この期間の最高値は4月14日の日中高値 $64,854、最安値は6月22日の日中安値 $28,805 である</div>
+      </div>
+    </section>
+
+    <h2>第1章：5月に入ってからの下落</h2>
+    <p>
+      5月12日、BTC は終値 <span class="mono">$49,631.32</span> まで下がった（前日比 −12.4%）。この日は、テスラがビットコインでの自動車の支払いを停止すると発表した日である（報道ベース）。5月13日から17日は、安値 <span class="mono">$42,001</span>〜<span class="mono">$46,000</span> 台、終値 <span class="mono">$43,538</span>〜<span class="mono">$49,671</span> の間で、じりじりと下がった。5月17日の終値は <span class="mono">$43,538.04</span> である。
+    </p>
+
+    <h2>第2章：5月18日の報道と、5月19日の値動き</h2>
+    <p>
+      5月18日、中国の金融関連の監督機関と業界団体が、金融機関や決済企業に暗号資産の取引や顧客向けのサービスを控えるよう求めたと報じられた。中国人民銀行の発言として、暗号資産は実際の価値を持たないため、ビジネスに使うことはできないと伝えられたことも報じられた（報道ベース）。この日の BTC は、終値 <span class="mono">$42,849.78</span>（前日比 −1.6%）だった。
+    </p>
+    <p>
+      翌19日、BTC は始値 <span class="mono">$42,849.78</span> から下がり続けた。Binance の日足では、日中安値は <span class="mono">$30,000.00</span> で、始値比は <span class="mono">−30.0%</span> である。日中高値は <span class="mono">$43,584.90</span> で、始値をわずかに上回った程度だった。出来高は <span class="mono">354,347 BTC</span> で、5月の日足では最も多い日になった。
+    </p>
+    <p>
+      報道では、取引所では売り注文が集中し、一時的に取引が遅れたり、取引できなくなったりしたと伝えられた。一方、ロイターは、ビットコインが一時 22% 超安の $30,066 まで下げ、3か月半ぶりの安値を付けたと報じた。取引所の違いや集計の時点によって、安値の数字は異なる。この記録では、Binance の日足の数字だけを本文に使う。
+    </p>
+
+    <h2>第3章：数字の表（Binance 日足・UTC）</h2>
+    <p>
+      5月17日から21日までの日足を並べた。終値の変化は前日の終値との比較である。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>始値 → 終値</th>
+            <th>日中安値（始値比）</th>
+            <th>出来事（報道ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">5/17</td>
+            <td class="price-cell">$46,426.83 → $43,538.04（−6.2%）</td>
+            <td class="mono">$42,001.00（−9.5%）</td>
+            <td>下落が続く</td>
+          </tr>
+          <tr>
+            <td class="mono">5/18</td>
+            <td class="price-cell">$43,538.02 → $42,849.78（−1.6%）</td>
+            <td class="mono">$42,250.02（−3.0%）</td>
+            <td>中国の金融当局・業界団体が、暗号資産関連サービスの自粛を求めたと報道</td>
+          </tr>
+          <tr>
+            <td class="mono">5/19</td>
+            <td class="price-cell">$42,849.78 → $36,690.09（−14.4%）</td>
+            <td class="mono">$30,000.00（−30.0%）</td>
+            <td>売り注文の集中。市場全体の時価総額が一時 5,000億ドル超減ったと報じられた</td>
+          </tr>
+          <tr>
+            <td class="mono">5/20</td>
+            <td class="price-cell">$36,671.23 → $40,526.64（+10.5%）</td>
+            <td class="mono">$34,850.00（−5.0%）</td>
+            <td>大きく戻した日</td>
+          </tr>
+          <tr>
+            <td class="mono">5/21</td>
+            <td class="price-cell">$40,525.39 → $37,252.01（−8.1%）</td>
+            <td class="mono">$33,488.00（−17.4%）</td>
+            <td>中国の国務院の取り締まり方針が報じられた日（第7号の記録と同じ日）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第4章：5月20日〜21日（戻しと、再び下落）</h2>
+    <p>
+      5月20日、BTC は始値 <span class="mono">$36,671.23</span> から、日中安値 <span class="mono">$34,850.00</span> を付けた後に戻し、終値 <span class="mono">$40,526.64</span>（前日終値比 <span class="mono">+10.5%</span>）で終えた。
+    </p>
+    <p>
+      5月21日、BTC は始値 <span class="mono">$40,525.39</span> から再び下がり、終値は <span class="mono">$37,252.01</span>（<span class="mono">−8.1%</span>）だった。この日は中国の国務院の金融関連の会議で、取り締まりの方針が示されたと報じられた日でもある（第7号の記録を参照）。5月の終わりは、終値で $34,000 台から $39,000 台の間で動いた。
+    </p>
+
+    <h2>第5章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。5月19日の始値 $42,849.78 から安値 $30,000.00 までの −30.0%、終値 $36,690.09 の −14.4%、5月18日の終値からの変化、4月14日の日中高値 $64,854 から5月19日の安値までの −53.7% である。すべて UTC の日足で、Binance の約定に基づく。
+    </p>
+    <p>
+      報道では、この日の下落を「1日の下げ幅としては大きい方から十数番目」と分析した取引所の記録もある（報道ベース）。ただし、これは集計の方法によって順位が変わる。この記録では、順位の断定はしない。
+    </p>
+    <p>
+      清算（強制決済）の総額は、この号では確かめていない。この日に大規模な清算が起きたと伝える報道はあるが、この記録は具体的な金額を示せる一次資料を確認できなかった。中国の規制強化と、下落の大きさの因果関係も、報道と公開情報に基づく。断定はしない。
+    </p>
+
+    <h2>第6章：前後の号との関係</h2>
+    <p>
+      前の号（第13号）は、2025年10月10日の大清算で、始値から安値 −16.2%、始値から終値 −7.3% だった。この号は、始値から安値 −30.0%、始値から終値 −14.4% である。第7号の中国マイニング禁止（2021年4月〜7月）と同じ時期の出来事で、この号は、その中の1日を切り出した記録になる。
+    </p>
+    <p>
+      第5号（2020年3月12日、−39.5%）は終値で測った数字で、この号は始値から安値で測った数字である。並べて比べるときは、どの数字かを確かめる必要がある。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2021年4月1日〜6月30日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道・公開情報：2021年5月12日のテスラの支払い停止発表、5月18日の中国の金融当局・業界団体による暗号資産関連サービスの自粛要請（CNN 日本語版ほか）、5月19日のロイターの報道（一時 $30,066）、5月21日の中国国務院の取り締まり方針。いずれも報道ベースで、本文に明記した</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
