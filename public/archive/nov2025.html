@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第16号：2025年11月の下落（19日で −27.6%）| Crypto Signal Archive">
+  <meta property="og:description" content="2025年11月2日の高値 $111,250 から11月21日の安値 $80,600 まで −27.6%。清算・利下げ観測の後退・AI関連株の売りが重なったと報じられた。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/nov2025.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/nov2025-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第16号：2025年11月の下落（19日で −27.6%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 016 / 2025.11</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 016 &mdash; Nineteen-Day Decline</div>
+    <h1>2025年11月の下落：高値から19日で −27.6%</h1>
+    <p class="lead">
+      2025年11月2日、BTC は Binance の日足で日中高値 <span class="mono">$111,250.01</span> を付けた。そこから19日後の11月21日、日中安値は <span class="mono">$80,600.00</span> まで下がった。下落率は <span class="mono">−27.6%</span>。大規模な強制決済（清算）、利下げ観測の後退、AI 関連株の売りが重なったと報じられた。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道ベースの出来事と清算額は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="nov2025-hero.png" alt="BTC/USD の2025年10月25日から11月30日までの日足ローソク足チャートと、11月2日の高値 $111,250 から11月21日の安値 $80,600 までの −27.6% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第16号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2025年11月2日から11月21日までの19日間</div>
+        <div class="spec-label">主な出来事（報道）</div>
+        <div class="spec-value">大規模な清算、利下げ観測の後退、AI 関連の大型株の売りの暗号資産への波及。原因は一つに定まっていない</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">高値 $111,250.01（11月2日）→ 安値 $80,600.00（11月21日）で −27.6%。11月21日だけでは始値 $86,637 → 安値 $80,600（−7.0%）</div>
+        <div class="spec-label">この号で確かめた範囲</div>
+        <div class="spec-value">2025年10月25日〜11月30日の日足。この期間で最も大きな下落は、11月2日の高値から11月21日の安値までである</div>
+      </div>
+    </section>
+
+    <h2>第1章：11月2日の高値</h2>
+    <p>
+      10月10日の大清算（第13号）のあと、BTC は戻りを続けた。10月28日には日中高値 <span class="mono">$116,086</span> を付けている（Binance 日足）。11月2日の日中高値 <span class="mono">$111,250.01</span> は、その後の下落の出発点として、この記録で使う数字である。11月2日の終値は <span class="mono">$110,540.68</span> で、始値（$110,098.10）からは +0.4% だった。
+    </p>
+
+    <h2>第2章：11月3日〜14日：段階的な下落</h2>
+    <p>
+      11月3日、BTC は始値 <span class="mono">$110,540.69</span> から終値 <span class="mono">$106,583.04</span>（<span class="mono">−3.6%</span>）まで下げた。翌11月4日は始値 $106,583 から日中安値 <span class="mono">$98,944.36</span>（始値比 <span class="mono">−7.2%</span>）まで下がり、終値は $101,497（<span class="mono">−4.8%</span>）だった。この2日の原因について、この記録は報道で確かめられた範囲を超えては書かない。
+    </p>
+    <p>
+      11月10日には日中高値 <span class="mono">$106,670.11</span> まで戻した。11月11日には日中高値 <span class="mono">$107,500.00</span> を付けたが、そこから下げに転じ、11月14日には日中安値 <span class="mono">$94,012.45</span> まで下がった。11月2日の高値からは −15.5% である。
+    </p>
+
+    <h2>第3章：11月20日〜21日：安値をつけた2日</h2>
+    <p>
+      11月20日、BTC は始値 <span class="mono">$91,554.96</span> から日中安値 <span class="mono">$86,100.00</span>（始値比 <span class="mono">−6.0%</span>）まで下げ、終値は <span class="mono">$86,637.23</span>（<span class="mono">−5.4%</span>）だった。報道では、この日の米国株が上げを消し、BTC は他のリスク資産とともに下げたとされる。BTC が $87,000 を割ったのは、4月以来で初めてだと報じられた。
+    </p>
+    <p>
+      11月21日、BTC は始値 <span class="mono">$86,637.22</span> から日中安値 <span class="mono">$80,600.00</span> まで下がった。始値比は <span class="mono">−7.0%</span>、前日終値比も同じ −7.0% である。終値は <span class="mono">$85,129.43</span>（始値比 <span class="mono">−1.7%</span>）で、安値からは戻した。この日の安値が、この記録の期間の最安である。
+    </p>
+
+    <h2>第4章：11月21日に報じられた原因</h2>
+    <p>
+      報道は一つの原因に絞っていない。以下は、確かめた報道の内容を並べたものである（報道ベース）。
+    </p>
+    <p>
+      <strong>清算。</strong>CoinGlass の集計として、24時間で約20億ドル、約39万1,000人のトレーダーのポジションが強制決済されたと報じられた。Crypto Fear &amp; Greed Index は11まで下がったとされる。ある分析者は、約2億ドルの売りが高いレバレッジを巻き込んで連鎖したと説明している。ただし、これは一人の分析者の見方である。
+    </p>
+    <p>
+      <strong>利下げ観測と米国の指標。</strong>米国の雇用統計を巡る報道は、強さと弱さで食い違っていた。どちらの報道でも、年内の利下げへの期待が後退したことは共通している。
+    </p>
+    <p>
+      <strong>AI 関連株の売り。</strong>暗号資産のメディアは、大型テック株の AI バブルへの懸念が暗号資産に波及したと報じた。
+    </p>
+    <p>
+      <strong>ETF の資金流出。</strong>The Block は、JPMorgan が個人投資家による BTC・ETH の ETF の売りを原因として挙げたと報じた。一方、別の分析は ETF の資金流入はなお プラスだったと反論しており、この点は争いがある。
+    </p>
+    <p>
+      <strong>市場の厚み。</strong>Kaiko のデータとして、板の厚さ（約定に耐えられる注文の量）が10月初めの約7億6,600万ドルから、この週には約5億3,520万ドルへ減ったと報じられた。板が薄くなると、同じ売り量でも価格が大きく動きやすい。
+    </p>
+
+    <h2>第5章：数字の表（Binance 日足・UTC）</h2>
+    <p>
+      11月2日から11月22日までの、この記録で使った日を並べた。変化率は、始値から終値（終値比）と、始値から日中安値（安値比）で示した。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>始値 → 終値</th>
+            <th>日中安値（始値比）</th>
+            <th>出来事（報道ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">11/2</td>
+            <td class="price-cell">$110,098 → $110,541（+0.4%）</td>
+            <td class="mono">$109,471（−0.6%）</td>
+            <td>日中高値 $111,250（期間の始点）</td>
+          </tr>
+          <tr>
+            <td class="mono">11/3</td>
+            <td class="price-cell">$110,541 → $106,583（−3.6%）</td>
+            <td class="mono">$105,307（−4.7%）</td>
+            <td>原因はこの記録では確かめていない</td>
+          </tr>
+          <tr>
+            <td class="mono">11/4</td>
+            <td class="price-cell">$106,583 → $101,497（−4.8%）</td>
+            <td class="mono">$98,944（−7.2%）</td>
+            <td>原因はこの記録では確かめていない</td>
+          </tr>
+          <tr>
+            <td class="mono">11/14</td>
+            <td class="price-cell">$99,692 → $94,594（−5.1%）</td>
+            <td class="mono">$94,012（−5.7%）</td>
+            <td>11/2 高値からの −15.5% の位置</td>
+          </tr>
+          <tr>
+            <td class="mono">11/20</td>
+            <td class="price-cell">$91,555 → $86,637（−5.4%）</td>
+            <td class="mono">$86,100（−6.0%）</td>
+            <td>米国株の下げと同じ日（報道）</td>
+          </tr>
+          <tr>
+            <td class="mono">11/21</td>
+            <td class="price-cell">$86,637 → $85,129（−1.7%）</td>
+            <td class="mono">$80,600（−7.0%）</td>
+            <td>清算・利下げ観測・AI 関連株などの報道が重なる</td>
+          </tr>
+          <tr>
+            <td class="mono">11/22</td>
+            <td class="price-cell">$85,129 → $84,740（−0.5%）</td>
+            <td class="mono">$83,500（−1.9%）</td>
+            <td>安値の翌日。下げ幅は縮まった</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第6章：その後</h2>
+    <p>
+      11月22日の日中安値 <span class="mono">$83,500</span> を最後に、下落の勢いは弱まった。11月30日の終値は <span class="mono">$90,360</span> で、11月21日の安値からは +12.1% である。11月2日の高値 $111,250 には、11月30日時点でも届いていない。
+    </p>
+
+    <h2>第7章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。11月2日の高値 $111,250.01 から11月21日の安値 $80,600.00 までの −27.6%、11月21日の始値からの −7.0%、11月30日の終値 $90,360 である。すべて UTC の日足で、Binance の約定に基づく。他の取引所では、同じ時刻の高値・安値が異なる。
+    </p>
+    <p>
+      報道の中には、11月21日の安値を $81,000 台や $82,000 台と書くものもある。これは時点や取引所の違いである。また、ある報道は BTC が $55,000 台まで下がったと書いているが、この記録の日足や他の報道と合わないため、本文では使わない。
+    </p>
+    <p>
+      清算額（約20億ドル）、ETF の資金の流れ、AI 関連株との関係は、報道と公開情報に基づく。この記録は、どれか一つが原因だったと断定しない。
+    </p>
+
+    <h2>第8章：前後の号との関係</h2>
+    <p>
+      前の号（第13号）は、2025年10月10日の1日の下落（始値から安値 −16.2%）だった。この号は、同じ年の、より長い期間の下落である。数字の取り方も違う。第13号は始値から安値の1日の値で、この号は高値から安値の19日間の値である。
+    </p>
+    <p>
+      第9号の2018年の暴落（高値から安値 −84.1%）や、第11号の2021〜2022年の下落（−77.6%）とは、規模が違う。この号は、より短い期間で、多くの原因が重なったと報じられた下落を記録する。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく。2025年10月25日〜11月30日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道・公開情報：CoinGlass と AOL 報道による約20億ドルの清算・約39万1,000人・Fear &amp; Greed Index 11、The Block による JPMorgan の見解（ETF の売り）、Cointelegraph による AI バブル懸念の波及、Kaiko データを引用した Business Insider Japan の板の厚さ、11月21日前後の市場報道（いずれも報道ベース）。原因の見方は報道ごとに異なるため、本文に明記した</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
