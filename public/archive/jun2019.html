@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第17号：2019年6月27日の急落（1日で −19.6%）| Crypto Signal Archive">
+  <meta property="og:description" content="2019年6月27日、始値 $13,098 から安値 $10,525 まで −19.6%。8日続いた上昇の直後で、原因は一つに特定されていない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/jun2019.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/jun2019-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第17号：2019年6月27日の急落（1日で −19.6%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 017 / 2019.06</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 017 &mdash; One-Day Fall</div>
+    <h1>2019年6月27日の急落：8日続いた上昇の直後に、1日で −19.6%</h1>
+    <p class="lead">
+      2019年6月27日、BTC は Binance の日足で始値 <span class="mono">$13,098</span> から日中安値 <span class="mono">$10,525</span> まで下がった。下落率は <span class="mono">−19.6%</span>。終値は <span class="mono">$11,330</span>（<span class="mono">−13.5%</span>）だった。前日 6月26日の日中高値 <span class="mono">$13,970</span> からは、2日間で <span class="mono">−24.7%</span> である。原因は報道でも一つに特定されていない。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="jun2019-hero.png" alt="BTC/USD の2019年6月1日から7月15日までの日足ローソク足チャートと、6月27日の始値 $13,098 から安値 $10,525 までの −19.6% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第17号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2019年6月27日の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">6月19日〜26日の8日続けての陽線のあと。6月27日の下落の後、7月2日には安値 $9,727 まで下がった</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $13,098 → 日中安値 $10,525（−19.6%）。終値 $11,330（−13.5%）。前日の日中高値 $13,970 からは −24.7%</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">利益確定の売りとする見方が多い。取引所の障害や大口の売りの憶測も報じられたが、確かめられていない</div>
+      </div>
+    </section>
+
+    <h2>第1章：6月の前半は狭いレンジ</h2>
+    <p>
+      2019年6月の初めのBTCは、約 $8,000 前後で動いていた。6月1日から18日までの終値は <span class="mono">$7,628</span> から <span class="mono">$9,314</span> の間に収まる。6月3日は始値 $8,726 から終値 $8,116（<span class="mono">−7.0%</span>）へ下げ、6月4日には日中安値 <span class="mono">$7,481</span> を付けた。これはこの記録の期間（6月1日〜7月15日）の最安である。
+    </p>
+
+    <h2>第2章：6月19日〜26日：8日続いた陽線</h2>
+    <p>
+      6月19日から、BTC は8日続けて陽線を付けた。6月19日の終値は <span class="mono">$9,255</span>、6月26日の終値は <span class="mono">$13,094</span> で、8日間で約 +41.5% である。6月21日には1日で +6.7%、6月22日には +5.6% 上がった。6月26日は +10.8% で、日中高値 <span class="mono">$13,970</span> を付けた。この高値は、この記録の期間で最も高い。
+    </p>
+    <p>
+      報道は、この上昇の速さを背景にあげている。Investing.com は、急な上昇のあとで投資家が利益を確定させたとみた。SiliconANGLE は、この下落を循環的な調整と呼び、上昇の速さがそれを強めたとした。
+    </p>
+
+    <h2>第3章：6月27日：始値から安値まで −19.6%</h2>
+    <p>
+      6月27日、BTC は始値 <span class="mono">$13,098</span> から日中高値 <span class="mono">$13,478</span>（始値比 <span class="mono">+2.9%</span>）まで一度上がったが、そこから下がった。日中安値は <span class="mono">$10,525</span> で、始値比 <span class="mono">−19.6%</span>、日中高値からは <span class="mono">−21.9%</span> である。終値は <span class="mono">$11,330</span>（始値比 <span class="mono">−13.5%</span>）。
+    </p>
+    <p>
+      CoinDesk は、この日の値動きを「2018年1月以来で最大の1日の値動き」と報じた。報道によると、BTC は約 $10,300 まで下げ、取引量は大きく増えた。この記録は、Binance の日足で数字を確かめた。他の取引所では、同じ日の安値が異なる。
+    </p>
+
+    <h2>第4章：原因として報じられたこと</h2>
+    <p>
+      報道は一つの原因に絞っていない。以下は、確かめた報道の内容を並べたものである（報道ベース）。
+    </p>
+    <p>
+      <strong>利益確定。</strong>Investing.com と SiliconANGLE は、急騰のあとの利益確定と循環的な調整を主な理由として挙げた。これは最も多くの報道が共通して挙げる見方である。
+    </p>
+    <p>
+      <strong>取引所の障害。</strong>中国語の媒体 BlockTempo は、同じ時間帯に Coinbase で障害が起きたと書いた。ただし、この記録は障害と下落の関係を裏付ける報道を見つけられなかった。
+    </p>
+    <p>
+      <strong>大口の売りの憶測。</strong>CoinPost は、Bitfinex で大口の売りポジションが消えたことが憶測を呼んだと報じた。その因果関係は確かめられていない。
+    </p>
+    <p>
+      以上から、この記録は、どれか一つを原因だったと断定しない。確かめられたのは、6月26日の上昇の速さと、6月27日の値動きの大きさである。
+    </p>
+
+    <h2>第5章：数字の表（Binance 日足・UTC）</h2>
+    <p>
+      6月18日から7月2日までの、この記録で使った日を並べた。変化率は、始値から終値（終値比）と、始値から日中安値（安値比）で示した。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>始値 → 終値</th>
+            <th>日中安値（始値比）</th>
+            <th>出来事（報道ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">6/18</td>
+            <td class="price-cell">$9,312 → $9,082（−2.5%）</td>
+            <td class="mono">$8,950（−3.9%）</td>
+            <td>8日続く陽線の前日。この日は陰線</td>
+          </tr>
+          <tr>
+            <td class="mono">6/19</td>
+            <td class="price-cell">$9,082 → $9,255（+1.9%）</td>
+            <td class="mono">$8,960（−1.3%）</td>
+            <td>8日続く陽線の初日</td>
+          </tr>
+          <tr>
+            <td class="mono">6/26</td>
+            <td class="price-cell">$11,821 → $13,094（+10.8%）</td>
+            <td class="mono">$11,741（−0.7%）</td>
+            <td>日中高値 $13,970（この記録の期間の最高値）</td>
+          </tr>
+          <tr>
+            <td class="mono">6/27</td>
+            <td class="price-cell">$13,098 → $11,330（−13.5%）</td>
+            <td class="mono">$10,525（−19.6%）</td>
+            <td>利益確定とする見方が多い。原因は一つに特定できない</td>
+          </tr>
+          <tr>
+            <td class="mono">6/28</td>
+            <td class="price-cell">$11,330 → $12,401（+9.4%）</td>
+            <td class="mono">$10,983（−3.1%）</td>
+            <td>安値の翌日。日中の下げ幅は小さかった</td>
+          </tr>
+          <tr>
+            <td class="mono">6/30</td>
+            <td class="price-cell">$11,903 → $10,854（−8.8%）</td>
+            <td class="mono">$10,766（−9.6%）</td>
+            <td>6月29日から2日続けて下げた</td>
+          </tr>
+          <tr>
+            <td class="mono">7/2</td>
+            <td class="price-cell">$10,625 → $10,843（+2.1%）</td>
+            <td class="mono">$9,727（−8.5%）</td>
+            <td>6月27日の安値 $10,525 を下回った</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第6章：その後</h2>
+    <p>
+      6月28日、BTC は +9.4% で終値 <span class="mono">$12,401</span> まで戻した。しかし6月30日には終値 <span class="mono">$10,854</span>（−8.8%）となり、7月2日には日中安値 <span class="mono">$9,727</span> を付けた。6月27日の安値 $10,525 は、この下落の途中で下回られた。7月15日の終値は <span class="mono">$10,839</span> である。
+    </p>
+
+    <h2>第7章：前後の号との関係</h2>
+    <p>
+      第15号の2018年2月5日は、始値から安値で −19.0% の1日の下落だった。この号とほぼ同じ幅である。ただし2018年2月は、1月からの下落が続く中での下落だった。この号は、8日続いた上昇の直後の下落である。
+    </p>
+    <p>
+      第13号の2025年10月10日（始値から安値 −16.2%）は、米中の関税表明に続く下落だった。この号には、それに当たる一つの出来事は見つからなかった。原因は一つに特定されていない。
+    </p>
+
+    <h2>第8章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。6月27日の始値 $13,098、日中安値 $10,525（−19.6%）、終値 $11,330（−13.5%）。また6月19日から26日までの8日連続の陽線と、6月26日の日中高値 $13,970 である。すべて UTC の日足で、Binance の約定に基づく。
+    </p>
+    <p>
+      「2018年1月以来で最大の1日の値動き」という表現は、CoinDesk の報道の見出しである。この記録では、Binance の日足で同じ比較を行っていない。
+    </p>
+    <p>
+      下落の原因（利益確定・取引所の障害・大口の売り）は、いずれも報道か憶測に基づく。この記録は、どれか一つが原因だったとは断定しない。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付はすべてこの実測値に基づく。2019年6月1日〜7月15日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道：CoinDesk（2019年6月27日の記事、見出しと約 $10,300 の記述）、Investing.com（2019年6月27日、利益確定）、SiliconANGLE（循環的な調整、底 $10,510）、BlockTempo（Coinbase の障害、中国語・未確認）、CoinPost（Bitfinex の大口の売りポジション、憶測）。いずれも報道ベースで、原因の見方は報道ごとに異なる</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
