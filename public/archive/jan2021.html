@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第19号：2021年1月11日の急落（1日で −20.3%）| Crypto Signal Archive">
+  <meta property="og:description" content="2021年1月11日、始値 $38,150 から安値 $30,420 まで −20.3%。最高値圏からの利益確定売りと強制決済が重なった。原因は一つに特定できない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/jan2021.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/jan2021-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第19号：2021年1月11日の急落（1日で −20.3%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 019 / 2021.01</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 019 &mdash; One-Day Fall</div>
+    <h1>2021年1月11日の急落：最高値圏からの利益確定と清算の連鎖で、1日で −20.3%</h1>
+    <p class="lead">
+      2021年1月11日（月）、BTC は Binance の日足で始値 <span class="mono">$38,150</span> から日中安値 <span class="mono">$30,420</span> まで下がった。下落率は <span class="mono">−20.3%</span>。終値は <span class="mono">$35,404</span>（<span class="mono">−7.2%</span>）だった。前週の金曜日（1月8日）の日中高値 <span class="mono">$41,950</span> からは、3日で <span class="mono">−27.5%</span> である。報道は利益確定の売りと強制決済の連鎖を挙げたが、原因は一つに特定できない。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="jan2021-hero.png" alt="BTC/USD の2020年12月27日から2021年1月31日までの日足ローソク足チャートと、1月11日の始値 $38,150 から安値 $30,420 までの −20.3% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第19号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2021年1月11日（月）の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">1月8日の日中高値 $41,950 が1月上旬の高値で、1月10日の終値は $38,150。1月12日は始値 $35,410 から安値 $32,531 まで下がった</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $38,150 → 日中安値 $30,420（−20.3%）。終値 $35,404（−7.2%）。前日（1月10日）の終値からは −20.3%、1月8日の高値からは −27.5%</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">機関投資家の利益確定売り、先物市場の過熱感、レバレッジの強制決済（清算）の連鎖。報道ごとに重みづけが違い、一つには特定できない</div>
+      </div>
+    </section>
+
+    <h2>第1章：年初からの上昇と1月8日の高値</h2>
+    <p>
+      2021年の年初、BTC は Binance の日足で <span class="mono">$29,000</span> 台から始まった。1月の上旬には急速に上がり、1月8日（金）の日中高値は <span class="mono">$41,950</span> に届いた。1月上旬の数日だけで、約4万ドルの節目を一気に越えた形である。
+    </p>
+    <p>
+      1月10日（日）の終値は <span class="mono">$38,150</span> だった。出来高は <span class="mono">118,210 BTC</span> で、1月8日の <span class="mono">139,790 BTC</span> と比べて少なかった。上昇の勢いが弱まり始めていた。
+    </p>
+
+    <h2>第2章：1月11日：−20.3%</h2>
+    <p>
+      1月11日（月）、BTC は始値 <span class="mono">$38,150</span> で始まった。日中高値は <span class="mono">$38,264</span> で、始値比は <span class="mono">+0.3%</span> と小さい。そこから下落が始まり、日中安値 <span class="mono">$30,420</span> を付けた。始値比は <span class="mono">−20.3%</span>、1月8日の日中高値からは <span class="mono">−27.5%</span> である。終値は <span class="mono">$35,404</span>（始値比 <span class="mono">−7.2%</span>）。
+    </p>
+    <p>
+      出来高は <span class="mono">251,156 BTC</span> で、前日（1月10日）の <span class="mono">118,210 BTC</span> のおよそ2.1倍になった。下落の速さと出来高の増加が同時に起きた日である。日中の安値から、翌12日の始値は <span class="mono">$35,410</span> と、一部は戻している。
+    </p>
+
+    <h2>第3章：報道で挙げられた原因</h2>
+    <p>
+      報道は一つの原因に絞っていない。以下は、確かめた報道の内容を並べたものである（報道ベース）。
+    </p>
+    <p>
+      <strong>機関投資家の利益確定売り。</strong>CoinDesk は、この下落の多くを機関投資家の短期的な利益確定売りによるものと伝えた。年初からの急騰の後に、利益を確定させる動きが出ていたという見方である。
+    </p>
+    <p>
+      <strong>大口の売りの示唆。</strong>Guggenheim の最高投資責任者 Scott Minerd は、同社が保有する BTC の一部を売る方針を示したと報じられた。
+    </p>
+    <p>
+      <strong>レバレッジの強制決済。</strong>The Block は、この日の清算（強制決済）の総額を約29億ドルと見出しにした。買いポジションを持つ投資家が次々と清算され、売りがさらに売りを呼んだという見方である。清算額は報道と分析によって数字が違うため、本文では見出しの数字として示すにとどめる。
+    </p>
+    <p>
+      <strong>過熱感。</strong>Forklog は、先物市場の週足の RSI（相対力指数）が93を超え、過去最高の買われ過ぎの水準にあったと伝えた。下落の前に、相場が行き過ぎているという指摘が出ていた。
+    </p>
+    <p>
+      なお、取引所の価格指数の不具合が下落を広げたという指摘もある。ただしこれは一人の分析者が SNS に書いたもので、確かめられた事実ではない。この記録は、どれか一つが原因だったと断定しない。
+    </p>
+
+    <h2>第4章：その後と、この日の意味</h2>
+    <p>
+      1月12日（火）の安値は <span class="mono">$32,531</span>、終値は <span class="mono">$34,051</span> だった。1月13日の終値は <span class="mono">$37,371</span> で、1月14日の終値は <span class="mono">$39,144</span> だった。
+    </p>
+    <p>
+      この日の値動きが示すのは、年初からの急騰の後で、相場が一度に大きく下がる局面があるということだ。実際の下落の大きさは、取引所ごとに少しずつ違う。本文では、Binance の日足で確かめた数字だけを使った。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2020年12月27日〜2021年1月31日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道：CoinDesk（2021年1月11日の市場の振り返り、機関投資家の利益確定）、The Block（2021年1月11日、清算約29億ドル）、Forklog（先物市場の週足 RSI の水準）、Guggenheim の Scott Minerd に関する報道。いずれも報道ベースで、数字と原因の重みづけは報道ごとに異なる</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
