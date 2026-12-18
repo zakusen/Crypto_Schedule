@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第18号：2021年12月4日の急落（1日で −21.6%）| Crypto Signal Archive">
+  <meta property="og:description" content="2021年12月4日、始値 $53,601 から安値 $42,000 まで −21.6%。オミクロン株の懸念と利上げ観測が重なり、強制決済が連鎖した。原因は一つに特定できない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/dec2021.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/dec2021-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第18号：2021年12月4日の急落（1日で −21.6%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 018 / 2021.12</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 018 &mdash; One-Day Fall</div>
+    <h1>2021年12月4日の急落：オミクロン株の懸念と利上げ観測の中で、1日で −21.6%</h1>
+    <p class="lead">
+      2021年12月4日（土）、BTC は Binance の日足で始値 <span class="mono">$53,601</span> から日中安値 <span class="mono">$42,000</span> まで下がった。下落率は <span class="mono">−21.6%</span>。終値は <span class="mono">$49,152</span>（<span class="mono">−8.3%</span>）だった。前日 12月3日の日中高値 <span class="mono">$57,600</span> からは、2日間で <span class="mono">−27.1%</span> である。報道は、オミクロン株への懸念、利上げ観測、レバレッジの強制決済を挙げたが、原因は一つに特定できない。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="dec2021-hero.png" alt="BTC/USD の2021年11月15日から12月31日までの日足ローソク足チャートと、12月4日の始値 $53,601 から安値 $42,000 までの −21.6% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第18号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2021年12月4日（土）の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">11月10日の高値 $69,000 から下落が続き、12月3日の終値は $53,601。12月4日の安値のあと、12月31日の終値は $46,217</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $53,601 → 日中安値 $42,000（−21.6%）。終値 $49,152（−8.3%）。前日の日中高値 $57,600 からは −27.1%</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">オミクロン株への懸念、利上げの前倒し観測、レバレッジの強制決済の連鎖。報道ごとに重みづけが違い、一つには特定できない</div>
+      </div>
+    </section>
+
+    <h2>第1章：11月10日の高値から12月3日まで</h2>
+    <p>
+      2021年11月10日、BTC は Binance の日足で日中高値 <span class="mono">$69,000</span> を付けた。11月の上昇の頂点で、この後の下落の出発点になった。11月26日には日中安値 <span class="mono">$53,500</span> まで下げ、その後は $55,000 台と $57,000 台を行き来した。
+    </p>
+    <p>
+      12月3日（金）の終値は <span class="mono">$53,601</span> である。11月10日の高値からは <span class="mono">−22.3%</span> の位置にあった。12月3日の値動きも弱く、始値 <span class="mono">$56,484</span> から日中安値 <span class="mono">$51,680</span>（始値比 <span class="mono">−8.5%</span>）まで下げてから、終値は <span class="mono">−5.1%</span> で引けた。
+    </p>
+
+    <h2>第2章：12月4日：2日で −27.1%</h2>
+    <p>
+      12月4日（土）、BTC は始値 <span class="mono">$53,601</span> で始まった。日中高値は <span class="mono">$53,859</span> で、始値比は <span class="mono">+0.5%</span> と小さい。そこから下落が始まり、日中安値 <span class="mono">$42,000</span> を付けた。始値比は <span class="mono">−21.6%</span>、前日の日中高値 <span class="mono">$57,600</span> からは <span class="mono">−27.1%</span> である。終値は <span class="mono">$49,152</span>（始値比 <span class="mono">−8.3%</span>）。
+    </p>
+    <p>
+      出来高は <span class="mono">114,203 BTC</span> で、前日（12月3日）の <span class="mono">58,928 BTC</span> のおよそ1.9倍になった。下落の速さと出来高の増加が同時に起きた日である。
+    </p>
+
+    <h2>第3章：報道で挙げられた原因</h2>
+    <p>
+      報道は一つの原因に絞っていない。以下は、確かめた報道の内容を並べたものである（報道ベース）。
+    </p>
+    <p>
+      <strong>オミクロン株への懸念。</strong>この時期、新しい変異株オミクロンの広がりが懸念されていた。CoinGecko の市場の振り返りは、投資家が挙げた理由の一つとしてオミクロンへの不確実性を挙げた。株式市場も弱く、リスク資産全体の売りが重なった。
+    </p>
+    <p>
+      <strong>利上げの前倒し観測。</strong>11月30日の議会証言で、パウエル議長は量的緩和の縮小（テーパリング）を速める可能性と、インフレを「一時的」と呼ぶ表現をやめる考えを示した。Epoch Times などは、この発言が利上げ前倒しの観測を強め、投機的な資産に響いたと伝えた。
+    </p>
+    <p>
+      <strong>レバレッジの強制決済。</strong>多くの報道は、下落の速さを強制決済の連鎖で説明した。買い増しをしていた投資家が次々と清算され、売りがさらに売りを呼んだという見方である。AOL 掲載の記事は、週末の下落を「cascading（連鎖的な）売り」の結果と書いた。
+    </p>
+    <p>
+      以上から、この記録は、どれか一つが原因だったと断定しない。確かめられたのは、オミクロン株と利上げ観測を巡る不安が重なっていたこと、そして強制決済が下落を加速させたとする報道が多いことである。
+    </p>
+
+    <h2>第4章：清算の規模は報道で割れる</h2>
+    <p>
+      強制決済の規模も、報道によって数字が違う。BeInCrypto は、この日の BTC の清算が約58,000BTC に達し、5月19日に次ぐ規模だったと書いた。The Block の分析者は、約13億ドル分のロング（買いポジション）の清算を数えたと、Forklog が伝えている。報道の見出しには「1時間で9,000ドル下落」（Yahoo 掲載の記事の見出し）というものもあった。
+    </p>
+    <p>
+      この記録は、清算額を本文の数字として使わない。取引所や集計の方法で違うため、確かめられたのは「多数のロング清算があったと報じられた」ことだけである。
+    </p>
+
+    <h2>第5章：数字の表（Binance 日足・UTC）</h2>
+    <p>
+      11月10日から12月31日までの、この記録で使った日を並べた。変化率は、始値から終値（終値比）と、始値から日中安値（安値比）で示した。
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>始値 → 終値</th>
+            <th>日中安値（始値比）</th>
+            <th>出来事（報道ベース）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">11/10</td>
+            <td class="price-cell">$66,947 → $64,882（−3.1%）</td>
+            <td class="mono">$62,823（−6.2%）</td>
+            <td>日中高値 $69,000（11月の高値）</td>
+          </tr>
+          <tr>
+            <td class="mono">12/3</td>
+            <td class="price-cell">$56,484 → $53,601（−5.1%）</td>
+            <td class="mono">$51,680（−8.5%）</td>
+            <td>12月4日の前日。日中高値 $57,600</td>
+          </tr>
+          <tr>
+            <td class="mono">12/4</td>
+            <td class="price-cell">$53,601 → $49,152（−8.3%）</td>
+            <td class="mono">$42,000（−21.6%）</td>
+            <td>土曜日で米国株式市場は休場。出来高は前日の約1.9倍</td>
+          </tr>
+          <tr>
+            <td class="mono">12/5</td>
+            <td class="price-cell">$49,152 → $49,396（+0.5%）</td>
+            <td class="mono">$47,727（−2.9%）</td>
+            <td>安値の翌日。下げを取り戻す動き</td>
+          </tr>
+          <tr>
+            <td class="mono">12/6</td>
+            <td class="price-cell">$49,396 → $50,442（+2.1%）</td>
+            <td class="mono">$47,100（−4.6%）</td>
+            <td>日中安値 $47,100 を付けたあと、反発して引けた</td>
+          </tr>
+          <tr>
+            <td class="mono">12/8</td>
+            <td class="price-cell">$50,589 → $50,471（−0.2%）</td>
+            <td class="mono">$48,600（−3.9%）</td>
+            <td>週末の値動きが落ち着いた</td>
+          </tr>
+          <tr>
+            <td class="mono">12/31</td>
+            <td class="price-cell">$47,121 → $46,217（−1.9%）</td>
+            <td class="mono">$45,678（−3.1%）</td>
+            <td>年末。12月4日の安値 $42,000 は、年末まで下回られなかった</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第6章：その後</h2>
+    <p>
+      12月5日と6日は、BTC は小さく反発した。12月6日の終値は <span class="mono">$50,442</span> で、12月4日の終値 $49,152 を上回った。12月8日には日中安値 <span class="mono">$48,600</span> を付けたが、終値は <span class="mono">$50,471</span> で、大きく崩れなかった。
+    </p>
+    <p>
+      ただし、12月の後半は弱含みで推移した。12月31日の終値は <span class="mono">$46,217</span> である。12月4日の安値 $42,000 からは <span class="mono">+10.0%</span> 戻したが、11月10日の高値 $69,000 には届いていない。この記録の期間（11月15日〜12月31日）では、12月4日の安値が最も低い。
+    </p>
+
+    <h2>第7章：前後の号との関係</h2>
+    <p>
+      第14号の2021年5月19日は、始値から安値で −30.0% だった。この号は、その半年余り後の12月にあたる。5月は中国の規制強化の報道が引き金だったが、12月の下落は、オミクロン株への懸念と利上げ観測が主な背景とされる。
+    </p>
+    <p>
+      第7号の中国マイニング禁止（2021年4月〜7月）と、第11号の2021〜2022年の暴落は、この号の数字と重なる期間を扱っている。第11号の2021年11月10日の高値 $69,000 は、この号の出発点でもある。ただし、この号は12月の1日の下落を主題とした。
+    </p>
+
+    <h2>第8章：この記録が確かめたこと（と、確かめていないこと）</h2>
+    <p>
+      この号で実測として言えるのは、Binance の日足の数字である。12月4日の始値 $53,601、日中安値 $42,000（−21.6%）、終値 $49,152（−8.3%）。前日の日中高値 $57,600 からは −27.1%。出来高は前日の約1.9倍。すべて UTC の日足で、Binance の約定に基づく。
+    </p>
+    <p>
+      報道に出る下落率は、「約12%」「約20%」など、取引所や時点によって違う。この記録は、Binance の日足で数えた数字だけを本文の数字として使った。
+    </p>
+    <p>
+      清算額・原因の重みづけは、いずれも報道か分析に基づく。この記録は、どれか一つが原因だったとは断定しない。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2021年11月10日〜12月31日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道：CoinGecko の市場の振り返り「Omicron dip」（2021年12月）、Epoch Times（「Bitcoin Plunges 12 Percent as Omicron Fears and Fed Taper Bets Continue to Pressure Risk Assets」）、Fortune（2021年12月6日、週末の下落）、Invezz（2021年12月4日）、Yahoo 掲載の記事（「Bitcoin Drops $9K in an Hour on Spot Market Selling」）、BeInCrypto（清算の規模）、The Block（2021年12月5日、機関投資家の利益確定）、Forklog（The Block の分析者による清算の数え方）。いずれも報道ベースで、数字と原因の重みづけは報道ごとに異なる</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
