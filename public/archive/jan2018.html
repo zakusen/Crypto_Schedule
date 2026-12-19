@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第21号：2018年1月11日の急落（1日で −23.7%）| Crypto Signal Archive">
+  <meta property="og:description" content="2018年1月11日、始値 $14,940 から安値 $11,400 まで −23.7%。韓国の規制案の報道が引き金とされる。原因は一つに特定できない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/jan2018.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/jan2018-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第21号：2018年1月11日の急落（1日で −23.7%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 021 / 2018.01</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 021 &mdash; One-Day Fall</div>
+    <h1>2018年1月11日の急落：韓国の規制案の報道を受け、1日で −23.7%</h1>
+    <p class="lead">
+      2018年1月11日（木）、BTC は Binance の日足で始値 <span class="mono">$14,940</span> から日中安値 <span class="mono">$11,400</span> まで下がった。下落率は <span class="mono">−23.7%</span>。終値は <span class="mono">$13,238</span>（始値比 <span class="mono">−11.4%</span>）だった。前日の1月8日にも、始値から安値まで <span class="mono">−21.0%</span> の下落があった。報道では、韓国の法務相が取引所での取引を禁じる法整備を準備中と語ったことが、この日の売りの引き金とされる。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="jan2018-hero.png" alt="BTC/USD の2017年12月27日から2018年1月31日までの日足ローソク足チャートと、1月11日の始値 $14,940 から安値 $11,400 までの −23.7% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第21号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2018年1月11日（木）の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">1月8日の安値 $12,812 のあと、1月10日の終値 $14,907。1月11日の安値 $11,400。翌12日の終値は $13,740</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $14,940 → 日中安値 $11,400（−23.7%）。終値 $13,238（−11.4%）。出来高は 33,555 BTC（前日の約1.9倍）</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">韓国の法務相による取引所での取引禁止の検討発言。取引所への税務・警察の立ち入りを報じた記事もあったが、取引所側は否定した。政府は「まだ決まっていない」と説明</div>
+      </div>
+    </section>
+
+    <h2>第1章：1月8日から1月10日まで</h2>
+    <p>
+      2017年の年末から2018年の年明けにかけて、BTC は史上最高値圏で上下に大きく振れていた。1月7日の日中高値は <span class="mono">$17,099</span>、1月5日には <span class="mono">$17,176</span> を付けた。
+    </p>
+    <p>
+      1月8日、BTC は始値 <span class="mono">$16,218</span> から日中安値 <span class="mono">$12,812</span> まで下げ、始値比で <span class="mono">−21.0%</span> となった。終値は <span class="mono">$14,902</span> に戻したが、一日の中で大きく崩れた日である。1月9日は <span class="mono">$14,400</span> で引けた。
+    </p>
+    <p>
+      1月10日の終値は <span class="mono">$14,907</span>。翌11日は、前日の終値に近い水準から始まった。
+    </p>
+
+    <h2>第2章：1月11日：−23.7%</h2>
+    <p>
+      1月11日の始値は <span class="mono">$14,940</span>。日中高値は <span class="mono">$14,968</span> で、始値を大きく上回ることはなかった。売りが続いて、日中安値は <span class="mono">$11,400</span> に達した。始値からの下落は <span class="mono">−23.7%</span>、前日終値からは <span class="mono">−23.5%</span> である。
+    </p>
+    <p>
+      終値は <span class="mono">$13,238</span>（始値比 <span class="mono">−11.4%</span>）。安値からは一部戻したが、この日の出来高は <span class="mono">33,555 BTC</span> で、前日の <span class="mono">17,411 BTC</span> の約1.9倍に膨らんだ。下げと同時に取引が増えたことが、Binance の日足から読み取れる。
+    </p>
+    <p>
+      数字は取引所によって違う。報道は、下落幅を「10%超」とするものから「18%」とするものまで割れている。Bitstamp では、約 $13,100〜13,200 と1月2日以来の安値が報じられた。本文の数字は、すべて Binance の日足の実測値で統一した。
+    </p>
+
+    <h2>第3章：報道で挙げられた背景</h2>
+    <p>
+      <strong>韓国の法務相の発言。</strong>この日、韓国の法務相（朴相基）は記者会見で、取引所を通じた仮想通貨の取引を基本的に禁止する法律を準備している、と語った。Korea Times、Japan Times、Bloomberg、Fortune などが同じ日にこの発言を報じ、暗号資産市場が規制の懸念で後退したと伝えた。
+    </p>
+    <p>
+      <strong>取引所への立ち入りの報道。</strong>Reuters は、税務当局や警察が一部の取引所に立ち入ったと報じた。これに対し、取引所側は立ち入りを否定した。Bithumb も、オフィスが立ち入りを受けたという報道を否定している。立ち入りが実際にあったのかは、この記録では確かめられていない。
+    </p>
+    <p>
+      <strong>政府の説明。</strong>その後、法務省の報道官は、取引禁止は検討中の措置の一つで、まだ決まったものではないと説明した。価格は、この説明の後に戻したと報じられている。
+    </p>
+    <p>
+      この日の下げを、一つの原因だけで説明することはできない。「規制案の報道が引き金になった」というのが報道の共通の見方であり、その重みづけは報道ごとに違う。
+    </p>
+
+    <h2>第4章：その後と、この日の意味</h2>
+    <p>
+      1月12日の終値は <span class="mono">$13,740</span> と持ち直した。しかし、その後の1月16日には、日中安値 <span class="mono">$9,035</span> まで下げた。この下落は、第9号「2018年の暴落」で扱った年の流れの一部である。
+    </p>
+    <p>
+      規制の報道で一日に大きく動いた例は、中国のマイニング禁止（<a href="/archive/china">第7号 2021年5月〜6月</a>）にもある。どちらも、政府の発表そのものではなく、規制の方向を伝える報道が市場の売りを強めた。ただし、規制の内容と時期は別々の出来事である。
+    </p>
+    <p>
+      この日の記録が示すのは、規制をめぐる一つの報道が、市場の一日の値動きを大きく変えうるということだ。値動きは実測で残るが、その原因の重みは報道から読み取るしかない。この記録では、そこを分けて書いた。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2017年12月27日〜2018年1月31日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道：Korea Times（2018年1月11日、取引所での取引禁止の報道）、Japan Times（2018年1月11日、法整備の準備）、Bloomberg（2018年1月11日、規制の懸念による後退）、Fortune（2018年1月11日、韓国の規制の報道による下落）、TechCrunch（2018年1月11日、韓国の規制の続報）、Reuters（取引所への立ち入り報道、取引所側の否定を含む）。いずれも報道ベースで、数字と原因の重みづけは報道ごとに異なる</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
