@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第20号：2022年1月21日の急落（1日で −12.9%）| Crypto Signal Archive">
+  <meta property="og:description" content="2022年1月21日、始値 $40,681 から安値 $35,440 まで −12.9%。利上げ観測と株式市場の下落が重なった。原因は一つに特定できない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/jan2022.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/jan2022-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第20号：2022年1月21日の急落（1日で −12.9%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 020 / 2022.01</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 020 &mdash; One-Day Fall</div>
+    <h1>2022年1月21日の急落：利上げ観測と株安の中で、1日で −12.9%</h1>
+    <p class="lead">
+      2022年1月21日（金）、BTC は Binance の日足で始値 <span class="mono">$40,681</span> から日中安値 <span class="mono">$35,440</span> まで下がった。下落率は <span class="mono">−12.9%</span>。終値は <span class="mono">$36,445</span>（始値比 <span class="mono">−10.4%</span>）だった。前日1月20日の日中高値 <span class="mono">$43,505</span> からは、2日で <span class="mono">−18.5%</span> である。報道は米国の利上げ観測と株式市場の下落を背景に挙げたが、原因は一つに特定できない。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="jan2022-hero.png" alt="BTC/USD の2021年12月27日から2022年1月31日までの日足ローソク足チャートと、1月21日の始値 $40,681 から安値 $35,440 までの −12.9% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第20号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2022年1月21日（金）の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">1月20日の日中高値 $43,505 のあと、1月21日に安値 $35,440。1月22日の安値は $34,008、1月24日の安値は $32,917</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $40,681 → 日中安値 $35,440（−12.9%）。終値 $36,445（−10.4%）。1月20日の高値からは −18.5%</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">米国の利上げ観測、株式市場（テック株中心）の調整、1月下旬の FOMC を前にした見方。報道ごとに重みづけが違い、一つには特定できない</div>
+      </div>
+    </section>
+
+    <h2>第1章：年末から1月20日まで</h2>
+    <p>
+      2021年12月27日の始値は <span class="mono">$50,775</span> だった。12月31日の終値は <span class="mono">$46,217</span> で、年をまたいで下げた形である。
+    </p>
+    <p>
+      1月1日の終値は <span class="mono">$47,723</span> と持ち直した。しかし1月5日には日中安値 <span class="mono">$42,500</span>（始値 <span class="mono">$45,832</span> から <span class="mono">−7.3%</span>）をつけ、1月7日には安値 <span class="mono">$40,610</span> まで下がった。
+    </p>
+    <p>
+      1月11日から20日までは、日中安値が <span class="mono">$40,553</span> から <span class="mono">$42,581</span> の狭い範囲で推移した。1月20日は日中高値 <span class="mono">$43,505</span> を付けたが、終値は <span class="mono">$40,681</span> と、高値より下で終えている。
+    </p>
+
+    <h2>第2章：1月21日：−12.9%</h2>
+    <p>
+      1月21日（金）の始値は <span class="mono">$40,681</span>。前日の終値とほぼ同じ水準で始まった。日中の高値は <span class="mono">$41,100</span>（始値比 <span class="mono">+1.0%</span>）で、そこから下げが強まり、日中安値 <span class="mono">$35,440</span> を付けた。始値比は <span class="mono">−12.9%</span> である。
+    </p>
+    <p>
+      終値は <span class="mono">$36,445</span>（始値比 <span class="mono">−10.4%</span>）。前日1月20日の日中高値 <span class="mono">$43,505</span> からは <span class="mono">−18.5%</span> で、2日の間に大きく下げた。
+    </p>
+    <p>
+      出来高は <span class="mono">88,861 BTC</span> で、前日（1月20日）の <span class="mono">42,330 BTC</span> のおよそ2.1倍になった。翌1月22日も安値 <span class="mono">$34,008</span>、終値 <span class="mono">$35,071</span> と、低い水準が続いた。
+    </p>
+
+    <h2>第3章：報道で挙げられた背景</h2>
+    <p>
+      報道は一つの原因に絞っていない。以下は、確かめた報道の内容を並べたものである（報道ベース）。
+    </p>
+    <p>
+      <strong>利上げ観測。</strong>Bloomberg は、米連邦準備制度（FRB）が市場からの金融緩和を縮小する方向にあり、その影響でリスク資産全体が売られたと伝えた。同記事は、ビットコインが金曜日に12%超下げ、7月以来の安値に落ちたと報じている。報道が示す安値の数字は取引所や時間帯によって違うため、本文では Binance の日足の実測値だけを使った。
+    </p>
+    <p>
+      <strong>株式市場の調整。</strong>Fortune は、テック株中心のナスダックが、高値から10%以上下げる調整局面（コレクション）に入ったと伝えた。前日の1月20日には、ネットフリックスの加入者数が市場予想を下回ったとの報道もあり、株の下落を強めたとされる。
+    </p>
+    <p>
+      <strong>相関の上昇。</strong>Fortune が取材したアナリストは、ナスダックとビットコインの100日間の相関係数が、それまでの低い水準から上昇していたと述べた。株の下落が暗号資産に波及しやすくなっていた、という見方である。
+    </p>
+    <p>
+      <strong>FOMC を前にした見方。</strong>Yahoo Finance は、1月下旬の連邦公開市場委員会（FOMC）の前に、利上げの時期を織り込む動きが強まったと伝えた。Yahoo News は、ビットコインが一時 $38,000 を割り、6か月ぶりの安値になったと報じた。これも報道の数字の違いの一例で、本文は実測値を優先する。
+    </p>
+
+    <h2>第4章：その後と、この日の意味</h2>
+    <p>
+      1月22日の安値は <span class="mono">$34,008</span>。1月24日の日中安値は <span class="mono">$32,917</span> で、1月21日の安値からさらに <span class="mono">−7.1%</span> 下げた。1月25日は始値 <span class="mono">$36,660</span> から終値 <span class="mono">$36,958</span> と戻している。
+    </p>
+    <p>
+      Al Jazeera は、1月の終わりに、ビットコインが2018年以来で最も悪い1月になりつつあると報じた。この記録は、1月21日の1日の動きだけを扱う。月全体の評価は、その後の値動きと報道を別に見る必要がある。
+    </p>
+    <p>
+      この日の値動きが示すのは、利上げ観測と株の調整が重なると、暗号資産も一気に下がることがあるということだ。前年12月の下落（<a href="/archive/dec2021">第18号 2021年12月4日の急落</a>）とは、原因の重なり方が違う。どちらも、原因は一つに断定できない。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2021年12月27日〜2022年1月31日</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+      <li>報道：Bloomberg（2022年1月21日、暗号資産の急落と利上げ観測）、Fortune（2022年1月21日、ナスダックの調整局面と相関）、Yahoo News（2022年1月21日、6か月ぶりの安値）、Al Jazeera（2022年1月31日、2018年以来で最も悪い1月）。いずれも報道ベースで、数字と原因の重みづけは報道ごとに異なる</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
