@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第22号：2019年9月24日の急落（1日で −19.6%）| Crypto Signal Archive">
+  <meta property="og:description" content="2019年9月24日、始値 $9,702 から安値 $7,800 まで −19.6%。BitMEX の追証と強制決済が重なったと報じられた。原因は一つに特定できない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2019.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2019-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第22号：2019年9月24日の急落（1日で −19.6%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 022 / 2019.09</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 022 &mdash; One-Day Fall</div>
+    <h1>2019年9月24日の急落：BitMEX の追証と強制決済が重なり、1日で −19.6%</h1>
+    <p class="lead">
+      2019年9月24日（火）、BTC は Binance の日足で始値 <span class="mono">$9,702</span> から日中安値 <span class="mono">$7,800</span> まで下がった。下落率は <span class="mono">−19.6%</span>。終値は <span class="mono">$8,493</span>（始値比 <span class="mono">−12.5%</span>）だった。CoinDesk は、この日の下げが1日で1,000ドル超に達し、BitMEX での追証と強制決済によって強まった可能性があると伝えた。原因は一つに特定できない。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="sep2019-hero.png" alt="BTC/USD の2019年9月1日から10月10日までの日足ローソク足チャートと、9月24日の始値 $9,702 から安値 $7,800 までの −19.6% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第22号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2019年9月24日（火）の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">9月23日の終値 $9,702。9月25日の終値 $8,430。9月26日の安値 $7,750（始値比 −8.1%）。9月30日の安値 $7,710</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $9,702 → 日中安値 $7,800（−19.6%）。終値 $8,493（−12.5%）。出来高は 94,007 BTC（前日の約2.9倍）</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">BitMEX での追証（マージンコール）と契約の強制決済が下落を強めた可能性（CoinDesk）。一つに特定できない</div>
+        <div class="spec-label">取引所による違い</div>
+        <div class="spec-value">CoinDesk が報じた水準は約 $8,000 を下回る値。Binance の日足の安値は $7,800</div>
+      </div>
+    </section>
+
+    <h2>第1章：9月前半、1万ドル前後で推移</h2>
+    <p>
+      2019年9月は、BTC が $10,000 前後で動いた月だった。9月2日には始値 <span class="mono">$9,724</span> から終値 <span class="mono">$10,340</span> まで戻し、9月6日には日中高値 <span class="mono">$10,906</span> を付けた。9月9日の終値は <span class="mono">$10,303</span>。
+    </p>
+    <p>
+      その後、9月中旬から下旬にかけて値は少しずつ下がった。9月21日の終値は <span class="mono">$9,986</span>、9月23日は始値 <span class="mono">$10,028</span> から日中安値 <span class="mono">$9,616</span>（−4.1%）まで下げ、終値は <span class="mono">$9,702</span> だった。翌24日の始値は、ほぼこの終値と同じ <span class="mono">$9,702</span> である。
+    </p>
+
+    <h2>第2章：9月24日：−19.6%</h2>
+    <p>
+      9月24日の始値は <span class="mono">$9,702</span>。日中高値は <span class="mono">$9,795</span> で、始値を大きく上回ることはなかった。その後、売りが続いて日中安値は <span class="mono">$7,800</span> に達した。始値からの下落は <span class="mono">−19.6%</span>。終値は <span class="mono">$8,493</span> で、始値比 <span class="mono">−12.5%</span> だった。
+    </p>
+    <p>
+      出来高は <span class="mono">94,007 BTC</span>。前日の <span class="mono">31,937 BTC</span> の約2.9倍に膨らんだ。下げと同時に取引が増えたことが、Binance の日足から読み取れる。
+    </p>
+    <p>
+      CoinDesk は、2019年9月24日（米東部時間）の記事で、この日の下げが16時（UTC）ごろから1日の中で1,000ドル超に達したと伝えた。価格は8,000ドルを下回り、6月12日以来の安値だとした。
+    </p>
+    <p>
+      取引所によって数字は違う。CoinDesk が報じた水準は約 $8,000 を下回る値で、Binance の日足では $7,800 まで下げている。本文の価格は、すべて Binance の日足の実測値で統一した。
+    </p>
+
+    <h2>第3章：報道で挙げられた背景</h2>
+    <p>
+      <strong>BitMEX の追証と強制決済。</strong>CoinDesk は、この日の下落が「BitMEX での追証（マージンコール）と契約の強制決済によって強まった可能性がある」と、それ以前の同社の報道を引いて伝えた。ただし、清算の規模や内訳を確かめられる一次データは、この記録では見ていない。
+    </p>
+    <p>
+      <strong>Bakkt の先物。</strong>CoinDesk は、この1,000ドル超の下落が、強気の材料として期待されていた Bakkt の先物の開始と逆行すると書いた。ただし、Bakkt を原因としてはいない。
+    </p>
+    <p>
+      <strong>一つに特定できない理由。</strong>報道の多くは、強制決済の連鎖を下落の主な増幅要因として挙げている。しかし、どの売りが最初に価格を押し下げたのか、またその割合は、報道からは確定できない。この記録では、原因を一つに断定しない。
+    </p>
+
+    <h2>第4章：その後：8,000ドル前後で揉み合う</h2>
+    <p>
+      9月25日の値動きは、始値 <span class="mono">$8,498</span>、日中高値 <span class="mono">$8,730</span>、安値 <span class="mono">$8,216</span>、終値 <span class="mono">$8,430</span> だった。この日は、前日の下げの後の水準で値を保った。
+    </p>
+    <p>
+      しかし、9月26日には再び下げた。日中安値は <span class="mono">$7,750</span>（始値 <span class="mono">$8,430</span> 比 <span class="mono">−8.1%</span>）で、終値は <span class="mono">$8,064</span>。9月30日には日中安値 <span class="mono">$7,710</span> を付け、このデータ範囲（9月1日〜10月10日）の最安値となった。10月に入ると、BTC は $8,000 前後で推移し、10月5日の終値は <span class="mono">$8,126</span> だった。
+    </p>
+    <p>
+      同じ −19.6% という数字でも、第17号の 2019年6月27日の急落（<a href="/archive/jun2019">読み物</a>）とは別の日の別の動きである。6月の下げは、8日続いた上昇の直後に起きた。この日の下げは、9月前半の横ばいの後に起きた。
+    </p>
+
+    <h2>第5章：この日の記録が残すこと</h2>
+    <p>
+      1日の値動きは、取引所の日足として実測で残る。一方で、その原因は、報道や取引所の清算データを読むしかない。この日は、BitMEX の追証と強制決済という形で報じられたが、その規模と順番を一次データで確かめることは、この記録ではできていない。
+    </p>
+    <p>
+      数字と原因を分けて書いたのは、そのためである。始値 $9,702 から安値 $7,800 までの −19.6% は実測の事実として扱い、強制決済が下げを強めたという点は、報道の記録として扱う。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2019年9月1日〜10月10日</li>
+      <li>CoinDesk「Bitcoin Dips Below $8K in First Since June」（2019年9月24日、米東部時間21時27分）：1,000ドル超の下落、8,000ドル割れ、BitMEX の追証と強制決済への言及、Bakkt の先物開始への言及</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
