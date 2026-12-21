@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="第24号：2017年9月14日の急落（1日で −19.7%）| Crypto Signal Archive">
+  <meta property="og:description" content="2017年9月14日、始値 $3,944 から安値 $3,165 まで −19.7%。中国の取引所 BTCChina が取引停止を発表した日。報道は規制強化と結びつけたが、原因は一つに特定できない。Binance日足で辿る。">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2017.html">
+  <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>第24号：2017年9月14日の急落（1日で −19.7%）| Crypto Signal Archive</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text-main: #1f2328;
+      --text-muted: #57606a;
+      --border: #d0d7de;
+      --accent: #2c3e50;
+      --accent-soft: #eef2f6;
+      --danger-muted: #8b3a3a;
+      --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --font-sans: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.9;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .site-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .site-brand {
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .article-container {
+      max-width: 780px;
+      margin: 40px auto 80px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 56px 48px;
+    }
+
+    .archive-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      margin: 0 0 36px;
+      line-height: 1.85;
+    }
+
+    .hero-figure {
+      margin: 0 0 40px;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      background-color: #e9ecef;
+    }
+
+    .hero-figure figcaption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .spec-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .spec-box-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      word-break: break-all;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 48px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 24px 0 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .price-drop {
+      color: var(--danger-muted);
+      font-weight: 600;
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .article-container {
+        margin: 0;
+        border: none;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .spec-label {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-brand" style="text-decoration:none;">Crypto Signal Archive</a>
+      <span>ARCHIVE NO. 024 / 2017.09</span>
+    </div>
+  </header>
+  <main class="article-container">
+    <div class="archive-meta">Record 024 &mdash; One-Day Fall</div>
+    <h1>2017年9月14日の急落：中国の取引所が取引停止を発表した日、1日で −19.7%</h1>
+    <p class="lead">
+      2017年9月14日（木）、BTC は Binance の日足で始値 <span class="mono">$3,944</span> から日中安値 <span class="mono">$3,165</span> まで下がった。下落率は <span class="mono">−19.7%</span>。終値は <span class="mono">$3,189</span>（始値比 <span class="mono">−19.1%</span>）だった。この日、中国の取引所 BTCChina が9月30日から全取引を止めると発表したと報じられた。報道は中国の規制強化と結びつけたが、原因は一つに特定できない。<br>
+      価格は Binance の日足（BTCUSDT・UTC）で実測した。報道に基づく内容は、本文ごとに明記する。
+    </p>
+    <figure class="hero-figure">
+      <img src="sep2017-hero.png" alt="BTC/USD の2017年8月17日から9月30日までの日足ローソク足チャートと、9月14日の始値 $3,944 から安値 $3,165 までの −19.7% を示す図">
+      <figcaption>Crypto Signal Archive &mdash; 展示記録 第24号</figcaption>
+    </figure>
+    <section class="spec-box" aria-label="記録対象の基本情報">
+      <div class="spec-box-title">ARCHIVE SPECIFICATION</div>
+      <div class="spec-grid">
+        <div class="spec-label">対象</div>
+        <div class="spec-value">ビットコイン（BTC）。2017年9月14日（木）の1日</div>
+        <div class="spec-label">前後の動き</div>
+        <div class="spec-value">9月13日の終値 $3,945。9月15日の安値 $2,817（期間 8月17日〜9月30日の最安値）。9月15日は終値 $3,700 まで戻した</div>
+        <div class="spec-label">価格の実測</div>
+        <div class="spec-value">始値 $3,944 → 日中安値 $3,165（−19.7%）。終値 $3,189（始値比 −19.1%、前日終値比 −19.2%）。出来高は 1,665 BTC（前日 913 BTC の約1.8倍）</div>
+        <div class="spec-label">原因（報道）</div>
+        <div class="spec-value">BTCChina の取引停止発表（報道）、中国の規制強化の流れ、JPモルガンのダイモンCEOの批判（Cointelegraph が挙げた）。一つに特定できない</div>
+        <div class="spec-label">取引所による違い</div>
+        <div class="spec-value">Cointelegraph は約 $3,275 の三週間ぶりの安値と伝えた。Fortune（Reuters 配信）は、BTCChina の取引で一時 18% 下落し 20,510元 になったと伝えた。本文の価格は Binance の日足で統一する</div>
+      </div>
+    </section>
+
+    <h2>第1章：9月前半、大きな下げが続いた</h2>
+    <p>
+      9月1日のBTCは、日中高値 <span class="mono">$4,885</span> まで上げた。しかし翌日から下げが続いた。9月2日から9月13日までの間に、始値から日中安値までの下落が10%を超えた日が5回あった。9月2日（−10.6%）、9月4日（−11.8%）、9月5日（−12.3%）、9月8日（−14.1%）、9月10日（−10.7%）である。
+    </p>
+    <p>
+      9月13日の終値は <span class="mono">$3,945</span>。日中安値は <span class="mono">$3,760</span>（始値比 −9.6%）だった。8月31日の日中高値 <span class="mono">$4,745</span> からは、約17%安い水準である。
+    </p>
+
+    <h2>第2章：9月14日：−19.7%</h2>
+    <p>
+      9月14日の始値は <span class="mono">$3,944</span>。前日の終値とほぼ同じ水準だった。日中高値は <span class="mono">$3,993</span> で、始値をわずかに上回ったところで止まった。その後の売りで、日中安値は <span class="mono">$3,165</span> に達した。始値からの下落は <span class="mono">−19.7%</span>。終値は <span class="mono">$3,189</span> で、前日終値比は <span class="mono">−19.2%</span> だった。
+    </p>
+    <p>
+      出来高は <span class="mono">1,665 BTC</span>。前日の <span class="mono">913 BTC</span> の約1.8倍になった。期間（8月17日〜9月30日）で、始値から日中安値までの下落がこの日より大きいものはない。
+    </p>
+
+    <h2>第3章：報道で挙げられた背景</h2>
+    <p>
+      <strong>BTCChina の取引停止発表。</strong>中国の取引所 BTCChina は、9月30日から全取引を停止すると発表した、と報じられた。同社は、2017年9月4日に出た中国政府の通達を踏まえた判断だと説明したと、Gigazine（9月15日）は伝えた。Fortune は、Reuters の報道として、BTCChina の取引では一時18%下落したと伝えた。
+    </p>
+    <p>
+      <strong>中国の規制の流れ。</strong>Bloomberg を引いた報道（9月15日）は、中国が9月末までに暗号資産の取引所での取引を止める方針だと伝えた。中国人民銀行は9月初めに ICO（新規の資金調達）を禁止したと、Fortune（9月29日）は後から振り返った。この日の下落は、こうした規制の流れの中で起きた。
+    </p>
+    <p>
+      <strong>JPモルガンの批判。</strong>Cointelegraph は、この日の下落の背景として、JPモルガンのダイモンCEOがビットコインを批判したことを挙げた。発言が相場の重しになったかどうかは、この記録では確かめられていない。
+    </p>
+    <p>
+      <strong>一つに特定できない理由。</strong>報道で挙がったのは、取引所の停止発表・規制の流れ・著名人の批判である。どれが一番効いたかを示す一次データは、この記録では確かめられていない。そのため、この記録では原因を一つに断定しない。
+    </p>
+
+    <h2>第4章：その後：9月15日に $2,817 まで下げ、戻す</h2>
+    <p>
+      9月15日は、始値 <span class="mono">$3,188</span> から日中安値 <span class="mono">$2,817</span>（始値比 −11.6%）まで下げた。この期間の最安値である。ただし終値は <span class="mono">$3,700</span> まで戻し、始値比では <span class="mono">+16.1%</span> だった。9月14日の安値と15日の安値は、別の日の値動きとして扱う。
+    </p>
+    <p>
+      9月16日から20日は、日中安値 <span class="mono">$3,470</span> から日中高値 <span class="mono">$4,123</span> の間で動いた。9月21日には日中安値 <span class="mono">$3,567</span> を付けた。9月30日の終値は <span class="mono">$4,379</span> で、期間の終わりである。
+    </p>
+
+    <h2>第5章：この日の記録が残すこと</h2>
+    <p>
+      1日の値動きは、取引所の日足として実測で残る。一方で、その原因は、報道や取引所の発表を読むしかない。この日は、取引所の取引停止の発表と中国の規制の流れが同じ日に報じられたため、「何が下げを招いたのか」という問いが多く立てられた。だが今回確かめた記事は、どれか一つを確かな原因としては挙げていない。
+    </p>
+    <p>
+      数字と原因を分けて書いたのは、そのためである。始値 $3,944 から安値 $3,165 までの −19.7% は実測の事実として扱い、取引停止の発表・規制の流れ・著名人の批判は報道の記録として扱う。
+    </p>
+
+    <h2>出典一覧</h2>
+    <ul class="sources-list">
+      <li>Binance 日足データ（BTCUSDT・UTC）：本記事の価格・日付・出来高はすべてこの実測値に基づく。2017年8月17日〜9月30日</li>
+      <li>Fortune「Bitcoin price China BTCChina」（2017年9月14日・Reuters 配信）：BTCChina の取引停止の報道、同社の取引で 18% 下落し 20,510元 になったこと</li>
+      <li>Cointelegraph「Bitcoin's price declines anew, hits three-week low」（2017年9月14日）：三週間ぶりの安値 約 $3,275、中国の取引所と規制当局の動き、JPモルガンのダイモンCEOの批判</li>
+      <li>Gigazine「ビットコインバブルが中国政府の意向により崩壊か」（2017年9月15日）：BTCChina が9月30日からの全取引停止を発表したこと、同社の判断は2017年9月4日の中国政府の通達を踏まえたものと説明していること</li>
+      <li>Bloomberg「The Summer of Bitcoin Ends Badly as China Clamps Down on Trading」（2017年9月15日）：中国が9月末までに取引所での暗号資産取引を止める方針だとする報道</li>
+      <li>Fortune「South Korea, China: bitcoin, ethereum, ICOs ban」（2017年9月29日）：中国人民銀行が9月初めに ICO を禁止したこと（後からの振り返り）</li>
+      <li>CoinGecko（Bitcoin のロゴ）</li>
+    </ul>
+
+    <footer class="disclaimer">
+      本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
+    </footer>
+
+  </main>
+
+</body>
+</html>
