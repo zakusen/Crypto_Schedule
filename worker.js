@@ -16,7 +16,7 @@ import {
 // KVが空・古い・未接続のときだけ、その場で取得する(ライブ取得)。必要な設定: wrangler.jsonc の KV と cron(鍵は不要)
 
 // どの版が公開されているかを /api/events で確認できるようにする目印(コードを直したら更新する)
-const VERSION = '2026-12-22-v414';
+const VERSION = '2026-12-22-v415';
 const PACIFICA = 'https://api.pacifica.fi/api/v1';
 const SYMS = ['BTC', 'ETH', 'SOL', 'BNB'];
 
@@ -2199,6 +2199,86 @@ async function followersHourlyAdminCollect(request, url, env) {
   return json(res, res.ok ? 200 : 502);
 }
 
+// v415: サイト側の軽量計測。個人情報・Cookie・IPは扱わず、1日ごとの件数だけをKVに加算する。
+const SITE_EVENT_TYPES = ['x_click', 'archive_view'];
+const SITE_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
+function siteDayKey(ds) { return 'site:stats:' + ds; }
+
+async function siteEventApi(request, env) {
+  if (!env || !env.CAL) return json({ error: 'KV(CAL)が接続されていません' }, 503);
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > 2048) return json({ error: 'payload too large' }, 413);
+  let raw = '';
+  try { raw = await request.text(); } catch (_) { return json({ error: 'bad body' }, 400); }
+  if (raw.length > 2048) return json({ error: 'payload too large' }, 413);
+  let body = null;
+  try { body = JSON.parse(raw); } catch (_) { return json({ error: 'bad json' }, 400); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'bad body' }, 400);
+  const type = body.type;
+  if (!SITE_EVENT_TYPES.includes(type)) return json({ error: 'bad type' }, 400);
+  let slug = null;
+  if (body.slug != null) {
+    if (typeof body.slug !== 'string' || !SITE_SLUG_RE.test(body.slug) || body.slug === 'index') return json({ error: 'bad slug' }, 400);
+    slug = body.slug;
+  }
+  const ds = new Date().toISOString().slice(0, 10);
+  const key = siteDayKey(ds);
+  let doc = null;
+  try { const t = await env.CAL.get(key); if (t) doc = JSON.parse(t); } catch (_) {}
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) doc = {};
+  doc[type] = (Number(doc[type]) || 0) + 1;
+  if (slug) {
+    if (!doc.slugs || typeof doc.slugs !== 'object' || Array.isArray(doc.slugs)) doc.slugs = {};
+    const s = (doc.slugs[slug] && typeof doc.slugs[slug] === 'object') ? doc.slugs[slug] : {};
+    s[type] = (Number(s[type]) || 0) + 1;
+    doc.slugs[slug] = s;
+  }
+  await env.CAL.put(key, JSON.stringify(doc), { expirationTtl: 7776000 });
+  return json({ ok: true });
+}
+
+async function siteStatsApi(url, env) {
+  if (!env || !env.CAL) return json({ error: 'KV(CAL)が接続されていません' }, 503);
+  let days = parseInt(url.searchParams.get('days') || '14', 10);
+  if (!Number.isFinite(days) || days < 1) days = 14;
+  if (days > 60) days = 60;
+  const now = new Date();
+  const by_day = [];
+  const slugMap = {};
+  let totalX = 0, totalA = 0;
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - i));
+    const ds = d.toISOString().slice(0, 10);
+    let doc = null;
+    try { const t = await env.CAL.get(siteDayKey(ds)); if (t) doc = JSON.parse(t); } catch (_) {}
+    const x = (doc && Number(doc.x_click)) || 0;
+    const a = (doc && Number(doc.archive_view)) || 0;
+    totalX += x; totalA += a;
+    by_day.push({ date: ds, x_click: x, archive_view: a });
+    if (doc && doc.slugs && typeof doc.slugs === 'object') {
+      for (const k of Object.keys(doc.slugs)) {
+        if (!SITE_SLUG_RE.test(k)) continue;
+        const v = (doc.slugs[k] && typeof doc.slugs[k] === 'object') ? doc.slugs[k] : {};
+        if (!slugMap[k]) slugMap[k] = { slug: k, x_click: 0, archive_view: 0 };
+        slugMap[k].x_click += Number(v.x_click) || 0;
+        slugMap[k].archive_view += Number(v.archive_view) || 0;
+      }
+    }
+  }
+  const by_slug = Object.keys(slugMap).map(k => slugMap[k])
+    .sort((p, q) => (q.archive_view + q.x_click) - (p.archive_view + p.x_click) || p.slug.localeCompare(q.slug));
+  return json({
+    ok: true,
+    days,
+    from: by_day.length ? by_day[0].date : null,
+    to: by_day.length ? by_day[by_day.length - 1].date : null,
+    totals: { x_click: totalX, archive_view: totalA },
+    by_day,
+    by_slug,
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -2278,7 +2358,24 @@ export default {
     if (url.pathname === '/api/pay/info') { const r = json({ to: env.PAY_TO || null }); r.headers.set('cache-control', 'no-store'); return r; }
     if (url.pathname === '/api/pay/invoice') { const r = await payInvoice(url, env); r.headers.set('cache-control', 'no-store'); return r; }
     if (url.pathname === '/api/pay/confirm' && request.method === 'POST') { const r = await payConfirm(request, url, env); r.headers.set('cache-control', 'no-store'); return r; }
+    if (url.pathname === '/api/site-event') {
+      if (request.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+      return siteEventApi(request, env);
+    }
+    if (url.pathname === '/api/site-stats') {
+      if (request.method !== 'GET') return json({ error: 'method not allowed' }, 405);
+      const r = await siteStatsApi(url, env);
+      r.headers.set('cache-control', 'public, max-age=60');
+      return r;
+    }
     if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
+    if (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
+      const r = await env.ASSETS.fetch(request);
+      const h = new Headers(r.headers);
+      h.set('content-type', url.pathname === '/sitemap.xml' ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8');
+      h.set('cache-control', 'public, max-age=3600');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     return env.ASSETS.fetch(request);
   },
   // 定時実行(wrangler.jsonc の triggers.crons)。結果はログ(Cloudflareの「ログ」)で確認できる。

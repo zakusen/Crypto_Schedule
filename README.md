@@ -2,6 +2,8 @@
 
 価格（ローソク足）と、その時点のイベントを縦線で重ねて見るページ。売買botのリポジトリとは**完全に別物**として作っています。
 
+- v415: SEO（sitemap.xml / robots.txt / canonical / JSON-LD）と、X @csa_archive への逆流導線、Cookieなしの軽量計測（POST /api/site-event、GET /api/site-stats）を追加。
+
 ## 構成
 | ファイル | 役割 |
 |---|---|

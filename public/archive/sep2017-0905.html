@@ -6,9 +6,12 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="第26号：2017年9月5日の急落（1日で −12.3%）| Crypto Signal Archive">
   <meta property="og:description" content="2017年9月5日、始値 $4,107 から安値 $3,603 まで −12.3%。中国人民銀行がICOの禁止を発表した翌日。終値は +6.3% に戻した。原因は一つに特定できない。Binance日足で辿る。">
-  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905.html">
+  <meta property="og:url" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905">
   <meta property="og:image" content="https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905-hero.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="2017年9月5日、始値 $4,107 から安値 $3,603 まで −12.3%。中国人民銀行がICOの禁止を発表した翌日。終値は +6.3% に戻した。原因は一つに特定できない。Binance日足で辿る。">
+  <link rel="canonical" href="https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"第26号：2017年9月5日の急落（1日で −12.3%）| Crypto Signal Archive","description":"2017年9月5日、始値 $4,107 から安値 $3,603 まで −12.3%。中国人民銀行がICOの禁止を発表した翌日。終値は +6.3% に戻した。原因は一つに特定できない。Binance日足で辿る。","image":["https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905-hero.png"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905"},"url":"https://crypto-schedule.signalarchive.workers.dev/archive/sep2017-0905","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"ja","author":{"@type":"Organization","name":"Crypto Signal Archive"},"publisher":{"@type":"Organization","name":"Crypto Signal Archive","url":"https://crypto-schedule.signalarchive.workers.dev/"}}</script>
   <title>第26号：2017年9月5日の急落（1日で −12.3%）| Crypto Signal Archive</title>
   <style>
     :root {
@@ -342,7 +345,31 @@
       本記事は確認可能な一次資料・実測データおよび報道記録に基づく歴史的事実の記録であり、特定の暗号資産の売買や投資を推奨・助言するものではありません。
     </footer>
 
+    <p class="x-backlink" style="margin:24px 0 0;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted);text-align:center;line-height:1.8;">毎朝の予定と過去データの比較は <a href="https://x.com/csa_archive" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">X @csa_archive</a> で記録しています。</p>
+
   </main>
 
+<script>
+(function(){
+  function slugOf(){
+    var m = location.pathname.match(/^\/archive\/([a-z0-9-]+?)(?:\.html)?\/?$/);
+    return (m && m[1] && m[1] !== 'index') ? m[1] : null;
+  }
+  function send(payload){
+    try{ if(navigator.sendBeacon){ navigator.sendBeacon('/api/site-event', new Blob([JSON.stringify(payload)], {type:'application/json'})); } }catch(_){}
+  }
+  var s = slugOf();
+  if (s) send({type:'archive_view', slug:s});
+  try{
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="x.com/csa_archive"]') : null;
+      if(!a) return;
+      var p = {type:'x_click'};
+      if (s) p.slug = s;
+      send(p);
+    }, true);
+  }catch(_){}
+})();
+</script>
 </body>
 </html>
