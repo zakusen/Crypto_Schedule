@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "manual-fomc-minutes-2026-12-30",
+    "l": "macro",
+    "t": "FOMC議事録",
+    "s": "FOMC議事録",
+    "te": "US FOMC Minutes",
+    "se": "FOMC Minutes",
+    "src": "Federal Reserve",
+    "at": "2026-12-30T19:00:00.000Z",
+    "im": "high",
+    "c": "US",
+    "ind": "FOMC Minutes"
+  }
+]
